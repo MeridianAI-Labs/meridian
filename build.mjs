@@ -4,8 +4,10 @@ import { esc } from './components.mjs';
 import { SKYFALL_REPO, benchmarkFile } from './skyfall.mjs';
 
 const output = new URL('./dist/', import.meta.url);
-const siteUrl = new URL(process.env.MERIDIAN_SITE_URL || 'https://meridianai-labs.github.io/meridian/');
+const siteUrl = publicSiteUrl(process.env.MERIDIAN_SITE_URL || 'https://meridianpapers.com/');
 const languages = ['en'];
+const analytics = `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6bc48b18f019499e8a721797caf76fe1"}'></script><!-- End Cloudflare Web Analytics -->`;
+const defaultShareImage = new URL('assets/covers/astra-speech.webp', siteUrl);
 const copy = (lang, en, pt) => lang === 'en' ? en : pt;
 const articles = Object.fromEntries(languages.map((lang) => [lang, publicationsFor(lang).sort((a, b) => b.date.localeCompare(a.date))]));
 const GITHUB = AUTHOR.github;
@@ -37,6 +39,15 @@ const editedHtml = (p, en) => p.updated
 
 const names = (p) => p.authors.map((a) => a.name).join(', ');
 const pad = (i) => String(i + 1).padStart(2, '0');
+const day = (iso) => iso.slice(0, 10);
+const jsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+function publicSiteUrl(raw) {
+  const url = new URL(raw);
+  url.protocol = 'https:';
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  return url;
+}
 
 // Ícones
 const mark = `<svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="13.5"/><path d="M16 2.5a6 13.5 0 0 1 0 27"/><path d="M2.5 16h27"/></g></svg>`;
@@ -44,10 +55,12 @@ const arrow = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3
 const external = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const chevron = '<svg class="i chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 
-function layout({ title, description, root, body, theme = 'light', header = theme, pageClass = '', scripts = '', lang, path = '', share }) {
+function layout({ title, description, root, body, theme = 'light', header = theme, pageClass = '', scripts = '', lang, path = '', share, robots = 'index,follow', structuredData }) {
   const en = lang === 'en';
   const assetRoot = en ? root : `${root}../`;
   const canonical = new URL(path, siteUrl);
+  const image = share?.image ?? defaultShareImage;
+  const ogType = share?.type ?? 'website';
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -55,16 +68,23 @@ function layout({ title, description, root, body, theme = 'light', header = them
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  ${path ? `<meta name="author" content="${esc(AUTHOR.name)}">` : ''}
+  <meta name="author" content="${esc(AUTHOR.name)}">
+  <meta name="robots" content="${esc(robots)}">
   <meta name="theme-color" content="${header === 'dark' ? '#0f0f0e' : '#faf9f5'}">
   <link rel="canonical" href="${esc(canonical)}">
-  ${share ? `<meta property="og:type" content="article">
+  <link rel="sitemap" type="application/xml" href="${esc(new URL('sitemap.xml', siteUrl))}">
+  <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:site_name" content="Meridian">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <meta property="og:image" content="${esc(share.image)}">
-  <meta name="twitter:card" content="summary_large_image">` : ''}
+  <meta property="og:image" content="${esc(image)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(image)}">
+  ${structuredData ? `<script type="application/ld+json">${jsonLd(structuredData)}</script>` : ''}
   <link rel="icon" href="${assetRoot}assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,6 +109,7 @@ function layout({ title, description, root, body, theme = 'light', header = them
   </header>
   ${body}
   ${footer(root, lang, Boolean(path))}
+  ${analytics}
 </body>
 </html>`;
 }
@@ -131,13 +152,35 @@ function homepage(lang) {
   const sorted = articles[lang];
   const featured = sorted.find((article) => article.slug === 'astra');
   const t = (english, portuguese) => copy(lang, english, portuguese);
+  const description = t('Meridian is an independent AI research lab. Explore open methods, data, and results, including our study of speech timing in silent video.',
+      'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.');
   return layout({
     title: t('Meridian — Independent AI research', 'Meridian — Pesquisa independente em IA'),
     lang,
-    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, including our study of speech timing in silent video.',
-      'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.'),
+    description,
     root,
     pageClass: 'page-home',
+    share: { image: defaultShareImage, type: 'website' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'ResearchOrganization',
+          name: 'Meridian',
+          url: String(siteUrl),
+          description,
+          founder: { '@type': 'Person', name: AUTHOR.name, url: GITHUB },
+        },
+        {
+          '@type': 'WebSite',
+          name: 'Meridian',
+          url: String(siteUrl),
+          description,
+          inLanguage: 'en',
+          publisher: { '@type': 'ResearchOrganization', name: 'Meridian' },
+        },
+      ],
+    },
     body: `<main id="content" class="home">
       <section class="home-intro">
         <h1 class="home-lead"><b>${t("Meridian is an independent AI research lab.", "Meridian é um laboratório independente de pesquisa em IA.")}</b> ${t('We study what AI systems claim and where those claims come from. We publish our methods, data, and results, including small studies and results that challenge our hypotheses.', 'Estudamos o que sistemas de IA afirmam e de onde tiram isso, e publicamos métodos, dados e resultados, inclusive quando são pequenos ou contrariam a hipótese.')}</h1>
@@ -202,13 +245,23 @@ function researchIndex(lang) {
   const assetRoot = en ? root : '../../';
   const sorted = articles[lang];
   const t = (english, portuguese) => copy(lang, english, portuguese);
+  const description = t('Meridian’s research on how AI systems find information, cite sources, and support their claims.',
+      'Pesquisas do Meridian sobre como sistemas de IA buscam informação, citam fontes e sustentam o que afirmam.');
   return layout({
     title: t('Research — Meridian', 'Pesquisas — Meridian'),
     lang, path: 'research/',
-    description: t('Meridian’s research on how AI systems find information, cite sources, and support their claims.',
-      'Pesquisas do Meridian sobre como sistemas de IA buscam informação, citam fontes e sustentam o que afirmam.'),
+    description,
     root,
     pageClass: 'page-index',
+    share: { image: defaultShareImage, type: 'website' },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: t('Research — Meridian', 'Pesquisas — Meridian'),
+      url: String(new URL('research/', siteUrl)),
+      description,
+      isPartOf: { '@type': 'WebSite', name: 'Meridian', url: String(siteUrl) },
+    },
     body: `<main id="content">
       <section class="index-intro" aria-labelledby="index-title">
         <p class="index-label">${t('Research', 'Pesquisas')}</p>
@@ -268,6 +321,22 @@ function paperPage(p) {
     pageClass: note ? 'page-paper page-note' : 'page-launch page-paper',
     share: {
       image: new URL(`assets/covers/${p.cover}`, siteUrl),
+      type: 'article',
+    },
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@type': 'ScholarlyArticle',
+      headline: p.title,
+      description: p.summary,
+      datePublished: p.date,
+      dateModified: day(p.updated ?? p.date),
+      inLanguage: p.lang ?? 'en',
+      image: String(new URL(`assets/covers/${p.cover}`, siteUrl)),
+      url: String(new URL(`research/${p.slug}/`, siteUrl)),
+      mainEntityOfPage: String(new URL(`research/${p.slug}/`, siteUrl)),
+      author: p.authors.map((a) => ({ '@type': 'Person', name: a.name, url: a.github })),
+      publisher: { '@type': 'ResearchOrganization', name: 'Meridian', url: String(siteUrl) },
+      keywords: p.topics.join(', '),
     },
     scripts: charts ? `<script src="${assetRoot}assets/vendor/d3.min.js" defer></script>
   <script src="${assetRoot}assets/vendor/plot.umd.min.js" defer></script>
@@ -363,10 +432,58 @@ async function redirect(from, to) {
 <html lang="en"><head>
   <meta charset="utf-8">
   <title>Page moved · Meridian</title>
+  <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="${esc(new URL(to === 'index.html' ? '' : to, siteUrl))}">
   <script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
   <meta http-equiv="refresh" content="0;url=${esc(target)}">
 </head><body><a href="${esc(target)}">Continue to Meridian</a></body></html>`);
+}
+
+function sitemapXml() {
+  const latest = articles.en.reduce((max, p) => {
+    const stamp = day(p.updated ?? p.date);
+    return stamp > max ? stamp : max;
+  }, articles.en[0]?.date ?? '2026-12-19');
+  const urls = [
+    { loc: String(siteUrl), lastmod: latest },
+    { loc: String(new URL('research/', siteUrl)), lastmod: latest },
+    ...articles.en.map((p) => ({
+      loc: String(new URL(`research/${p.slug}/`, siteUrl)),
+      lastmod: day(p.updated ?? p.date),
+    })),
+  ];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url>
+    <loc>${esc(u.loc)}</loc>
+    <lastmod>${esc(u.lastmod)}</lastmod>
+  </url>`).join('\n')}
+</urlset>
+`;
+}
+
+function notFoundPage() {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Meridian</title>
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="${esc(siteUrl)}">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="theme-light" data-header="light">
+  <main id="content" class="home">
+    <section class="home-intro">
+      <h1 class="home-lead"><b>This page is not on Meridian.</b> The address may have moved, or the link may be incomplete.</h1>
+      <p><a class="btn btn-dark" href="/">Back to Meridian</a></p>
+    </section>
+  </main>
+  ${analytics}
+</body>
+</html>`;
 }
 
 await writePage('', homepage('en'));
@@ -381,4 +498,8 @@ for (const oldRoot of ['pesquisas/', 'pt-br/pesquisas/']) {
     await redirect(`${oldRoot}${p.slug}/`, `research/${p.slug}/`);
   }
 }
+await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl)}\n`);
+await writeFile(new URL('sitemap.xml', output), sitemapXml());
+await writeFile(new URL('CNAME', output), 'meridianpapers.com\n');
+await writeFile(new URL('404.html', output), notFoundPage());
 console.log(`Meridian: ${articles.en.length} publications in English, ${projects.length} projects in dist/`);

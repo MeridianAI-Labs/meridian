@@ -17,7 +17,7 @@ Abra http://127.0.0.1:8000. `node build.mjs` apaga e recria `dist/`. Publique es
 
 Em **Settings → Pages → Source**, selecione **GitHub Actions**. O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) gera e publica `dist/` quando há um push para `main`. Depois de configurar a origem, também é possível executar **Deploy Meridian to GitHub Pages** manualmente na aba **Actions**.
 
-Após a primeira publicação, o endereço do site será [meridianai-labs.github.io/meridian/](https://meridianai-labs.github.io/meridian/). Para compartilhar o artigo, use [Skyfall vs. Skydive](https://meridianai-labs.github.io/meridian/research/skyfall/).
+O site publicado fica em [meridianpapers.com](https://meridianpapers.com/). Para compartilhar o artigo, use [Skyfall vs. Skydive](https://meridianpapers.com/research/skyfall/). O build também gera `robots.txt`, `sitemap.xml` e o arquivo `CNAME` do domínio.
 
 ## Páginas
 
