@@ -27,12 +27,12 @@ export default function lastroEnglish(base, { data, charts, repo, refList, bibte
   </div>`;
 
   const sections = [
-    ['resumo', 'Abstract', `
+    ['abstract', 'Abstract', `
 <p>Drawing on the language composition of the web, the prevalence of English in training data, and the difficulty of inference across languages, I hypothesize that citation faithfulness is lower in Spanish and Portuguese than in English. I expect the gap to narrow for topics that belong to the language community of the question.</p>
 <p>Lastro tests this with parallel questions across the three languages, organized into global and local topics, and a sentence-level annotation protocol. The confirmatory study will measure differences in citation precision by language and locality, reliance on English-language sources, and how well automatic verifiers reproduce human judgments.</p>
 <p><strong>What we know so far.</strong> The language ordering changed across two exploratory collections with one model and an AI reviewer. In the larger collection, 92 of 136 verifiable pairs fully supported the sentence, and both intervals relative to English included zero. The study has yet to establish a language effect.</p>
 ${panel(`<p class="panel-kicker">Research status</p><p>This working draft has not been peer reviewed. The exploratory results will change as collection and annotation continue. Feedback is welcome in the <a href="${repo}/issues">repository</a>.</p>`)}`],
-    ['motivacao', 'Why this matters', `
+    ['motivation', 'Why this matters', `
 <p>Generative search changes how people find information. Perplexity, ChatGPT Search, and Google’s AI answers return fluent prose with citations attached to sentences. A citation tells readers they can verify the claim, and often takes the place of checking it. When the source fails to support a sentence, the citation lends authority to an unsupported claim.</p>
 <p>An audit of four generative search engines found that citations fully supported roughly half the sentences (Liu et al., 2023). A 2025 Tow Center audit of eight AI search tools found most news answers incorrect and citations frequently wrong or fabricated.</p>
 <p>Almost all of this evidence is in English. The author is unaware of audits of commercial search engines in Portuguese. Multilingual benchmarks that include Spanish evaluate models in controlled pipelines, and the small verifiers used to scale audits are trained and validated primarily in English.</p>
@@ -45,7 +45,7 @@ ${panel(table({
     ['<b>RQ4</b>', 'How closely do small automatic verifiers reproduce human judgments in each language?'],
   ],
 }), { wide: true, narrowFirst: true })}`],
-    ['hipoteses', 'Hypotheses and mechanisms', `
+    ['hypotheses', 'Hypotheses and mechanisms', `
 <p>Before collecting data, I identified four reasons to expect lower citation faithfulness outside English. Three concern the search engine and one concerns measurement.</p>
 <p><strong>M1. Evidence scarcity.</strong> An engine can only cite what it retrieves. Among websites whose language is known, about 49.5% are in English, compared with 6% in Spanish and 4% in Portuguese. Less specific evidence makes partial support more likely.</p>
 <p><strong>M2. A gap in model competence.</strong> Models are trained primarily in English. Llama 2, one of the few models with a public breakdown, reports 89.7% English and 0.13% Spanish. A model with lower proficiency in the answer language may paraphrase loosely, combine claims from multiple sources, or attach a citation to the wrong sentence.</p>
@@ -68,7 +68,7 @@ ${panel(table({
 <p><strong>Language packs.</strong> Speakers can add a language by supplying a file of translations for all parallel IDs. The benchmark checks that coverage automatically.</p>
 <p>Round 2 contains 24 sets: eight global, eight on Brazil, and eight on Spain. The two local strata cover the same eight domains.</p>
 ${explorer}`],
-    ['metodo', 'Method', `
+    ['method', 'Method', `
 <p><strong>Collection.</strong> Each engine receives every question once, using default settings and a fresh session in a fixed collection window. The record includes the engine, disclosed model, timestamp, locale, complete answer, and cited URLs. A copy of each source is saved at collection time.</p>
 <p><strong>Unit of analysis.</strong> Answers are split into sentences, and each sentence is paired with each citation attached to it. Uncited sentences contribute to the uncited-sentence rate.</p>
 ${figure({
@@ -99,7 +99,7 @@ ${panel(table({
 <p><strong>Analysis.</strong> Hypotheses, outcomes, and tests will be preregistered before confirmatory collection. The primary outcome is citation precision, the share of verifiable pairs with full support. Partial support counts against precision. H1 and H2 use a mixed-effects logistic regression with random intercepts for question set and answer:</p>
 <p class="formula" role="math" aria-label="Logit of the probability of support, with language by locality and engine effects, plus question-set and answer intercepts">logit P(supported<sub><i>ijk</i></sub>) = β<sub>0</sub> + <b>β</b>ᵀ<b>x</b><sub>language × locality</sub> + <b>γ</b>ᵀ<b>x</b><sub>engine</sub> + <i>u<sub>j</sub></i> + <i>v<sub>k</sub></i></p>
 <p>H3 estimates the share of English sources in Spanish and Portuguese answers with bootstrap intervals. H4 compares verifiers with adjudicated human labels using Cohen’s κ and macro F1. Multiple comparisons use Holm correction.</p>`],
-    ['resultados', 'Exploratory results', `
+    ['results', 'Exploratory results', `
 <p>All collections used <code>gpt-6-luna</code> with web search through OpenAI’s Responses API on December 18, 2026. Each sentence–citation pair received one AI-assisted review, without blinding or independent human annotation. These are exploratory results.</p>
 ${plot('precision', 'Citation precision in the three exploratory collections', 'The ordering changes across collections. Each value divides fully supported pairs by verifiable pairs.', ['Collection', 'Language', 'Supported / verifiable', 'Precision'], charts.precision.map((r) => [r.collection, lang[r.lang], ...precision(r)]), [2, 3])}
 <p><strong>Pilot.</strong> Four parallel sets produced 12 answers and 29 pairs. Of 28 verifiable pairs, 19 were fully supported (67.9%). Spanish and Portuguese led English by 37.5 and 45.8 percentage points, reversing the order predicted by H1. The pilot used four sets, one model, and one review per pair. Several pairs come from the same answer.</p>
@@ -126,25 +126,25 @@ ${plot('retrospective', 'Strict retrospective scores by language', 'Scores are m
 <p>In round 2, full support for the required facts averaged 61.8%, 56.9%, and 55.6% per answer in English, Spanish, and Portuguese. Paired differences from English were −6.3 points for Spanish and −7.2 for Portuguese, with intervals of −16.6 to 3.8 and −21.0 to 7.3. All three answers gave 30 km/h as Spain’s default urban speed limit for roads with one lane in each direction, and all three gave the number without a citation.</p>
 <p><strong>Citation coverage.</strong> Coverage is the share of sentences with at least one citation. It was nearly identical across languages in round 2.</p>
 ${plot('coverage', 'Sentences with at least one citation in round 2', 'Coverage records the presence of a citation. Precision measures whether the source supports the sentence.', ['Language', 'Cited sentences', 'Coverage'], charts.coverage.map((r) => [lang[r.lang], `${r.cited}/${r.sentences}`, percent(r.cited, r.sentences)]), [1, 2])}`],
-    ['discussao', 'Discussion', `
+    ['discussion', 'Discussion', `
 <p>Measured precision varied with question selection and scoring. English had the lowest estimate in the pilot and the highest strict estimate in round 2. Both paired intervals include zero, and treating partial support as full support puts Portuguese ahead. The rounds used different questions and search settings, so sample size alone cannot explain the change in ordering. H1 remains open.</p>
 <p>Retrospective scoring suggests a narrower question for the next collection: does query language change how many of the same required facts the system delivers with supporting evidence? Both analyses use the same answers and source judgments.</p>
 <p>H3 requires source-language labels. H4 requires independent human labels. The exploratory results address neither hypothesis.</p>
 <p><strong>Conclusion.</strong> The collections show that parallel-question audits are feasible for models with web search. The MEI example illustrates the difference between citation presence, source support, and factual accuracy. A confirmatory comparison needs a larger fixed question set, simultaneous collection across languages and models, and independent human annotation.</p>`],
-    ['limitacoes', 'Limitations', `
+    ['limitations', 'Limitations', `
 <p><strong>Changing systems.</strong> Commercial search engines evolve without notice. These results describe the collection window. The collection code is open so the audit can be repeated.</p>
 <p><strong>Attribution.</strong> Lastro checks whether sources support sentences. An answer can faithfully cite an inaccurate source.</p>
 <p><strong>Coverage.</strong> Three languages and two national contexts, Brazil and Spain, cover only part of the diversity of Spanish and Portuguese. Language packs allow broader coverage over time.</p>
 <p><strong>Annotation.</strong> Judging support requires interpretation, especially for partial support. A written protocol, blind annotation, and measured agreement reduce disagreement.</p>
 <p><strong>Query conditions.</strong> Location, account state, and interface may affect answers. Documented interfaces and fixed settings can differ from an individual user’s experience.</p>`],
-    ['contexto', 'Related work', `
+    ['related-work', 'Related work', `
 <p><strong>Attribution and verifiability.</strong> AIS formalized attribution of generated text to identified sources. ALCE benchmarked citation generation with automatic precision and recall metrics. Liu et al. applied human evaluation to generative search engines. Lastro extends that sentence–citation approach across languages with parallel questions.</p>
 <p><strong>Automatic verifiers.</strong> Small models such as MiniCheck and detectors such as LettuceDetect make large audits more affordable. They are trained and evaluated mainly in English, which motivates RQ4.</p>
 <p><strong>Multilingual RAG.</strong> MIRACL, MIRAGE-Bench, and MEMERAG evaluate multilingual retrieval and faithfulness, including Spanish. Prior studies find language preferences that relevance does not explain. These resources do not audit deployed search engines or cover Portuguese.</p>`],
-    ['dados', 'Ethics and availability', `
+    ['data', 'Ethics and availability', `
 <p>Queries use official interfaces under the provider’s terms. Raw answers are published where the provider allows it. Otherwise the project shares judgments, URLs, and reproduction code. Source copies are for annotation and are redistributed only where licensing permits it. Questions contain no personal data.</p>
 <p>The questions, protocol, preliminary analysis plan, and collection and analysis code are available in the <a href="${repo}">Lastro repository</a>. Code is MIT-licensed, and data is CC BY 4.0. The charts use aggregate counts by question and language.</p>`],
-    ['autoria', 'Author and citation', `
+    ['author', 'Author and citation', `
 <div class="author-card">
   <div class="author-mono" aria-hidden="true">MR</div>
   <div class="author-body">
@@ -161,11 +161,12 @@ ${plot('coverage', 'Sentences with at least one citation in round 2', 'Coverage 
   <p class="cite-apa">Santos Rodrigues, M. (2026). <i>${esc(base.paperTitle)}</i> [Working draft]. Lastro. ${repo}</p>
   <pre><code>${esc(bibtex)}</code></pre>
 </div>`],
-    ['referencias', 'References', refList],
+    ['references', 'References', refList],
   ];
 
   return {
     ...base,
+    heroToc: ['abstract', 'hypotheses', 'benchmark', 'results', 'author'],
     lang: 'en',
     status: 'Working draft, awaiting peer review',
     title: 'Lastro: Do the sources support the answer?',

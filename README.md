@@ -1,6 +1,6 @@
 # Meridian
 
-Meridian é um laboratório independente de pesquisa em inteligência artificial, fundado por Matheus Santos Rodrigues. Este repositório contém o site estático do laboratório, com inglês como idioma principal e versões em português do Brasil. O visual usa títulos em sans, texto em serifa e figuras emolduradas.
+Meridian é um laboratório independente de pesquisa em inteligência artificial, fundado por Matheus Santos Rodrigues. Este repositório contém o site estático do laboratório, com páginas e endereços em inglês. O visual usa títulos em sans, texto em serifa e figuras emolduradas.
 
 ## Abrir localmente
 
@@ -17,18 +17,17 @@ Abra http://127.0.0.1:8000. `node build.mjs` apaga e recria `dist/`. Publique es
 
 Em **Settings → Pages → Source**, selecione **GitHub Actions**. O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) gera e publica `dist/` quando há um push para `main`. Depois de configurar a origem, também é possível executar **Deploy Meridian to GitHub Pages** manualmente na aba **Actions**.
 
-Após a primeira publicação, o endereço do site será [meridianai-labs.github.io/meridian/](https://meridianai-labs.github.io/meridian/). Para compartilhar o artigo, use [Skyfall vs. Skydive](https://meridianai-labs.github.io/meridian/pesquisas/skyfall/).
+Após a primeira publicação, o endereço do site será [meridianai-labs.github.io/meridian/](https://meridianai-labs.github.io/meridian/). Para compartilhar o artigo, use [Skyfall vs. Skydive](https://meridianai-labs.github.io/meridian/research/skyfall/).
 
 ## Páginas
 
 | Endereço | O que mostra |
 |---|---|
 | `/` | Apresentação do laboratório, pesquisa em destaque, números, projetos abertos e informações sobre o laboratório |
-| `/pesquisas/` | Apresentação do laboratório, ilustração e pesquisas recentes |
-| `/pesquisas/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
-| `/pt-br/` | Página inicial, índice e artigos em português do Brasil |
+| `/research/` | Apresentação do laboratório, ilustração e pesquisas recentes |
+| `/research/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
 
-A página inicial abre em português quando o idioma principal do navegador é `pt-BR`. O seletor no cabeçalho abre a versão correspondente e salva a preferência. Links diretos aos artigos abrem no idioma do endereço.
+O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. O idioma do navegador não altera a página.
 
 ## Publicar uma pesquisa
 

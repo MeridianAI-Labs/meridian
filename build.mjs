@@ -5,8 +5,7 @@ import { SKYFALL_REPO, benchmarkFile } from './skyfall.mjs';
 
 const output = new URL('./dist/', import.meta.url);
 const siteUrl = new URL(process.env.MERIDIAN_SITE_URL || 'https://meridianai-labs.github.io/meridian/');
-const languages = ['en', 'pt-BR'];
-const prefix = (lang) => lang === 'pt-BR' ? 'pt-br/' : '';
+const languages = ['en'];
 const copy = (lang, en, pt) => lang === 'en' ? en : pt;
 const articles = Object.fromEntries(languages.map((lang) => [lang, publicationsFor(lang).sort((a, b) => b.date.localeCompare(a.date))]));
 const GITHUB = AUTHOR.github;
@@ -41,9 +40,7 @@ const chevron = '<svg class="i chev" viewBox="0 0 16 16" aria-hidden="true"><pat
 function layout({ title, description, root, body, theme = 'light', header = theme, pageClass = '', scripts = '', lang, path = '', share }) {
   const en = lang === 'en';
   const assetRoot = en ? root : `${root}../`;
-  const otherLang = en ? 'pt-BR' : 'en';
-  const alternate = `${en ? `${root}pt-br/` : assetRoot}${path}`;
-  const canonical = new URL(`${prefix(lang)}${path}`, siteUrl);
+  const canonical = new URL(path, siteUrl);
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -54,7 +51,6 @@ function layout({ title, description, root, body, theme = 'light', header = them
   ${path ? `<meta name="author" content="${esc(AUTHOR.name)}">` : ''}
   <meta name="theme-color" content="${header === 'dark' ? '#0f0f0e' : '#faf9f5'}">
   <link rel="canonical" href="${esc(canonical)}">
-  ${[...languages, 'x-default'].map((locale) => `<link rel="alternate" hreflang="${locale}" href="${esc(new URL(`${prefix(locale)}${path}`, siteUrl))}">`).join('\n  ')}
   ${share ? `<meta property="og:type" content="article">
   <meta property="og:site_name" content="Meridian">
   <meta property="og:url" content="${esc(canonical)}">
@@ -71,17 +67,16 @@ function layout({ title, description, root, body, theme = 'light', header = them
   ${scripts}
 </head>
 <body class="theme-${theme} ${pageClass}" data-header="${header}">
-  <a class="skip" href="#conteudo">${en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
+  <a class="skip" href="#content">${en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <header class="site-header">
     <nav class="pills" aria-label="${en ? 'Sections' : 'Seções'}">
-      <a class="pill" href="${root}pesquisas/">${en ? 'Research' : 'Pesquisas'}</a>
-      <a class="pill" href="${root}#projetos">${en ? 'Projects' : 'Projetos'}</a>
-      <a class="pill" href="${root}#sobre">${en ? 'About' : 'Sobre'}</a>
+      <a class="pill" href="${root}research/">${en ? 'Research' : 'Pesquisas'}</a>
+      <a class="pill" href="${root}#projects">${en ? 'Projects' : 'Projetos'}</a>
+      <a class="pill" href="${root}#about">${en ? 'About' : 'Sobre'}</a>
     </nav>
     <a class="wordmark" href="${root}" aria-label="${en ? 'Meridian home' : 'Meridian, página inicial'}">${mark}<span>MERIDIAN</span></a>
-    <nav class="pills pills-end" aria-label="${en ? 'Language and external links' : 'Idioma e links externos'}">
-      <a class="pill pill-mobile" href="${root}pesquisas/">${en ? 'Research' : 'Pesquisas'}</a>
-      <a class="pill language-link" href="${alternate}" hreflang="${otherLang}" lang="${otherLang}" data-language="${otherLang}">${en ? 'Português' : 'English'}</a>
+    <nav class="pills pills-end" aria-label="${en ? 'External links' : 'Idioma e links externos'}">
+      <a class="pill pill-mobile" href="${root}research/">${en ? 'Research' : 'Pesquisas'}</a>
       <a class="pill" href="${GITHUB}">GitHub ${external}</a>
     </nav>
   </header>
@@ -98,9 +93,9 @@ function footer(root, lang, showAuthor) {
     <div class="foot-grid">
       <a class="wordmark" href="${root}">${mark}<span>MERIDIAN</span></a>
       <div class="foot-groups">
-        ${group(en ? 'Research' : 'Pesquisas', articles[lang].map((p) => [`${root}pesquisas/${p.slug}/`, p.title, p.lang ?? 'pt-BR']))}
+        ${group(en ? 'Research' : 'Pesquisas', articles[lang].map((p) => [`${root}research/${p.slug}/`, p.title, p.lang ?? 'pt-BR']))}
         ${group(en ? 'Projects' : 'Projetos', projects.map((p) => [p.href, `${p.name} · ${p.lang}`]))}
-        ${group('Meridian', [[`${root}#sobre`, en ? 'About Meridian' : 'Sobre o Meridian'], [GITHUB, 'GitHub']])}
+        ${group('Meridian', [[`${root}#about`, en ? 'About Meridian' : 'Sobre o Meridian'], [GITHUB, 'GitHub']])}
       </div>
     </div>
     <div class="foot-grid foot-bottom">
@@ -119,7 +114,7 @@ function footer(root, lang, showAuthor) {
 
 const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>`;
 const statRow = (p) => `<dl class="stats">${p.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`;
-const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="#autoria">${esc(a.name)}</a>`).join(', ')}</p>`;
+const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join(', ')}</p>`;
 
 // Página inicial: laboratório, pesquisa em destaque, projetos e sobre
 function homepage(lang) {
@@ -127,55 +122,55 @@ function homepage(lang) {
   const en = lang === 'en';
   const assetRoot = en ? root : '../';
   const sorted = articles[lang];
-  const featured = sorted.find((article) => article.slug === 'lastro');
+  const featured = sorted.find((article) => article.slug === 'astra');
   const t = (english, portuguese) => copy(lang, english, portuguese);
   return layout({
     title: t('Meridian — Independent AI research', 'Meridian — Pesquisa independente em IA'),
     lang,
-    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, starting with Lastro.',
-      'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar pelo benchmark Lastro.'),
+    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, starting with What timing gives away.',
+      'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.'),
     root,
     pageClass: 'page-home',
-    body: `<main id="conteudo" class="home">
+    body: `<main id="content" class="home">
       <section class="home-intro">
         <h1 class="home-lead"><b>${t("Meridian is an independent AI research lab.", "Meridian é um laboratório independente de pesquisa em IA.")}</b> ${t('We study what AI systems claim and where those claims come from. We publish our methods, data, and results, including small studies and results that challenge our hypotheses.', 'Estudamos o que sistemas de IA afirmam e de onde tiram isso, e publicamos métodos, dados e resultados, inclusive quando são pequenos ou contrariam a hipótese.')}</h1>
       </section>
-      <section class="banner" aria-labelledby="banner-title">
-        <img src="${assetRoot}assets/horizon.webp" alt="" width="2400" height="1300">
+      <section class="banner banner-astra" aria-labelledby="banner-title">
+        <img src="${assetRoot}assets/covers/${featured.cover}" alt="" width="1672" height="941">
         <div class="banner-copy">
           <p class="banner-kicker">${t("Research in progress", "Pesquisa em andamento")}</p>
-          <h2 id="banner-title" class="banner-title">${esc(featured.title.split(':')[0])}</h2>
+          <h2 id="banner-title" class="banner-title">${esc(featured.title)}</h2>
           <p class="banner-sub">${esc(featured.summary)}</p>
-          <a class="btn btn-light" href="${root}pesquisas/${featured.slug}/">${t("Read the research", "Ler a pesquisa")} ${arrow}</a>
+          <a class="btn btn-light" href="${root}research/${featured.slug}/">${t("Read the research", "Ler a pesquisa")} ${arrow}</a>
         </div>
       </section>
       <section class="home-numbers" aria-labelledby="numbers-title">
         <div class="numbers-head">
-          <h2 id="numbers-title">${t("Lastro in numbers", "Lastro em números")}</h2>
-          <p>${t("Exploratory results from December 18, 2026, using gpt-6-luna with web search. The confirmatory study is in preparation.", "Resultados exploratórios de 18 de dezembro de 2026, com o gpt-6-luna e busca na web. O estudo confirmatório está em preparação.")}</p>
+          <h2 id="numbers-title">${t("The study in numbers", "O estudo em números")}</h2>
+          <p>${t("Exploratory results from December 19, 2026, on 10,000 GRID sentences from held-out speakers. Word timing helped with individual words. Almost every complete sentence remained wrong.", "Resultados exploratórios de 19 de dezembro de 2026, em 10 mil frases do GRID de falantes reservados. A duração das palavras ajudou a acertar palavras isoladas. Quase todas as frases completas saíram erradas.")}</p>
         </div>
         ${statRow(featured)}
       </section>
       <section class="home-research" aria-labelledby="research-title">
-        <div class="section-head"><h2 id="research-title">${t("Research", "Pesquisas")}</h2><a class="btn btn-ghost" href="${root}pesquisas/">${t("View all", "Ver todas")} ${arrow}</a></div>
+        <div class="section-head"><h2 id="research-title">${t("Research", "Pesquisas")}</h2><a class="btn btn-ghost" href="${root}research/">${t("View all", "Ver todas")} ${arrow}</a></div>
         ${sorted.map((p) => `<article class="research-row">
-          <a class="research-art" href="${root}pesquisas/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${assetRoot}assets/covers/${p.cover}" alt="" loading="lazy" width="1264" height="712"></a>
+          <a class="research-art" href="${root}research/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${assetRoot}assets/covers/${p.cover}" alt="" loading="lazy" width="1264" height="712"></a>
           <div class="research-copy">
             <p class="meta">${metaLine(p)}</p>
-            <h3><a href="${root}pesquisas/${p.slug}/" lang="${p.lang ?? 'pt-BR'}">${esc(p.title)}</a></h3>
+            <h3><a href="${root}research/${p.slug}/" lang="${p.lang ?? 'pt-BR'}">${esc(p.title)}</a></h3>
             <p class="research-summary" lang="${p.lang ?? 'pt-BR'}">${esc(p.summary)}</p>
             <dl class="announce-rows">
               <div><dt>${t("Status", "Estado")}</dt><dd lang="${p.lang ?? 'pt-BR'}">${esc(p.status)}</dd></div>
               <div><dt>${t("Topics", "Temas")}</dt><dd lang="${p.lang ?? 'pt-BR'}">${p.topics.slice(0, 3).map(esc).join(', ')}</dd></div>
             </dl>
-            <div class="btn-row"><a class="btn btn-dark" href="${root}pesquisas/${p.slug}/">${t("Read the research", "Ler a pesquisa")} ${arrow}</a>${p.links[0] ? `<a class="btn btn-ghost" href="${p.links[0].href}">${esc(p.links[0].label)} ${external}</a>` : ''}</div>
+            <div class="btn-row"><a class="btn btn-dark" href="${root}research/${p.slug}/">${t("Read the research", "Ler a pesquisa")} ${arrow}</a>${p.links[0] ? `<a class="btn btn-ghost" href="${p.links[0].href}">${esc(p.links[0].label)} ${external}</a>` : ''}</div>
           </div>
         </article>`).join('')}
       </section>
-      <section class="home-projects" id="projetos" aria-labelledby="projects-title">
+      <section class="home-projects" id="projects" aria-labelledby="projects-title">
         <div class="section-head"><h2 id="projects-title">${t("Open-source projects", "Projetos abertos")}</h2><a class="btn btn-ghost" href="${GITHUB}">GitHub ${external}</a></div>
         <div class="image-cards">${projects.map((p) => `
-          <a class="image-card" href="${p.research ? `${root}pesquisas/${p.research}/` : p.href}">
+          <a class="image-card" href="${p.research ? `${root}research/${p.research}/` : p.href}">
             <span class="image-card-art art-${p.art}"><span class="art-name">${esc(p.name)}</span></span>
             <span class="image-card-meta"><span class="lang-chip">${esc(p.lang)}</span><span>${p.research ? t('Published research', 'Pesquisa publicada') : t('Open source', 'Código aberto')}</span></span>
             <span class="image-card-title">${esc(p.name)}</span>
@@ -183,7 +178,7 @@ function homepage(lang) {
           </a>`).join('')}
         </div>
       </section>
-      <section class="home-about" id="sobre" aria-labelledby="about-title">
+      <section class="home-about" id="about" aria-labelledby="about-title">
         <h2 id="about-title">${t("About Meridian", "Sobre o Meridian")}</h2>
         <div class="about-body">
           <p>${t("The name comes from the line used as a reference for measuring position. We use source evidence as a reference for checking what models say. Each project has an open repository with its code, data, and protocol. Here we publish what we did and what remains to be tested.", "O nome vem da linha que serve de referência para medir posição: a ideia é ter um ponto fixo para comparar o que os modelos dizem com o que as fontes sustentam. Cada projeto vive em um repositório aberto, com código, dados e protocolo. Aqui ficam os textos que explicam o que foi feito e o que ainda falta.")}</p>
@@ -202,12 +197,12 @@ function researchIndex(lang) {
   const t = (english, portuguese) => copy(lang, english, portuguese);
   return layout({
     title: t('Research — Meridian', 'Pesquisas — Meridian'),
-    lang, path: 'pesquisas/',
+    lang, path: 'research/',
     description: t('Meridian’s research on how AI systems find information, cite sources, and support their claims.',
       'Pesquisas do Meridian sobre como sistemas de IA buscam informação, citam fontes e sustentam o que afirmam.'),
     root,
     pageClass: 'page-index',
-    body: `<main id="conteudo">
+    body: `<main id="content">
       <section class="index-intro" aria-labelledby="index-title">
         <p class="index-label">${t('Research', 'Pesquisas')}</p>
         <div class="index-intro-copy">
@@ -262,7 +257,7 @@ function paperPage(p) {
     theme: note ? 'dark' : 'light',
     header: 'dark',
     lang: p.lang,
-    path: `pesquisas/${p.slug}/`,
+    path: `research/${p.slug}/`,
     pageClass: note ? 'page-paper page-note' : 'page-launch page-paper',
     share: {
       image: new URL(`assets/covers/${p.cover}`, siteUrl),
@@ -270,12 +265,13 @@ function paperPage(p) {
     scripts: charts ? `<script src="${assetRoot}assets/vendor/d3.min.js" defer></script>
   <script src="${assetRoot}assets/vendor/plot.umd.min.js" defer></script>
   <script src="${assetRoot}assets/charts.js" defer></script>` : '',
-    body: `<main id="conteudo">
+    body: `<main id="content">
       <article>
-        ${note ? `<header class="note-header">
+        ${note ? `<header class="note-header note-${esc(p.slug)}">
           <img class="note-cover" src="${assetRoot}assets/covers/${esc(p.cover)}" alt="" fetchpriority="high">
           <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time></p>
           <h1 class="note-title" id="article-title">${titleLines}</h1>
+          ${p.headlineResult ? `<p class="note-result">${esc(p.headlineResult)}</p>` : ''}
           ${byline(p)}
           ${p.links[0] ? `<a class="btn btn-soft" href="${esc(p.links[0].href)}">${esc(p.links[0].label)} ${external}</a>` : ''}
         </header>` : `<header class="hero" aria-labelledby="article-title">
@@ -309,8 +305,8 @@ function paperPage(p) {
           </div>
           <aside class="r-aside">
             <dl class="r-meta">
-              <div><dt>${en ? 'Author' : 'Autoria'}</dt><dd>${p.authors.map((a) => `<a href="#autoria">${esc(a.name)}</a>`).join('<br>')}</dd></div>
-              <div><dt>${en ? 'Published' : 'Publicado'}</dt><dd><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></dd></div>
+              <div><dt>${en ? 'Author' : 'Autoria'}</dt><dd>${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join('<br>')}</dd></div>
+              <div><dt>Date</dt><dd><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></dd></div>
               <div><dt>${en ? 'Status' : 'Estado'}</dt><dd lang="${p.lang ?? 'pt-BR'}">${esc(p.status)}</dd></div>
               <div><dt>${en ? 'Type' : 'Tipo'}</dt><dd>${esc(p.kind)}</dd></div>
               <div><dt>${en ? 'Topics' : 'Temas'}</dt><dd><ul>${p.topics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
@@ -319,7 +315,7 @@ function paperPage(p) {
             <div class="r-related">
               <p class="r-related-title">${en ? 'How to cite' : 'Como citar'}</p>
               <p class="r-related-text">${esc(names(p))} (${parse(p.date)[0]}). ${en ? 'See the author section for the full citation.' : 'A referência completa e o BibTeX estão na seção de autoria.'}</p>
-              <a class="btn btn-soft btn-sm" href="#autoria">${en ? 'Cite this article' : 'Citar esta pesquisa'} ${arrow}</a>
+              <a class="btn btn-soft btn-sm" href="#author">${en ? 'Cite this article' : 'Citar esta pesquisa'} ${arrow}</a>
             </div>
           </aside>
         </div>
@@ -346,15 +342,35 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(new URL('./assets/', import.meta.url), new URL('./assets/', output), { recursive: true });
 await cp(new URL(`./data/${benchmarkFile}`, import.meta.url), new URL(`assets/${benchmarkFile}`, output));
-for (const lang of languages) {
-  const root = new URL(prefix(lang), output);
-  await mkdir(new URL('pesquisas/', root), { recursive: true });
-  await writeFile(new URL('index.html', root), homepage(lang));
-  await writeFile(new URL('pesquisas/index.html', root), researchIndex(lang));
-  for (const p of articles[lang]) {
-    const directory = new URL(`pesquisas/${p.slug}/`, root);
-    await mkdir(directory, { recursive: true });
-    await writeFile(new URL('index.html', directory), paperPage(p));
+async function writePage(path, html) {
+  const directory = new URL(path, output);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL('index.html', directory), html);
+}
+
+// Keep shared links working under both a domain root and a GitHub Pages subpath.
+async function redirect(from, to) {
+  const target = '../'.repeat(from.split('/').length - 1) + to;
+  await writePage(from, `<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <title>Page moved · Meridian</title>
+  <link rel="canonical" href="${esc(new URL(to, siteUrl))}">
+  <script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
+  <meta http-equiv="refresh" content="0;url=${esc(target)}">
+</head><body><a href="${esc(target)}">Continue to Meridian</a></body></html>`);
+}
+
+await writePage('', homepage('en'));
+await redirect('pt-br/', '');
+await writePage('research/', researchIndex('en'));
+for (const p of articles.en) {
+  await writePage(`research/${p.slug}/`, paperPage(p));
+}
+for (const oldRoot of ['pesquisas/', 'pt-br/pesquisas/']) {
+  await redirect(oldRoot, 'research/');
+  for (const p of articles.en) {
+    await redirect(`${oldRoot}${p.slug}/`, `research/${p.slug}/`);
   }
 }
-console.log(`Meridian: ${articles.en.length} publications in English and Brazilian Portuguese, ${projects.length} projects in dist/`);
+console.log(`Meridian: ${articles.en.length} publications in English, ${projects.length} projects in dist/`);

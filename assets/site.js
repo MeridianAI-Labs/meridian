@@ -2,24 +2,25 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const body = document.body;
-const language = $('[data-language]');
-if (language) {
-  try {
-    const preference = 'meridian-language';
-    language.addEventListener('click', () => {
-      try { localStorage.setItem(preference, language.dataset.language); } catch {}
-    });
-    if (body.classList.contains('page-home') && document.documentElement.lang === 'en') {
-      const preferred = localStorage.getItem(preference) || navigator.language;
-      if (preferred.toLowerCase() === 'pt-br') {
-        const destination = new URL(language.href);
-        destination.search = location.search;
-        destination.hash = location.hash;
-        location.replace(destination);
-      }
-    }
-  } catch {}
-}
+// Preserve bookmarks to the former Portuguese section names.
+const legacySections = new Map([
+  ['#resumo', '#abstract'],
+  ['#motivacao', '#motivation'],
+  ['#hipoteses', '#hypotheses'],
+  ['#metodo', '#method'],
+  ['#resultados', '#results'],
+  ['#discussao', '#discussion'],
+  ['#limitacoes', '#limitations'],
+  ['#contexto', '#related-work'],
+  ['#dados', '#data'],
+  ['#autoria', '#author'],
+  ['#referencias', '#references'],
+  ['#conteudo', '#content'],
+  ['#sobre', '#about'],
+  ['#projetos', '#projects'],
+]);
+const section = legacySections.get(location.hash);
+if (section && $(section)) location.replace(section);
 
 // Cabeçalho: borda e marca compacta ao rolar; na página de lançamento, escuro sobre o hero
 const hero = $('.hero');

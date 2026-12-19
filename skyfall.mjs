@@ -154,7 +154,7 @@ ${panel(table({
 <ol class="refs">${Object.entries(sources).map(([key, [url, label]]) => `<li id="ref-${key}"><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ol>`,
       },
       {
-        id: 'autoria',
+        id: 'author',
         title: 'Author and citation',
         html: `
 <div class="author-card">

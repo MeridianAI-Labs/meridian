@@ -1,3 +1,4 @@
+import astra from './astra.mjs';
 import { readFileSync } from 'node:fs';
 import skyfall from './skyfall.mjs';
 import lastroEnglish from './lastro-en.mjs';
@@ -9,7 +10,7 @@ Os números vêm de data/lastro.json (gerado por tools/export_lastro.py, só con
 e as referências de data/references.json (tools/export_references.py, a partir do .bib do artigo).
 
 Campos de cada publicação:
-  slug        endereço em /pesquisas/<slug>/
+  slug        endereço em /research/<slug>/
   date        AAAA-MM-DD
   layout      'paper' (abertura escura) ou 'note' (capa na coluna de leitura)
   status      linha de estado do trabalho, mostrada no topo e nos metadados
@@ -409,5 +410,5 @@ export function publicationsFor(locale) {
   const lastro = locale === 'en'
     ? lastroEnglish(lastroPortuguese, { data, charts: lastroCharts(locale), repo: REPO, refList, bibtex })
     : lastroPortuguese;
-  return [lastro, skyfall(AUTHOR, locale)];
+  return [astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
 }
