@@ -1,6 +1,6 @@
 # Meridian
 
-Meridian é um laboratório independente de pesquisa em inteligência artificial, fundado por Matheus Santos Rodrigues. Este repositório é o site do laboratório: um site estático em português que publica as pesquisas e apresenta os projetos abertos. O visual segue os padrões editoriais de anthropic.com (botões arredondados, títulos em sans, texto em serifa, figuras com moldura bege), sem usar marca, arte ou fontes da Anthropic.
+Meridian é um laboratório independente de pesquisa em inteligência artificial, fundado por Matheus Santos Rodrigues. Este repositório contém o site estático do laboratório, com inglês como idioma principal e versões em português do Brasil. O visual usa títulos em sans, texto em serifa e figuras emolduradas.
 
 ## Abrir localmente
 
@@ -13,17 +13,26 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 Abra http://127.0.0.1:8000. `node build.mjs` apaga e recria `dist/`. Publique essa pasta em qualquer hospedagem estática; os links são relativos.
 
+## GitHub Pages
+
+Em **Settings → Pages → Source**, selecione **GitHub Actions**. O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) gera e publica `dist/` quando há um push para `main`. Depois de configurar a origem, também é possível executar **Deploy Meridian to GitHub Pages** manualmente na aba **Actions**.
+
+Após a primeira publicação, o endereço do site será [meridianai-labs.github.io/meridian/](https://meridianai-labs.github.io/meridian/). Para compartilhar o artigo, use [Skyfall vs. Skydive](https://meridianai-labs.github.io/meridian/pesquisas/skyfall/).
+
 ## Páginas
 
 | Endereço | O que mostra |
 |---|---|
 | `/` | Apresentação do laboratório, pesquisa em destaque, números, projetos abertos e "Sobre", com o cartão do fundador |
 | `/pesquisas/` | Índice das pesquisas |
-| `/pesquisas/<slug>/` | O artigo: abertura escura, números de destaque, sumário, texto, coluna de metadados, citação e referências |
+| `/pesquisas/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
+| `/pt-br/` | Página inicial, índice e artigos em português do Brasil |
+
+A página inicial abre em português quando o idioma principal do navegador é `pt-BR`. O seletor no cabeçalho abre a versão correspondente e salva a preferência. Links diretos aos artigos abrem no idioma do endereço.
 
 ## Publicar uma pesquisa
 
-Adicione uma entrada em `publications.mjs`. O build recusa uma pesquisa sem `authors`, sem `slug` válido, com seções repetidas ou com `layout` diferente de `'paper'`. Campos principais:
+Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertura de lançamento ou `layout: 'note'` para a nota com fundo preto e capa na abertura. O build exige `authors`, um `slug` válido e IDs de seção únicos. Campos principais:
 
 - `heroLines`, `paperTitle`, `status`, `kind`, `topics`, `links`, `cover` e `summary`.
 - `stats`: até quatro números de destaque, mostrados logo abaixo da abertura.
@@ -42,6 +51,8 @@ python3 tools/export_references.py ../Lastro/paper/references.bib
 ```
 
 O site guarda só contagens agregadas: nenhuma resposta, trecho ou URL dos buscadores avaliados é copiado.
+
+O benchmark Skyfall usa a cópia do [baseline v1](data/skyfall-benchmark-v1.json) gerado pelo repositório SkyfallOS. A página calcula a contagem de cada categoria a partir do JSON e oferece o arquivo para download.
 
 Para um gráfico novo:
 

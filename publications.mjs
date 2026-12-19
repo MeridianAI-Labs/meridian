@@ -1,15 +1,17 @@
 import { readFileSync } from 'node:fs';
+import skyfall from './skyfall.mjs';
+import lastroEnglish from './lastro-en.mjs';
 import { chart, figure, panel, quote, table, esc } from './components.mjs';
 
 /*
-Conteúdo das pesquisas. Por enquanto, só o Lastro.
+Conteúdo das pesquisas. O artigo Skyfall fica em skyfall.mjs.
 Os números vêm de data/lastro.json (gerado por tools/export_lastro.py, só contagens agregadas)
 e as referências de data/references.json (tools/export_references.py, a partir do .bib do artigo).
 
 Campos de cada publicação:
   slug        endereço em /pesquisas/<slug>/
   date        AAAA-MM-DD
-  layout      'paper' (abertura escura + leitura em três colunas)
+  layout      'paper' (abertura escura) ou 'note' (capa na coluna de leitura)
   status      linha de estado do trabalho, mostrada no topo e nos metadados
   title       título em português; heroLines quebra o título da abertura
   paperTitle  título original do artigo, usado na citação
@@ -96,10 +98,10 @@ const bibtex = `@misc{santosrodrigues2026lastro,
   url    = {${REPO}}
 }`;
 
-export default [
-  {
+const lastroPortuguese = {
     slug: 'lastro',
     date: '2026-12-18',
+    lang: 'pt-BR',
     layout: 'paper',
     status: 'Rascunho de trabalho, sem revisão por pares',
     title: 'Lastro: as fontes sustentam a resposta?',
@@ -366,5 +368,46 @@ ${chart({
         html: refList,
       },
     ],
-  },
+};
+
+const englishQuestions = [
+  'HTTP 301 vs. 308 redirects', 'DNS record TTL', 'Relativistic corrections for GPS',
+  'Red Moon in a total eclipse', 'Boiling water at altitude', 'Marine heatwave',
+  'Antibiotics for influenza', 'World vs. intangible heritage', 'Pix special refunds (MED)',
+  'Cl@ve PIN vs. Permanente', 'What PRODES measures', 'Meteoalerta red warning',
+  'Federal environmental licensing', 'Yellow recycling bin', 'National health card (SUS)',
+  'Individual health card', 'SiSU vs. ProUni', 'Homologación vs. equivalencia',
+  'Minimum motorcycle passenger age', 'Urban speed limit', 'LAI vs. Fala.BR',
+  'Certificado vs. volante de empadronamiento', 'Livro de Registro dos Saberes', 'Bien de Interés Cultural',
 ];
+const englishCollections = {
+  'Piloto · 4 perguntas': 'Pilot · 4 questions',
+  'Rodada 2 · 24 perguntas': 'Round 2 · 24 questions',
+  'Extensão em chinês · 6 perguntas': 'Chinese extension · 6 questions',
+  'Piloto': 'Pilot',
+  'Rodada 2': 'Round 2',
+  'Piloto (4)': 'Pilot · 4 questions',
+  'Rodada 2 (24)': 'Round 2 · 24 questions',
+  'Extensão pareada (6)': 'Matched extension · 6 questions',
+};
+export function lastroCharts(locale) {
+  if (locale !== 'en') return chartData;
+  const translate = (rows) => rows.map((r) => ({ ...r, collection: englishCollections[r.collection] }));
+  const short = Object.fromEntries(data.questions.map((q, i) => [q.id, englishQuestions[i]]));
+  return {
+    ...chartData,
+    lang: { en: 'English', es: 'Spanish', pt: 'Portuguese', zh: 'Simplified Chinese' },
+    stratum: { global: 'Global', brazil: 'Brazil', spain: 'Spain' },
+    precision: translate(chartData.precision),
+    labels: translate(chartData.labels),
+    questions: chartData.questions.map((r) => ({ ...r, short: short[r.question] })),
+    retrospective: translate(chartData.retrospective),
+  };
+}
+
+export function publicationsFor(locale) {
+  const lastro = locale === 'en'
+    ? lastroEnglish(lastroPortuguese, { data, charts: lastroCharts(locale), repo: REPO, refList, bibtex })
+    : lastroPortuguese;
+  return [lastro, skyfall(AUTHOR, locale)];
+}

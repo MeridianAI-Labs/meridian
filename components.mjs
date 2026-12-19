@@ -33,8 +33,8 @@ export const quote = (html) => `<blockquote class="pull">${html}</blockquote>`;
  * `id` escolhe o desenho e os dados em chartData; `table` é a mesma informação em tabela,
  * sempre presente no HTML, recolhida em "Ver os dados em tabela" (e visível sem JavaScript).
  */
-export function chart({ id, title, caption, table: data }) {
+export function chart({ id, title, caption, table: data, lang = 'pt-BR' }) {
   const body = `<div class="plot" data-chart="${esc(id)}" role="img" aria-label="${esc(title)}"></div>
-  <details class="data-view"><summary>Ver os dados em tabela</summary>${data}</details>`;
+  <details class="data-view"><summary>${lang === 'en' ? 'View data table' : 'Ver os dados em tabela'}</summary>${data}</details>`;
   return figure({ title, body, caption });
 }

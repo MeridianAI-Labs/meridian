@@ -2,6 +2,24 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const body = document.body;
+const language = $('[data-language]');
+if (language) {
+  try {
+    const preference = 'meridian-language';
+    language.addEventListener('click', () => {
+      try { localStorage.setItem(preference, language.dataset.language); } catch {}
+    });
+    if (body.classList.contains('page-home') && document.documentElement.lang === 'en') {
+      const preferred = localStorage.getItem(preference) || navigator.language;
+      if (preferred.toLowerCase() === 'pt-br') {
+        const destination = new URL(language.href);
+        destination.search = location.search;
+        destination.hash = location.hash;
+        location.replace(destination);
+      }
+    }
+  } catch {}
+}
 
 // Cabeçalho: borda e marca compacta ao rolar; na página de lançamento, escuro sobre o hero
 const hero = $('.hero');
@@ -56,14 +74,15 @@ if (explorer) {
 // Citação: copiar o BibTeX
 $$('[data-cite]').forEach((box) => {
   const button = $('[data-copy]', box);
+  const en = document.documentElement.lang === 'en';
   button?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText($('pre', box).textContent);
-      button.textContent = 'Copiado';
+      button.textContent = en ? 'Copied' : 'Copiado';
     } catch {
       getSelection().selectAllChildren($('pre', box));
-      button.textContent = 'Selecionado: use Ctrl+C';
+      button.textContent = en ? 'Selected. Press Ctrl+C.' : 'Selecionado: use Ctrl+C';
     }
-    setTimeout(() => { button.textContent = 'Copiar BibTeX'; }, 2400);
+    setTimeout(() => { button.textContent = en ? 'Copy BibTeX' : 'Copiar BibTeX'; }, 2400);
   });
 });

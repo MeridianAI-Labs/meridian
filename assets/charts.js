@@ -6,14 +6,20 @@
   const source = document.getElementById('chart-data');
   if (!source || !window.Plot) return;
   const data = JSON.parse(source.textContent);
+  const en = document.documentElement.lang === 'en';
+  const t = (english, portuguese) => en ? english : portuguese;
+  const range = (low, high) => `${fmt(low)} ${t('to', 'a')} ${fmt(high)}`;
+  const pairCount = (count, total, value) =>
+    t(`${count} of ${total} verifiable pairs supported (${fmt(value)}%)`,
+      `${count} de ${total} pares verificáveis sustentados (${fmt(value)}%)`);
 
   const LANG_COLOR = { en: '#257de0', es: '#f47230', pt: '#00b894', zh: '#6a4ce2' };
-  const LANG_SHORT = { en: 'Inglês', es: 'Espanhol', pt: 'Português', zh: 'Chinês' };
+  const LANG_SHORT = { ...data.lang, zh: t('Chinese', 'Chinês') };
   const LABELS = [
-    { key: 'supported', name: 'Sustentada', color: '#00876c', text: '#fff' },
-    { key: 'partial', name: 'Parcial', color: '#4cc49d', text: '#141413' },
-    { key: 'unsupported', name: 'Não sustentada', color: '#f0682a', text: '#141413' },
-    { key: 'unverifiable', name: 'Inverificável', color: '#b0aea5', text: '#141413' },
+    { key: 'supported', name: t('Supported', 'Sustentada'), color: '#00876c', text: '#fff' },
+    { key: 'partial', name: t('Partial', 'Parcial'), color: '#4cc49d', text: '#141413' },
+    { key: 'unsupported', name: t('Unsupported', 'Não sustentada'), color: '#f0682a', text: '#141413' },
+    { key: 'unverifiable', name: t('Unverifiable', 'Inverificável'), color: '#b0aea5', text: '#141413' },
   ];
   const INK = '#141413';
   const MUTED = '#5e5d59';
@@ -21,7 +27,7 @@
   const TRACK = '#f0eee6';
   const HEAT = ['#e6f3ee', '#005c48'];
 
-  const fmt = (v, d = 1) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  const fmt = (v, d = 1) => v.toLocaleString(document.documentElement.lang, { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
   const pct = (a, b) => (b ? (100 * a) / b : null);
   const narrow = (w) => w < 440;
   const langLabel = (l, w) => (narrow(w) ? l.toUpperCase() : LANG_SHORT[l]);
@@ -84,15 +90,15 @@
 
   const DRAW = {
     precision(host, width) {
-      group(data.precision, 'collection').forEach(([collection, rows]) => {
+      group(data.precision, 'collection').forEach(([collection, rows], gi, all) => {
         panel(host, collection, bars(rows.map((r) => {
           const v = pct(r.supported, r.verifiable);
           return {
             y: langLabel(r.lang, width), value: v, color: LANG_COLOR[r.lang],
             text: `${fmt(v)}% · ${r.supported}/${r.verifiable}`, short: `${fmt(v, 0)}%`,
-            tip: `${data.lang[r.lang]} · ${collection}\n${r.supported} de ${r.verifiable} pares verificáveis sustentados por inteiro (${fmt(v)}%)`,
+            tip: `${data.lang[r.lang]} · ${collection}\n${pairCount(r.supported, r.verifiable, v)}`,
           };
-        }), width, { axis: collection.startsWith('Extensão') }));
+        }), width, { axis: gi === all.length - 1 }));
       });
     },
 
@@ -117,7 +123,7 @@
           axis: null,
           marks: [
             Plot.barX(flat, Plot.stackX({ ...stack, fill: (d) => d.label.color, insetLeft: 1, insetRight: 1,
-              title: (d) => `${data.lang[d.lang]} · ${collection}\n${d.label.name}: ${d.n} de ${d.total} pares (${fmt(pct(d.n, d.total))}%)`,
+              title: (d) => `${data.lang[d.lang]} · ${collection}\n${d.label.name}: ${d.n} ${t('of', 'de')} ${d.total} ${t('pairs', 'pares')} (${fmt(pct(d.n, d.total))}%)`,
               tip: { ...tipStyle } })),
             Plot.text(flat, Plot.stackX({ ...stack, text: (d) => ((d.n / d.total) * inner >= 24 ? d.n : ''), fill: (d) => d.label.text, fontWeight: 600, fontVariant: 'tabular-nums' })),
             Plot.axisY({ tickSize: 0, tickPadding: 10, fontWeight: 600, fontSize: 14, fill: INK }),
@@ -130,8 +136,8 @@
     bootstrap(host, width) {
       const small = narrow(width);
       const rows = data.bootstrap.map((b) => ({
-        ...b, y: `${langLabel(b.lang, width)} − ${small ? 'EN' : 'Inglês'}`, color: LANG_COLOR[b.lang],
-        tip: `${data.lang[b.lang]} menos inglês\nDiferença: ${fmt(b.diff)} p.p.\nIntervalo de 95%: ${fmt(b.low)} a ${fmt(b.high)} p.p.`,
+        ...b, y: `${langLabel(b.lang, width)} − ${small ? 'EN' : data.lang.en}`, color: LANG_COLOR[b.lang],
+        tip: `${data.lang[b.lang]} − ${data.lang.en}\n${t('Difference', 'Diferença')}: ${fmt(b.diff)} ${t('pp', 'p.p.')}\n${t('95% interval', 'Intervalo de 95%')}: ${range(b.low, b.high)} ${t('pp', 'p.p.')}`,
       }));
       panel(host, null, Plot.plot({
         ...base(width),
@@ -143,16 +149,16 @@
         marks: [
           Plot.gridX({ ticks: [-20, -10, 10], stroke: GRID, strokeOpacity: 1 }),
           Plot.ruleX([0], { stroke: INK, strokeWidth: 1.5 }),
-          Plot.text(['← menor que no inglês'], { x: -1, frameAnchor: 'top', dy: -18, textAnchor: 'end', fill: MUTED }),
-          Plot.text(['maior →'], { x: 1, frameAnchor: 'top', dy: -18, textAnchor: 'start', fill: MUTED }),
+          Plot.text([t('← lower than English', '← menor que no inglês')], { x: -1, frameAnchor: 'top', dy: -18, textAnchor: 'end', fill: MUTED }),
+          Plot.text([t('higher →', 'maior →')], { x: 1, frameAnchor: 'top', dy: -18, textAnchor: 'start', fill: MUTED }),
           Plot.ruleY(rows, { y: 'y', x1: 'low', x2: 'high', stroke: 'color', strokeWidth: 3, strokeLinecap: 'round' }),
           Plot.tickX(rows, { y: 'y', x: 'low', stroke: 'color', strokeWidth: 2, inset: 8 }),
           Plot.tickX(rows, { y: 'y', x: 'high', stroke: 'color', strokeWidth: 2, inset: 8 }),
           Plot.dot(rows, { y: 'y', x: 'diff', r: 7, fill: 'color', stroke: '#fff', strokeWidth: 2 }),
           small ? Plot.text(rows, { y: 'y', x: 'diff', text: (d) => `${fmt(d.diff)}`, dy: -16, fill: INK, fontWeight: 600 })
-            : Plot.text(rows, { y: 'y', x: 'high', text: (d) => `${fmt(d.diff)} p.p.`, dx: 14, textAnchor: 'start', fill: INK, fontWeight: 600 }),
+            : Plot.text(rows, { y: 'y', x: 'high', text: (d) => `${fmt(d.diff)} ${t('pp', 'p.p.')}`, dx: 14, textAnchor: 'start', fill: INK, fontWeight: 600 }),
           Plot.axisY({ tickSize: 0, tickPadding: 12, fontWeight: 600, fontSize: 14, fill: INK }),
-          Plot.axisX({ tickSize: 0, fill: MUTED, ticks: [-20, -10, 0, 10], tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`.replace('-', '−')), label: 'Diferença de precisão (pontos percentuais)', labelAnchor: 'center', labelArrow: 'none', labelOffset: 36 }),
+          Plot.axisX({ tickSize: 0, fill: MUTED, ticks: [-20, -10, 0, 10], tickFormat: (d) => (d > 0 ? `+${d}` : `${d}`.replace('-', '−')), label: t('Difference in citation precision (percentage points)', 'Diferença de precisão (pontos percentuais)'), labelAnchor: 'center', labelArrow: 'none', labelOffset: 36 }),
           Plot.tip(rows, Plot.pointerY({ y: 'y', x: 'diff', title: 'tip', ...tipStyle })),
         ],
       }));
@@ -162,9 +168,9 @@
       const small = narrow(width);
       const rows = data.bounds.map((b) => ({
         ...b, y: langLabel(b.lang, width), color: LANG_COLOR[b.lang],
-        tip: `${data.lang[b.lang]}\nEstimativa estrita: ${fmt(b.strict)}%\nPior caso: ${fmt(b.low)}% · melhor caso: ${fmt(b.high)}%`,
+        tip: `${data.lang[b.lang]}\n${t('Strict estimate', 'Estimativa estrita')}: ${fmt(b.strict)}%\n${t('Worst case', 'Pior caso')}: ${fmt(b.low)}% · ${t('best case', 'melhor caso')}: ${fmt(b.high)}%`,
       }));
-      legend(host, [{ name: 'Estimativa estrita', cls: 'is-dot' }, { name: 'Pior e melhor caso', cls: 'is-range' }]);
+      legend(host, [{ name: t('Strict estimate', 'Estimativa estrita'), cls: 'is-dot' }, { name: t('Worst and best cases', 'Pior e melhor caso'), cls: 'is-range' }]);
       panel(host, null, Plot.plot({
         ...base(width),
         height: rows.length * 44 + 46,
@@ -178,7 +184,7 @@
           Plot.dot(rows, { y: 'y', x: 'strict', r: 6, fill: 'color', stroke: '#fff', strokeWidth: 2 }),
           small ? null : Plot.text(rows, { y: 'y', x: 78, text: (d) => (d.low === d.high ? `${fmt(d.strict)}%` : `${fmt(d.low)}–${fmt(d.high)}%`), dx: 12, textAnchor: 'start', fill: INK, fontWeight: 600 }),
           Plot.axisY({ tickSize: 0, tickPadding: 12, fontWeight: 600, fontSize: 14, fill: INK }),
-          Plot.axisX({ tickSize: 0, fill: MUTED, ticks: [60, 65, 70, 75], tickFormat: (d) => `${d}%`, label: 'Precisão de citação, rodada 2', labelAnchor: 'center', labelArrow: 'none', labelOffset: 36 }),
+          Plot.axisX({ tickSize: 0, fill: MUTED, ticks: [60, 65, 70, 75], tickFormat: (d) => `${d}%`, label: t('Round 2 citation precision', 'Precisão de citação, rodada 2'), labelAnchor: 'center', labelArrow: 'none', labelOffset: 36 }),
           Plot.tip(rows, Plot.pointerY({ y: 'y', x: 'strict', title: 'tip', ...tipStyle })),
         ],
       }));
@@ -186,12 +192,12 @@
 
     strata(host, width) {
       group(data.strata, 'stratum').forEach(([stratum, rows], gi, all) => {
-        panel(host, `Perguntas ${stratum === 'global' ? 'globais' : `sobre ${stratum === 'brazil' ? 'o Brasil' : 'a Espanha'}`}`, bars(rows.map((r) => {
+        panel(host, data.stratum[stratum], bars(rows.map((r) => {
           const v = pct(r.supported, r.verifiable);
           return {
             y: langLabel(r.lang, width), value: v, color: LANG_COLOR[r.lang],
             text: `${fmt(v)}% · ${r.supported}/${r.verifiable}`, short: `${fmt(v, 0)}%`,
-            tip: `${data.lang[r.lang]} · ${data.stratum[stratum]}\n${r.supported} de ${r.verifiable} pares verificáveis sustentados (${fmt(v)}%)`,
+            tip: `${data.lang[r.lang]} · ${data.stratum[stratum]}\n${pairCount(r.supported, r.verifiable, v)}`,
           };
         }), width, { axis: gi === all.length - 1 }));
       });
@@ -201,7 +207,7 @@
       const small = narrow(width);
       const color = Plot.scale({ color: { type: 'linear', domain: [0, 100], range: HEAT, interpolate: 'lab' } });
       const key = el('div', 'plot-legend heat-key');
-      key.innerHTML = `<span>0%</span><span class="heat-ramp" style="background:linear-gradient(90deg, ${HEAT[0]}, ${HEAT[1]})"></span><span>100%</span><span class="plot-swatch is-empty"></span><span>sem pares verificáveis</span>`;
+      key.innerHTML = `<span>0%</span><span class="heat-ramp" style="background:linear-gradient(90deg, ${HEAT[0]}, ${HEAT[1]})"></span><span>100%</span><span class="plot-swatch is-empty"></span><span>${t('no verifiable pairs', 'sem pares verificáveis')}</span>`;
       host.append(key);
       const langs = ['en', 'es', 'pt'];
       const marginLeft = small ? Math.round(width * 0.54) : Math.min(260, Math.max(120, width * 0.42));
@@ -215,7 +221,7 @@
             fill: value == null ? TRACK : color.apply(value),
             ink: value != null && d3.lab(color.apply(value)).l < 58 ? '#fff' : INK,
             label: v ? `${r.supported}/${v}` : '—',
-            tip: `${r.short} · ${data.lang[r.lang]}\n${v ? `${r.supported} de ${v} pares verificáveis sustentados (${fmt(value)}%)` : 'Nenhum par verificável'}\nParcial ${r.partial} · Não sustentada ${r.unsupported} · Inverificável ${r.unverifiable}`,
+            tip: `${r.short} · ${data.lang[r.lang]}\n${v ? pairCount(r.supported, v, value) : t('No verifiable pairs', 'Nenhum par verificável')}\n${LABELS.slice(1).map((label) => `${label.name} ${r[label.key]}`).join(' · ')}`,
           };
         });
         const order = [...new Set(rows.map((r) => r.short))];
@@ -240,9 +246,9 @@
     retrospective(host, width) {
       data.retrospective.forEach((r, gi, all) => {
         const langs = ['en', 'es', 'pt', 'zh'].filter((l) => r[l] != null);
-        panel(host, r.collection.replace('(', '· ').replace(')', ' perguntas').replace('Matched extension', 'Seis perguntas da extensão'), bars(langs.map((l) => ({
+        panel(host, en ? r.collection : r.collection.replace('(', '· ').replace(')', ' perguntas'), bars(langs.map((l) => ({
           y: langLabel(l, width), value: r[l], color: LANG_COLOR[l], text: `${fmt(r[l])}%`,
-          tip: `${data.lang[l]} · ${r.collection}\nPontuação estrita média: ${fmt(r[l])}%`,
+          tip: `${data.lang[l]} · ${r.collection}\n${t('Mean strict score', 'Pontuação estrita média')}: ${fmt(r[l])}%`,
         })), width, { axis: gi === all.length - 1 }));
       });
     },
@@ -253,7 +259,7 @@
         return {
           y: langLabel(c.lang, width), value: v, color: LANG_COLOR[c.lang],
           text: `${fmt(v)}% · ${c.cited}/${c.sentences}`, short: `${fmt(v, 0)}%`,
-          tip: `${data.lang[c.lang]}\n${c.cited} de ${c.sentences} frases com pelo menos uma citação (${fmt(v)}%), em ${c.answers} respostas`,
+          tip: `${data.lang[c.lang]}\n${t(`${c.cited} of ${c.sentences} sentences with at least one citation (${fmt(v)}%) across ${c.answers} answers`, `${c.cited} de ${c.sentences} frases com pelo menos uma citação (${fmt(v)}%), em ${c.answers} respostas`)}`,
         };
       }), width));
     },
@@ -269,7 +275,7 @@
       host.classList.add('is-drawn');
     } catch (error) {
       host.replaceChildren();
-      console.error(`Gráfico ${host.dataset.chart}:`, error);
+      console.error(`${t('Chart', 'Gráfico')} ${host.dataset.chart}:`, error);
     }
   };
   const hosts = [...document.querySelectorAll('.plot[data-chart]')];
