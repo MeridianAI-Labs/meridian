@@ -622,6 +622,9 @@ html.is-entering body { animation: page-enter .52s cubic-bezier(.2, .7, .2, 1) b
   background: linear-gradient(#000 0%, rgb(0 0 0 / .3) 28%, transparent 64%, #000 100%);
 }
 .note-header .eyebrow { opacity: 1; animation: none; color: var(--muted); }
+.meta:has(.edited) { flex-wrap: wrap; row-gap: 6px; line-height: 1.35; }
+.meta .edited, .index-publication .meta .edited { color: var(--muted); }
+.note-header .eyebrow .edited { display: inline-block; letter-spacing: 0; text-transform: none; font-weight: 400; }
 .note-title {
   max-width: 22ch; text-wrap: balance;
   font: 700 clamp(34px, 4vw, 56px)/1.06 var(--sans); letter-spacing: -.035em;

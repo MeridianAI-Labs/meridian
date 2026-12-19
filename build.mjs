@@ -27,6 +27,13 @@ const shortDate = (iso) => { const [y, m, d] = parse(iso); return `${d} ${months
 const englishDate = (iso, month = 'short') => new Intl.DateTimeFormat('en-US', {
   year: 'numeric', month, day: 'numeric', timeZone: 'UTC',
 }).format(new Date(iso));
+const englishDateTime = (iso) => new Intl.DateTimeFormat('en-US', {
+  year: 'numeric', month: 'long', day: 'numeric',
+  hour: 'numeric', minute: '2-digit', timeZone: 'America/Sao_Paulo', timeZoneName: 'short',
+}).format(new Date(iso));
+const editedHtml = (p, en) => p.updated
+  ? `<span class="edited">${en ? 'Last edited' : 'Última edição'} <time datetime="${esc(p.updated)}">${englishDateTime(p.updated)}</time></span>`
+  : '';
 
 const names = (p) => p.authors.map((a) => a.name).join(', ');
 const pad = (i) => String(i + 1).padStart(2, '0');
@@ -63,7 +70,7 @@ function layout({ title, description, root, body, theme = 'light', header = them
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${assetRoot}assets/site.css">
-  <script src="${assetRoot}assets/site.js" defer></script>
+  <script src="${assetRoot}assets/site.js?v=2" defer></script>
   ${scripts}
 </head>
 <body class="theme-${theme} ${pageClass}" data-header="${header}">
@@ -112,7 +119,7 @@ function footer(root, lang, showAuthor) {
   </footer>`;
 }
 
-const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>`;
+const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>${p.updated ? `<span class="edited">${p.lang === 'en' ? 'Last edited' : 'Última edição'} <time datetime="${esc(p.updated)}">${englishDate(p.updated.slice(0, 10))}</time></span>` : ''}`;
 const statRow = (p) => `<dl class="stats">${p.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`;
 const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join(', ')}</p>`;
 
@@ -127,7 +134,7 @@ function homepage(lang) {
   return layout({
     title: t('Meridian — Independent AI research', 'Meridian — Pesquisa independente em IA'),
     lang,
-    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, starting with What timing gives away.',
+    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, including our study of speech timing in silent video.',
       'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.'),
     root,
     pageClass: 'page-home',
@@ -138,7 +145,7 @@ function homepage(lang) {
       <section class="banner banner-astra" aria-labelledby="banner-title">
         <img src="${assetRoot}assets/covers/${featured.cover}" alt="" width="1672" height="941">
         <div class="banner-copy">
-          <p class="banner-kicker">${t("Research in progress", "Pesquisa em andamento")}</p>
+          <p class="banner-kicker">${t("Completed study", "Estudo concluído")}</p>
           <h2 id="banner-title" class="banner-title">${esc(featured.title)}</h2>
           <p class="banner-sub">${esc(featured.summary)}</p>
           <a class="btn btn-light" href="${root}research/${featured.slug}/">${t("Read the research", "Ler a pesquisa")} ${arrow}</a>
@@ -147,7 +154,7 @@ function homepage(lang) {
       <section class="home-numbers" aria-labelledby="numbers-title">
         <div class="numbers-head">
           <h2 id="numbers-title">${t("The study in numbers", "O estudo em números")}</h2>
-          <p>${t("Exploratory results from December 19, 2026, on 10,000 GRID sentences from held-out speakers. Word timing helped with individual words. Almost every complete sentence remained wrong.", "Resultados exploratórios de 19 de dezembro de 2026, em 10 mil frases do GRID de falantes reservados. A duração das palavras ajudou a acertar palavras isoladas. Quase todas as frases completas saíram erradas.")}</p>
+          <p>${t("Results from December 19, 2026. Annotated word timing helped with individual GRID words. On 1,000 clips of one speaker, our motion-based word estimates performed worse than guessing by position alone.", "Resultados de 19 de dezembro de 2026. A duração anotada das palavras ajudou a acertar palavras isoladas do GRID. O vídeo mudo de um falante reservado não recuperou esses tempos, e quase todas as frases completas saíram erradas.")}</p>
         </div>
         ${statRow(featured)}
       </section>
@@ -220,7 +227,7 @@ function researchIndex(lang) {
           ${sorted.map((p) => `<article class="index-publication" lang="${p.lang ?? 'pt-BR'}">
             <a class="card" href="${p.slug}/" aria-labelledby="publication-${p.slug}">
               <span class="card-cover"><img src="${assetRoot}assets/covers/${p.cover}" alt="" loading="lazy" width="1264" height="712"></span>
-              <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></p>
+              <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time>${editedHtml(p, en)}</p>
               <h3 class="card-title" id="publication-${p.slug}">${esc(p.title)} ${arrow}</h3>
               <p class="card-summary">${esc(p.summary)}</p>
             </a>
@@ -269,7 +276,7 @@ function paperPage(p) {
       <article>
         ${note ? `<header class="note-header note-${esc(p.slug)}">
           <img class="note-cover" src="${assetRoot}assets/covers/${esc(p.cover)}" alt="" fetchpriority="high">
-          <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time></p>
+          <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time>${p.updated ? ` · ${editedHtml(p, en)}` : ''}</p>
           <h1 class="note-title" id="article-title">${titleLines}</h1>
           ${p.headlineResult ? `<p class="note-result">${esc(p.headlineResult)}</p>` : ''}
           ${byline(p)}
@@ -277,7 +284,7 @@ function paperPage(p) {
         </header>` : `<header class="hero" aria-labelledby="article-title">
           <div class="horizon" aria-hidden="true"><img src="${assetRoot}assets/horizon.webp" alt="" width="2400" height="1300" fetchpriority="high"></div>
           <div class="stage">
-            <p class="eyebrow">${en ? 'Research article' : 'Artigo de pesquisa'} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time></p>
+            <p class="eyebrow">${en ? 'Research article' : 'Artigo de pesquisa'} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time>${p.updated ? ` · ${editedHtml(p, en)}` : ''}</p>
             <h1 class="name" id="article-title">${titleLines}</h1>
             <div class="hero-by">${byline(p)}<p class="hero-status">${esc(p.status)}</p></div>
             <nav class="contents" aria-label="${en ? 'Article highlights' : 'Destaques desta publicação'}">
@@ -307,6 +314,7 @@ function paperPage(p) {
             <dl class="r-meta">
               <div><dt>${en ? 'Author' : 'Autoria'}</dt><dd>${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join('<br>')}</dd></div>
               <div><dt>Date</dt><dd><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></dd></div>
+              ${p.updated ? `<div><dt>${en ? 'Last edited' : 'Última edição'}</dt><dd><time datetime="${esc(p.updated)}">${englishDateTime(p.updated)}</time></dd></div>` : ''}
               <div><dt>${en ? 'Status' : 'Estado'}</dt><dd lang="${p.lang ?? 'pt-BR'}">${esc(p.status)}</dd></div>
               <div><dt>${en ? 'Type' : 'Tipo'}</dt><dd>${esc(p.kind)}</dd></div>
               <div><dt>${en ? 'Topics' : 'Temas'}</dt><dd><ul>${p.topics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></dd></div>
@@ -355,14 +363,14 @@ async function redirect(from, to) {
 <html lang="en"><head>
   <meta charset="utf-8">
   <title>Page moved · Meridian</title>
-  <link rel="canonical" href="${esc(new URL(to, siteUrl))}">
+  <link rel="canonical" href="${esc(new URL(to === 'index.html' ? '' : to, siteUrl))}">
   <script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
   <meta http-equiv="refresh" content="0;url=${esc(target)}">
 </head><body><a href="${esc(target)}">Continue to Meridian</a></body></html>`);
 }
 
 await writePage('', homepage('en'));
-await redirect('pt-br/', '');
+await redirect('pt-br/', 'index.html');
 await writePage('research/', researchIndex('en'));
 for (const p of articles.en) {
   await writePage(`research/${p.slug}/`, paperPage(p));

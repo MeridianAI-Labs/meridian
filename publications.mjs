@@ -12,6 +12,7 @@ e as referências de data/references.json (tools/export_references.py, a partir 
 Campos de cada publicação:
   slug        endereço em /research/<slug>/
   date        AAAA-MM-DD
+  updated     AAAA-MM-DDTHH:MM:SS-03:00, shown as last edited when a published change lands
   layout      'paper' (abertura escura) ou 'note' (capa na coluna de leitura)
   status      linha de estado do trabalho, mostrada no topo e nos metadados
   title       título em português; heroLines quebra o título da abertura
