@@ -1,0 +1,90 @@
+// All articles are present in the static HTML. Enhance the archive only when JS runs.
+(() => {
+  const root = document.querySelector('.page-index main');
+  const list = root.querySelector('.index-publications');
+  const count = root.querySelector('#result-count');
+  const clear = root.querySelector('#clear-search');
+  const pages = root.querySelector('.archive-pages');
+  const fields = [...root.querySelectorAll('input, select')];
+  const views = root.querySelectorAll('[data-view]');
+  const pageSize = 12;
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+  const articles = [...list.children].map(node => {
+    const { title, topics, kind, date } = node.dataset;
+    const tags = JSON.parse(topics);
+    const text = normalize([node.textContent, ...tags, date, node.querySelector('a').pathname].join(' '));
+    return { node, title, tags, kind, date, text };
+  });
+  let page = 1;
+  let view = 'grid';
+
+  function render(historyAction) {
+    const { q, topic, kind, year, sort } = Object.fromEntries(fields.map(f => [f.name, f.value]));
+    const words = normalize(q.trim()).split(/\s+/);
+    const results = articles.filter(p => (!topic || p.tags.includes(topic)) &&
+      (!kind || p.kind === kind) && p.date.startsWith(year) && words.every(word => p.text.includes(word)));
+    if (sort === 'oldest') results.sort((a, b) => a.date.localeCompare(b.date));
+    if (sort === 'title') results.sort((a, b) => a.title.localeCompare(b.title, 'en'));
+
+    const total = results.length;
+    const last = Math.max(1, Math.ceil(total / pageSize));
+    page = Math.max(1, Math.min(page, last));
+    const start = (page - 1) * pageSize;
+    list.classList.toggle('is-list', view === 'list');
+    list.replaceChildren(...results.slice(start, start + pageSize).map(p => p.node));
+    views.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
+    count.textContent = total === 1 ? '1 publication' : total + ' publications';
+    clear.hidden = !(q || topic || year || kind || sort);
+    root.querySelector('.empty').hidden = total > 0;
+    pages.hidden = last === 1;
+    pages.querySelector('span').textContent = 'Page ' + page + ' of ' + last;
+    pages.querySelector('[data-step="-1"]').disabled = page === 1;
+    pages.querySelector('[data-step="1"]').disabled = page === last;
+
+    if (historyAction) {
+      const url = new URL(location.href);
+      for (const [name, value] of [...fields.map(f => [f.name, f.value]),
+        ['view', view === 'list' ? view : ''], ['page', page > 1 ? page : '']]) {
+        if (value) url.searchParams.set(name, value);
+        else url.searchParams.delete(name);
+      }
+      history[historyAction](null, '', url);
+    }
+  }
+
+  function restore() {
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      field.value = params.get(field.name) || '';
+      if (field.selectedIndex === -1) field.selectedIndex = 0;
+    }
+    view = params.get('view') === 'list' ? 'list' : 'grid';
+    page = Number.parseInt(params.get('page'), 10) || 1;
+    render();
+  }
+
+  for (const field of fields) field.addEventListener('input', () => {
+    page = 1;
+    render('replaceState');
+  });
+  views.forEach(b => b.addEventListener('click', () => {
+    view = b.dataset.view;
+    render('replaceState');
+  }));
+  clear.addEventListener('click', () => {
+    fields.forEach(f => { f.value = ''; });
+    page = 1;
+    render('replaceState');
+    root.querySelector('input').focus();
+  });
+  pages.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    page += Number(b.dataset.step);
+    render('pushState');
+    count.focus({ preventScroll: true });
+    count.scrollIntoView({ block: 'start' });
+  }));
+  window.addEventListener('popstate', restore);
+  restore();
+  root.querySelector('.archive-search').hidden = false;
+  root.querySelector('.archive-toolbar').hidden = false;
+})();

@@ -352,7 +352,7 @@ ${chart({
   <div class="author-body">
     <p class="author-name">${AUTHOR.name}</p>
     <p class="author-role">${AUTHOR.role}</p>
-    <p>Engenheiro de software full-stack que estuda sistemas construindo-os do zero. Projetos abertos anteriores incluem o Bedrock, um motor de armazenamento chave-valor durável a falhas, e o Proxima, um mecanismo de busca vetorial por vizinhos aproximados, ambos em Rust e documentados com benchmarks reproduzíveis. Interesses de pesquisa: avaliação de geração aumentada por recuperação, tecnologia de linguagem para espanhol e português, e a infraestrutura que serve sistemas de IA em produção.</p>
+    <p>Engenheiro de software full-stack que estuda sistemas construindo-os do zero. Interesses de pesquisa: avaliação de geração aumentada por recuperação, tecnologia de linguagem para espanhol e português, e a infraestrutura que serve sistemas de IA em produção.</p>
     <p class="author-links"><a href="${AUTHOR.github}">GitHub</a><a href="${REPO}">Lastro</a></p>
   </div>
 </div>

@@ -150,7 +150,7 @@ ${plot('coverage', 'Sentences with at least one citation in round 2', 'Coverage 
   <div class="author-body">
     <p class="author-name">${esc(author.name)}</p>
     <p class="author-role">${esc(author.role)}</p>
-    <p>Matheus is a full-stack developer who studies systems by building them. His open projects include Bedrock, a crash-durable key-value store, and Proxima, a vector search engine. His research interests include retrieval-augmented generation evaluation, language technology for Spanish and Portuguese, and AI infrastructure.</p>
+    <p>Matheus is a full-stack developer who studies systems by building them. His research interests include retrieval-augmented generation evaluation, language technology for Spanish and Portuguese, and AI infrastructure.</p>
     <p class="author-links"><a href="${author.github}">GitHub</a><a href="${repo}">Lastro</a></p>
   </div>
 </div>

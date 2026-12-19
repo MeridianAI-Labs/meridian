@@ -23,11 +23,15 @@ O site publicado fica em [meridianpapers.com](https://meridianpapers.com/). Para
 
 | Endereço | O que mostra |
 |---|---|
-| `/` | Apresentação do laboratório, pesquisa em destaque, números, projetos abertos e informações sobre o laboratório |
-| `/research/` | Apresentação do laboratório, ilustração e pesquisas recentes |
+| `/` | Missão, animação do método de pesquisa, apresentação do laboratório e até cinco pesquisas recentes |
+| `/projects/` | Projetos, repositórios e pesquisas relacionadas |
+| `/projects/skyfall/` | Skyfall, código, resultados por teste do benchmark offline e artigo |
+| `/research/` | Busca por título, resumo, tema e autor, filtros de tipo, tema e ano, ordenação e exibição em grade ou lista |
 | `/research/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
 
 O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. O idioma do navegador não altera a página.
+
+O arquivo de pesquisa usa os metadados das publicações para montar os filtros. Com JavaScript ativo, mostra 12 resultados por página e mantém a busca no endereço. Sem JavaScript, todos os artigos continuam acessíveis.
 
 ## Publicar uma pesquisa
 
@@ -38,7 +42,7 @@ Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertur
 - `heroToc`: ids das seções que aparecem no índice da abertura.
 - `sections`: lista de `{ id, title, html }`. O sumário lateral e a barra de seção vêm daqui.
 
-Os projetos da página inicial ficam na lista `projects`, no topo de `build.mjs`.
+Cadastre projetos em `projects.mjs`. Use `research` para associar o slug de um artigo. Preserve os endereços publicados ao atualizar um projeto.
 
 ## Dados e gráficos
 

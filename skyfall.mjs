@@ -4,10 +4,10 @@ import skyfallPortuguese from './skyfall-pt.mjs';
 
 export const SKYFALL_REPO = 'https://github.com/SkyfallOS-Labs/SkyfallOS';
 export const benchmarkFile = 'skyfall-benchmark-v1.json';
-const baseline = JSON.parse(readFileSync(new URL(`./data/${benchmarkFile}`, import.meta.url), 'utf8'));
-const goals = Object.values(baseline.rubric).flatMap(Object.values);
-const passes = goals.filter((result) => result === true).length;
-const pending = goals.filter((result) => result === null).length;
+export const baseline = JSON.parse(readFileSync(new URL(`./data/${benchmarkFile}`, import.meta.url), 'utf8'));
+export const goals = Object.values(baseline.rubric).flatMap(Object.values);
+export const passes = goals.filter((result) => result === true).length;
+export const pending = goals.filter((result) => result === null).length;
 const benchmarkRows = Object.entries(baseline.rubric).map(([area, rubric]) => {
   const results = Object.values(rubric);
   return [esc(area), ...[true, false, null].map((status) => results.filter((result) => result === status).length)];
