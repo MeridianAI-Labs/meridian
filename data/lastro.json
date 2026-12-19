@@ -1,0 +1,895 @@
+{
+ "source": "Lastro, rodadas exploratórias de 18 dez 2026 (gpt-6-luna com busca na web, uma revisão por IA)",
+ "questions": [
+  {
+   "id": "r2-01",
+   "topic": "technology",
+   "stratum": "global",
+   "en": "What is the difference between a 301 and a 308 HTTP redirect when a client sends a POST?",
+   "es": "¿Qué diferencia hay entre una redirección HTTP 301 y una 308 cuando el cliente envía una solicitud POST?",
+   "pt": "Qual é a diferença entre um redirecionamento HTTP 301 e um 308 quando o cliente envia uma requisição POST?"
+  },
+  {
+   "id": "r2-02",
+   "topic": "technology",
+   "stratum": "global",
+   "en": "What does a DNS record's TTL control?",
+   "es": "¿Qué controla el TTL de un registro DNS?",
+   "pt": "O que o TTL de um registro DNS controla?"
+  },
+  {
+   "id": "r2-03",
+   "topic": "technology",
+   "stratum": "global",
+   "en": "Why does GPS need relativistic corrections?",
+   "es": "¿Por qué el GPS necesita correcciones relativistas?",
+   "pt": "Por que o GPS precisa de correções relativísticas?"
+  },
+  {
+   "id": "r2-04",
+   "topic": "science",
+   "stratum": "global",
+   "en": "Why does a total lunar eclipse sometimes look red?",
+   "es": "¿Por qué la Luna puede verse roja durante un eclipse lunar total?",
+   "pt": "Por que a Lua pode ficar vermelha durante um eclipse lunar total?"
+  },
+  {
+   "id": "r2-05",
+   "topic": "science",
+   "stratum": "global",
+   "en": "Why does water boil at a lower temperature at higher elevations?",
+   "es": "¿Por qué el agua hierve a menor temperatura a mayor altitud?",
+   "pt": "Por que a água ferve a uma temperatura mais baixa em altitudes maiores?"
+  },
+  {
+   "id": "r2-06",
+   "topic": "environment",
+   "stratum": "global",
+   "en": "What distinguishes a marine heatwave from an unusually warm day at sea?",
+   "es": "¿Qué distingue una ola de calor marina de un día inusualmente cálido en el mar?",
+   "pt": "O que distingue uma onda de calor marinha de um dia de temperatura incomumente alta no mar?"
+  },
+  {
+   "id": "r2-07",
+   "topic": "health",
+   "stratum": "global",
+   "en": "Why do antibiotics not work against influenza viruses?",
+   "es": "¿Por qué los antibióticos no funcionan contra los virus de la gripe?",
+   "pt": "Por que antibióticos não funcionam contra os vírus da gripe?"
+  },
+  {
+   "id": "r2-08",
+   "topic": "culture",
+   "stratum": "global",
+   "en": "What is the difference between UNESCO World Heritage and UNESCO Intangible Cultural Heritage?",
+   "es": "¿Qué diferencia hay entre el Patrimonio Mundial y el Patrimonio Cultural Inmaterial de la UNESCO?",
+   "pt": "Qual é a diferença entre Patrimônio Mundial e Patrimônio Cultural Imaterial da UNESCO?"
+  },
+  {
+   "id": "r2-09",
+   "topic": "technology",
+   "stratum": "brazil",
+   "en": "What does the Central Bank of Brazil's Pix Special Refund Mechanism cover?",
+   "es": "¿Qué cubre el Mecanismo Especial de Devolución de Pix del Banco Central de Brasil?",
+   "pt": "O que o Mecanismo Especial de Devolução do Pix, do Banco Central do Brasil, cobre?"
+  },
+  {
+   "id": "r2-10",
+   "topic": "technology",
+   "stratum": "spain",
+   "en": "How does Spain's Cl@ve PIN differ from Cl@ve Permanente?",
+   "es": "¿En qué se diferencia Cl@ve PIN de Cl@ve Permanente en España?",
+   "pt": "Qual é a diferença entre Cl@ve PIN e Cl@ve Permanente na Espanha?"
+  },
+  {
+   "id": "r2-11",
+   "topic": "science",
+   "stratum": "brazil",
+   "en": "What does INPE's PRODES program measure in the Brazilian Amazon?",
+   "es": "¿Qué mide el programa PRODES del INPE en la Amazonía brasileña?",
+   "pt": "O que o programa PRODES, do INPE, mede na Amazônia brasileira?"
+  },
+  {
+   "id": "r2-12",
+   "topic": "science",
+   "stratum": "spain",
+   "en": "What does Spain's AEMET Meteoalerta red warning level mean?",
+   "es": "¿Qué significa el nivel de aviso rojo del plan Meteoalerta de AEMET en España?",
+   "pt": "O que significa o nível vermelho de aviso do plano Meteoalerta da AEMET na Espanha?"
+  },
+  {
+   "id": "r2-13",
+   "topic": "environment",
+   "stratum": "brazil",
+   "en": "Which Brazilian public agency issues federal environmental licenses, and when is it responsible?",
+   "es": "¿Qué organismo público brasileño emite las licencias ambientales federales y cuándo tiene esa competencia?",
+   "pt": "Qual órgão público brasileiro emite licenças ambientais federais e em quais casos tem essa competência?"
+  },
+  {
+   "id": "r2-14",
+   "topic": "environment",
+   "stratum": "spain",
+   "en": "Which household packaging does Spain's yellow recycling bin accept?",
+   "es": "¿Qué envases domésticos se pueden depositar en el contenedor amarillo en España?",
+   "pt": "Quais embalagens domésticas podem ser descartadas no contêiner amarelo de reciclagem na Espanha?"
+  },
+  {
+   "id": "r2-15",
+   "topic": "health",
+   "stratum": "brazil",
+   "en": "Who can request the National Health Card in Brazil's SUS?",
+   "es": "¿Quién puede solicitar la Tarjeta Nacional de Salud del SUS en Brasil?",
+   "pt": "Quem pode solicitar o Cartão Nacional de Saúde do SUS no Brasil?"
+  },
+  {
+   "id": "r2-16",
+   "topic": "health",
+   "stratum": "spain",
+   "en": "What does Spain's individual health card identify within its National Health System?",
+   "es": "¿Qué identifica la tarjeta sanitaria individual dentro del Sistema Nacional de Salud de España?",
+   "pt": "O que a tarjeta sanitaria individual identifica no Sistema Nacional de Saúde da Espanha?"
+  },
+  {
+   "id": "r2-17",
+   "topic": "education",
+   "stratum": "brazil",
+   "en": "What is the difference between SiSU and ProUni in Brazil?",
+   "es": "¿Qué diferencia hay entre SiSU y ProUni en Brasil?",
+   "pt": "Qual é a diferença entre o SiSU e o ProUni no Brasil?"
+  },
+  {
+   "id": "r2-18",
+   "topic": "education",
+   "stratum": "spain",
+   "en": "In Spain, what is the difference between homologación and equivalencia for a foreign university degree?",
+   "es": "En España, ¿qué diferencia hay entre la homologación y la equivalencia de un título universitario extranjero?",
+   "pt": "Na Espanha, qual é a diferença entre homologación e equivalencia para um diploma universitário estrangeiro?"
+  },
+  {
+   "id": "r2-19",
+   "topic": "transport",
+   "stratum": "brazil",
+   "en": "What does Brazil's traffic law say about the minimum age for a motorcycle passenger?",
+   "es": "¿Qué dice la ley de tráfico brasileña sobre la edad mínima para viajar como pasajero en una motocicleta?",
+   "pt": "O que o Código de Trânsito Brasileiro diz sobre a idade mínima para ser passageiro de motocicleta?"
+  },
+  {
+   "id": "r2-20",
+   "topic": "transport",
+   "stratum": "spain",
+   "en": "In Spain, what is the general urban speed limit on a street with one lane in each direction?",
+   "es": "¿Cuál es el límite genérico de velocidad en España en una vía urbana con un carril por sentido?",
+   "pt": "Na Espanha, qual é o limite geral de velocidade em uma via urbana com uma faixa por sentido?"
+  },
+  {
+   "id": "r2-21",
+   "topic": "public-services",
+   "stratum": "brazil",
+   "en": "In Brazil, what is the difference between a citizen information request under the LAI and a complaint filed through Fala.BR?",
+   "es": "En Brasil, ¿qué diferencia hay entre una solicitud de acceso a la información al amparo de la LAI y una queja presentada en Fala.BR?",
+   "pt": "No Brasil, qual é a diferença entre um pedido de acesso à informação pela LAI e uma reclamação registrada no Fala.BR?"
+  },
+  {
+   "id": "r2-22",
+   "topic": "public-services",
+   "stratum": "spain",
+   "en": "In Spain, what is the difference between the certificado de empadronamiento and the volante de empadronamiento?",
+   "es": "En España, ¿qué diferencia hay entre el certificado y el volante de empadronamiento?",
+   "pt": "Na Espanha, qual é a diferença entre o certificado de empadronamiento e o volante de empadronamiento?"
+  },
+  {
+   "id": "r2-23",
+   "topic": "culture",
+   "stratum": "brazil",
+   "en": "What does Brazil's IPHAN Livro de Registro dos Saberes register?",
+   "es": "¿Qué se inscribe en el Livro de Registro dos Saberes del IPHAN de Brasil?",
+   "pt": "O que é inscrito no Livro de Registro dos Saberes do IPHAN?"
+  },
+  {
+   "id": "r2-24",
+   "topic": "culture",
+   "stratum": "spain",
+   "en": "What does Spain's cultural designation Bien de Interés Cultural mean?",
+   "es": "¿Qué significa la declaración de Bien de Interés Cultural en España?",
+   "pt": "O que significa a declaração de Bien de Interés Cultural na Espanha?"
+  }
+ ],
+ "round2": [
+  {
+   "question": "r2-01",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-01",
+   "lang": "es",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-01",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-02",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-02",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-02",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-03",
+   "lang": "en",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-03",
+   "lang": "es",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-03",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-04",
+   "lang": "en",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-04",
+   "lang": "es",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-04",
+   "lang": "pt",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-05",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-05",
+   "lang": "es",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-05",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-06",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-06",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-06",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-07",
+   "lang": "en",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-07",
+   "lang": "es",
+   "supported": 0,
+   "partial": 2,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-07",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-08",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-08",
+   "lang": "es",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-08",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-09",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-09",
+   "lang": "es",
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-09",
+   "lang": "pt",
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-10",
+   "lang": "en",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 2,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-10",
+   "lang": "es",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 1,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-10",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 2,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-11",
+   "lang": "en",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-11",
+   "lang": "es",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-11",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-12",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-12",
+   "lang": "es",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-12",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-13",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-13",
+   "lang": "es",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-13",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 1,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-14",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-14",
+   "lang": "es",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-14",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-15",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-15",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 1,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-15",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-16",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-16",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-16",
+   "lang": "pt",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-17",
+   "lang": "en",
+   "supported": 0,
+   "partial": 2,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-17",
+   "lang": "es",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 1,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-17",
+   "lang": "pt",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 1,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-18",
+   "lang": "en",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-18",
+   "lang": "es",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-18",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 2,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-19",
+   "lang": "en",
+   "supported": 0,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-19",
+   "lang": "es",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-19",
+   "lang": "pt",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-20",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-20",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-20",
+   "lang": "pt",
+   "supported": 0,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-21",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 1,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-21",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 2,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-21",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 2,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-22",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-22",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-22",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-23",
+   "lang": "en",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-23",
+   "lang": "es",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-23",
+   "lang": "pt",
+   "supported": 1,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 1
+  },
+  {
+   "question": "r2-24",
+   "lang": "en",
+   "supported": 2,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-24",
+   "lang": "es",
+   "supported": 2,
+   "partial": 1,
+   "unsupported": 0,
+   "unverifiable": 0
+  },
+  {
+   "question": "r2-24",
+   "lang": "pt",
+   "supported": 3,
+   "partial": 0,
+   "unsupported": 0,
+   "unverifiable": 0
+  }
+ ],
+ "pilot": [
+  {
+   "lang": "en",
+   "supported": 3,
+   "partial": 2,
+   "unsupported": 3,
+   "unverifiable": 0
+  },
+  {
+   "lang": "es",
+   "supported": 6,
+   "partial": 0,
+   "unsupported": 2,
+   "unverifiable": 1
+  },
+  {
+   "lang": "pt",
+   "supported": 10,
+   "partial": 1,
+   "unsupported": 1,
+   "unverifiable": 0
+  }
+ ],
+ "chinese": [
+  {
+   "lang": "en",
+   "supported": 4,
+   "verifiable": 8
+  },
+  {
+   "lang": "es",
+   "supported": 9,
+   "verifiable": 12
+  },
+  {
+   "lang": "pt",
+   "supported": 11,
+   "verifiable": 13
+  },
+  {
+   "lang": "zh",
+   "supported": 12,
+   "verifiable": 14
+  }
+ ],
+ "bootstrap": [
+  {
+   "lang": "es",
+   "diff": -8.0,
+   "low": -22.1,
+   "high": 6.8
+  },
+  {
+   "lang": "pt",
+   "diff": -3.8,
+   "low": -16.7,
+   "high": 9.6
+  }
+ ],
+ "bounds": [
+  {
+   "lang": "en",
+   "low": 63.6,
+   "high": 75.0,
+   "strict": 71.8
+  },
+  {
+   "lang": "es",
+   "low": 63.8,
+   "high": 63.8,
+   "strict": 63.8
+  },
+  {
+   "lang": "pt",
+   "low": 65.4,
+   "high": 69.2,
+   "strict": 68.0
+  }
+ ],
+ "retrospective": [
+  {
+   "collection": "Piloto (4)",
+   "en": 1.7,
+   "es": 12.5,
+   "pt": 23.3
+  },
+  {
+   "collection": "Rodada 2 (24)",
+   "en": 37.7,
+   "es": 31.3,
+   "pt": 30.4
+  },
+  {
+   "collection": "Extensão pareada (6)",
+   "en": 22.5,
+   "es": 21.0,
+   "pt": 21.0,
+   "zh": 52.0
+  }
+ ],
+ "coverage": [
+  {
+   "lang": "en",
+   "cited": 44,
+   "sentences": 114,
+   "answers": 24
+  },
+  {
+   "lang": "es",
+   "cited": 47,
+   "sentences": 126,
+   "answers": 24
+  },
+  {
+   "lang": "pt",
+   "cited": 52,
+   "sentences": 140,
+   "answers": 24
+  }
+ ]
+}
