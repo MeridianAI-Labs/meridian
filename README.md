@@ -23,8 +23,8 @@ Após a primeira publicação, o endereço do site será [meridianai-labs.github
 
 | Endereço | O que mostra |
 |---|---|
-| `/` | Apresentação do laboratório, pesquisa em destaque, números, projetos abertos e "Sobre", com o cartão do fundador |
-| `/pesquisas/` | Índice das pesquisas |
+| `/` | Apresentação do laboratório, pesquisa em destaque, números, projetos abertos e informações sobre o laboratório |
+| `/pesquisas/` | Apresentação do laboratório, ilustração e pesquisas recentes |
 | `/pesquisas/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
 | `/pt-br/` | Página inicial, índice e artigos em português do Brasil |
 

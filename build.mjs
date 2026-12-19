@@ -51,7 +51,7 @@ function layout({ title, description, root, body, theme = 'light', header = them
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="author" content="${esc(AUTHOR.name)}">
+  ${path ? `<meta name="author" content="${esc(AUTHOR.name)}">` : ''}
   <meta name="theme-color" content="${header === 'dark' ? '#0f0f0e' : '#faf9f5'}">
   <link rel="canonical" href="${esc(canonical)}">
   ${[...languages, 'x-default'].map((locale) => `<link rel="alternate" hreflang="${locale}" href="${esc(new URL(`${prefix(locale)}${path}`, siteUrl))}">`).join('\n  ')}
@@ -86,12 +86,12 @@ function layout({ title, description, root, body, theme = 'light', header = them
     </nav>
   </header>
   ${body}
-  ${footer(root, lang)}
+  ${footer(root, lang, Boolean(path))}
 </body>
 </html>`;
 }
 
-function footer(root, lang) {
+function footer(root, lang, showAuthor) {
   const en = lang === 'en';
   const group = (label, links) => `<details class="foot-group"><summary>${label}${chevron}</summary><ul>${links.map(([href, text, lang]) => `<li><a href="${href}"${lang ? ` lang="${lang}"` : ''}>${esc(text)}</a></li>`).join('')}</ul></details>`;
   return `<footer class="site-footer">
@@ -100,11 +100,11 @@ function footer(root, lang) {
       <div class="foot-groups">
         ${group(en ? 'Research' : 'Pesquisas', articles[lang].map((p) => [`${root}pesquisas/${p.slug}/`, p.title, p.lang ?? 'pt-BR']))}
         ${group(en ? 'Projects' : 'Projetos', projects.map((p) => [p.href, `${p.name} · ${p.lang}`]))}
-        ${group('Meridian', [[`${root}#sobre`, en ? 'About Meridian' : 'Sobre e fundador'], [GITHUB, 'GitHub']])}
+        ${group('Meridian', [[`${root}#sobre`, en ? 'About Meridian' : 'Sobre o Meridian'], [GITHUB, 'GitHub']])}
       </div>
     </div>
     <div class="foot-grid foot-bottom">
-      <p class="foot-copy">© 2026 Meridian · ${esc(AUTHOR.name)}</p>
+      <p class="foot-copy">© 2026 Meridian${showAuthor ? ` · ${esc(AUTHOR.name)}` : ''}</p>
       <div class="foot-mission">
         <p class="foot-label">${en ? 'Purpose' : 'Propósito'}</p>
         <p>${en ? 'Independent, open research into how AI systems find information, cite sources, and make claims. Text is licensed under CC BY 4.0 and code under MIT.' : 'Pesquisa independente e aberta sobre como sistemas de IA buscam, citam e afirmam. Textos sob CC BY 4.0, código sob MIT.'}</p>
@@ -121,7 +121,7 @@ const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span
 const statRow = (p) => `<dl class="stats">${p.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`;
 const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="#autoria">${esc(a.name)}</a>`).join(', ')}</p>`;
 
-// Página inicial: laboratório, pesquisa em destaque, projetos e fundador
+// Página inicial: laboratório, pesquisa em destaque, projetos e sobre
 function homepage(lang) {
   const root = './';
   const en = lang === 'en';
@@ -132,14 +132,13 @@ function homepage(lang) {
   return layout({
     title: t('Meridian — Independent AI research', 'Meridian — Pesquisa independente em IA'),
     lang,
-    description: t(`Meridian is an independent AI research lab founded by ${AUTHOR.name}. Explore open methods, data, and results, starting with Lastro.`,
-      `Meridian é um laboratório independente de pesquisa em IA fundado por ${AUTHOR.name}. Métodos, dados e resultados abertos, a começar pelo benchmark Lastro.`),
+    description: t('Meridian is an independent AI research lab. Explore open methods, data, and results, starting with Lastro.',
+      'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar pelo benchmark Lastro.'),
     root,
     pageClass: 'page-home',
     body: `<main id="conteudo" class="home">
       <section class="home-intro">
         <h1 class="home-lead"><b>${t("Meridian is an independent AI research lab.", "Meridian é um laboratório independente de pesquisa em IA.")}</b> ${t('We study what AI systems claim and where those claims come from. We publish our methods, data, and results, including small studies and results that challenge our hypotheses.', 'Estudamos o que sistemas de IA afirmam e de onde tiram isso, e publicamos métodos, dados e resultados, inclusive quando são pequenos ou contrariam a hipótese.')}</h1>
-        <p class="founder-line">${t('Founded by', 'Fundado por')} <a href="#sobre">${esc(AUTHOR.name)}</a></p>
       </section>
       <section class="banner" aria-labelledby="banner-title">
         <img src="${assetRoot}assets/horizon.webp" alt="" width="2400" height="1300">
@@ -166,7 +165,6 @@ function homepage(lang) {
             <h3><a href="${root}pesquisas/${p.slug}/" lang="${p.lang ?? 'pt-BR'}">${esc(p.title)}</a></h3>
             <p class="research-summary" lang="${p.lang ?? 'pt-BR'}">${esc(p.summary)}</p>
             <dl class="announce-rows">
-              <div><dt>${t("Author", "Autoria")}</dt><dd>${esc(names(p))}</dd></div>
               <div><dt>${t("Status", "Estado")}</dt><dd lang="${p.lang ?? 'pt-BR'}">${esc(p.status)}</dd></div>
               <div><dt>${t("Topics", "Temas")}</dt><dd lang="${p.lang ?? 'pt-BR'}">${p.topics.slice(0, 3).map(esc).join(', ')}</dd></div>
             </dl>
@@ -189,16 +187,6 @@ function homepage(lang) {
         <h2 id="about-title">${t("About Meridian", "Sobre o Meridian")}</h2>
         <div class="about-body">
           <p>${t("The name comes from the line used as a reference for measuring position. We use source evidence as a reference for checking what models say. Each project has an open repository with its code, data, and protocol. Here we publish what we did and what remains to be tested.", "O nome vem da linha que serve de referência para medir posição: a ideia é ter um ponto fixo para comparar o que os modelos dizem com o que as fontes sustentam. Cada projeto vive em um repositório aberto, com código, dados e protocolo. Aqui ficam os textos que explicam o que foi feito e o que ainda falta.")}</p>
-          <div class="author-card">
-            <div class="author-mono" aria-hidden="true">MR</div>
-            <div class="author-body">
-              <p class="author-kicker">${t("Founder and researcher", "Fundador e pesquisador")}</p>
-              <p class="author-name">${esc(AUTHOR.name)}</p>
-              <p class="author-role">${esc(t('Software engineer and independent researcher, Brazil', AUTHOR.role))}</p>
-              <p>${t("A full-stack software engineer who studies systems by building them, from storage and vector search engines in Rust to evaluations of AI search. He designed Lastro, built its benchmark, and wrote up the analysis.", "Engenheiro de software full-stack que estuda sistemas construindo-os do zero, de motores de armazenamento e busca vetorial em Rust à avaliação de buscadores com IA. Concebeu, construiu e escreveu o Lastro, do benchmark à análise.")}</p>
-              <p class="author-links"><a href="${GITHUB}">GitHub</a><a href="${root}pesquisas/lastro/#autoria">${t("Lastro credits", "Créditos do Lastro")}</a></p>
-            </div>
-          </div>
         </div>
       </section>
     </main>`,
@@ -211,7 +199,6 @@ function researchIndex(lang) {
   const en = lang === 'en';
   const assetRoot = en ? root : '../../';
   const sorted = articles[lang];
-  const [lead] = sorted;
   const t = (english, portuguese) => copy(lang, english, portuguese);
   return layout({
     title: t('Research — Meridian', 'Pesquisas — Meridian'),
@@ -221,26 +208,30 @@ function researchIndex(lang) {
     root,
     pageClass: 'page-index',
     body: `<main id="conteudo">
-      <section class="index-intro">
-        <h1>${t("Research on how AI systems find information, cite sources, and support their claims.", "Pesquisas sobre como sistemas de IA buscam informação, citam fontes e sustentam o que afirmam.")}</h1>
-        <p class="index-note">${t("Each study shares its methods, data, and code. New work appears here as it becomes available.", "Cada pesquisa traz método, dados e código abertos. Novas pesquisas entram aqui à medida que ficam prontas para leitura.")}</p>
-      </section>
-      <section class="feature-split" aria-label="${t('Featured research', 'Destaque')}">
-        <div class="feature-copy">
-          <p class="meta">${metaLine(lead)}</p>
-          <h2><a href="${lead.slug}/">${esc(lead.title)}</a></h2>
-          <p>${esc(lead.summary)}</p>
-          <p class="feature-by">${t("By", "Por")} ${esc(names(lead))}</p>
-          <a class="btn btn-dark-soft" href="${lead.slug}/">${t("Read", "Ler")} ${arrow}</a>
+      <section class="index-intro" aria-labelledby="index-title">
+        <p class="index-label">${t('Research', 'Pesquisas')}</p>
+        <div class="index-intro-copy">
+          <h1 id="index-title">${t('How well do AI systems work in practice?', 'Como os sistemas de IA se saem na prática?')}</h1>
+          <p class="index-note">${t(
+            'Meridian is an independent AI research lab. We build open benchmarks to see how AI tools handle real tasks, from backing up search answers with sources to controlling a Mac by voice.',
+            'Meridian é um laboratório independente de pesquisa em IA. Criamos benchmarks abertos para avaliar como ferramentas de IA lidam com tarefas reais, de sustentar respostas de busca com fontes a controlar um Mac por voz.',
+          )}</p>
         </div>
-        <a class="feature-art" href="${lead.slug}/" tabindex="-1" aria-hidden="true"><img src="${assetRoot}assets/covers/${lead.cover}" alt=""></a>
       </section>
-      <section class="archive" aria-labelledby="archive-count">
-        <div class="archive-bar"><p class="count" id="archive-count"><span>${sorted.length}</span> ${sorted.length === 1 ? t('publication', 'publicação') : t('publications', 'publicações')}</p></div>
-        <table class="list-table">
-          <thead><tr><th>${t("Title", "Título")}</th><th>${t("Description", "Descrição")}</th><th>${t("Type", "Tipo")}</th><th>${t("Date", "Data")}</th></tr></thead>
-          <tbody>${sorted.map((p) => `<tr><td><a href="${p.slug}/" lang="${p.lang ?? 'pt-BR'}">${esc(p.title)}</a></td><td><span class="clip" lang="${p.lang ?? 'pt-BR'}">${esc(p.summary)}</span></td><td>${esc(p.kind)}</td><td><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></td></tr>`).join('')}</tbody>
-        </table>
+      <img class="index-art" src="${assetRoot}assets/research-terrain.webp" alt="" width="2172" height="724" fetchpriority="high">
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="section-head"><h2 id="archive-title">${t('Latest research', 'Pesquisas recentes')}</h2></div>
+        <div class="index-publications">
+          ${sorted.map((p) => `<article class="index-publication" lang="${p.lang ?? 'pt-BR'}">
+            <a class="card" href="${p.slug}/" aria-labelledby="publication-${p.slug}">
+              <span class="card-cover"><img src="${assetRoot}assets/covers/${p.cover}" alt="" loading="lazy" width="1264" height="712"></span>
+              <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></p>
+              <h3 class="card-title" id="publication-${p.slug}">${esc(p.title)} ${arrow}</h3>
+              <p class="card-summary">${esc(p.summary)}</p>
+            </a>
+            <p class="index-byline">${t('By', 'Por')} ${esc(names(p))}</p>
+          </article>`).join('')}
+        </div>
       </section>
     </main>`,
   });
