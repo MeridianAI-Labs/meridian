@@ -87,3 +87,45 @@ $$('[data-cite]').forEach((box) => {
     setTimeout(() => { button.textContent = en ? 'Copy BibTeX' : 'Copiar BibTeX'; }, 2400);
   });
 });
+
+// Transições entre páginas: View Transitions quando houver; senão, fade curto
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const supportsPageTransitions = 'onpagereveal' in window;
+const samePage = (url) => url.origin === location.origin && url.pathname === location.pathname && url.search === location.search;
+
+const internalLink = (anchor, event) => {
+  if (!anchor || event.defaultPrevented || event.button !== 0) return null;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return null;
+  if (anchor.target && anchor.target !== '_self') return null;
+  if (anchor.hasAttribute('download')) return null;
+  const href = anchor.getAttribute('href');
+  if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return null;
+  let url;
+  try { url = new URL(anchor.href, location.href); } catch { return null; }
+  if (url.origin !== location.origin) return null;
+  if (samePage(url)) return null;
+  return url;
+};
+
+if (!supportsPageTransitions && !reducedMotion.matches) {
+  const root = document.documentElement;
+  root.classList.add('is-entering');
+  root.addEventListener('animationend', (event) => {
+    if (event.target === document.body) root.classList.remove('is-entering');
+  });
+  addEventListener('pageshow', () => root.classList.remove('is-leaving'));
+
+  let navigating = false;
+  addEventListener('click', (event) => {
+    const url = internalLink(event.target.closest('a[href]'), event);
+    if (!url || navigating) return;
+    event.preventDefault();
+    navigating = true;
+    root.classList.add('is-leaving');
+    const go = () => { if (navigating) { navigating = false; location.href = url.href; } };
+    document.body.addEventListener('transitionend', (e) => {
+      if (e.target === document.body && e.propertyName === 'opacity') go();
+    }, { once: true });
+    setTimeout(go, 360);
+  });
+}
