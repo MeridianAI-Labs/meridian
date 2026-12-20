@@ -1,3 +1,6 @@
+import firstQuestion from './first-question.mjs';
+import alike from './alike.mjs';
+import opusForecast from './opus.mjs';
 import astra from './astra.mjs';
 import { readFileSync } from 'node:fs';
 import skyfall from './skyfall.mjs';
@@ -411,5 +414,5 @@ export function publicationsFor(locale) {
   const lastro = locale === 'en'
     ? lastroEnglish(lastroPortuguese, { data, charts: lastroCharts(locale), repo: REPO, refList, bibtex })
     : lastroPortuguese;
-  return [astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
+  return [alike(), firstQuestion(), opusForecast(), astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
 }

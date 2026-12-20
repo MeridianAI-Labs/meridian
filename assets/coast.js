@@ -53,76 +53,135 @@
     cancelAnimationFrame(frame);
     button.hidden = false;
     button.textContent = paused ? 'Play animations' : 'Pause animations';
-    syncDots();
+    syncChart();
     if (visible && !paused) {
       last = performance.now();
       frame = requestAnimationFrame(animate);
     }
   }
 
-  // An unstructured field resolves into a grid, then disperses again.
-  const dots = document.querySelector('.lab-evidence canvas');
-  const plot = dots.getContext('2d');
-  const columns = 96;
-  const count = columns * 64;
-  const rows = Math.ceil(count / columns);
-  const points = Array.from({ length: count }, (_, i) => {
-    const angle = i * 2.399963;
-    const radius = Math.sqrt(i / count);
-    return {
-      x: 360 + Math.cos(angle) * radius * 340,
-      y: 255 + Math.sin(angle) * radius * 220,
-      endX: 20 + (i % columns) * 680 / (columns - 1),
-      endY: 35 + Math.floor(i / columns) * 440 / (rows - 1),
-      accent: i % columns === columns / 2,
-    };
-  });
-  let dotsVisible = false, dotsFrame, progress = .5, previous;
-  function drawDots(t) {
-    plot.clearRect(0, 0, 720, 510);
-    const ease = (1 - Math.cos(t * Math.PI * 2)) / 2;
-    plot.fillStyle = '#254747';
-    for (const point of points) {
-      if (point.accent) continue;
-      const x = point.x + (point.endX - point.x) * ease;
-      const y = point.y + (point.endY - point.y) * ease;
-      plot.fillRect(x - 1, y - 1, 2, 2);
+  // The shoreline is fixed. Only the survey resolution changes.
+  const chart = document.querySelector('.lab-evidence canvas');
+  const ink = chart.getContext('2d');
+  const plate = document.createElement('canvas');
+  const tau = Math.PI * 2;
+  const sea = '#204748';
+  const vermilion = '#b73c1c';
+  const paper = '#e8e6dc';
+  const samples = 1536;
+  function coast(i, level = 1) {
+    const a = tau * i / samples;
+    const depth = Math.max(0, 1 - level);
+    const wave = n => Math.sin(a * n + n * 1.4 + depth * 2.2);
+    const hills = .16 * wave(3) + .11 * wave(5) + .085 * wave(9) + .05 * wave(16);
+    const rocks = .033 * wave(29) + .023 * wave(47) + .014 * wave(93) + .01 * wave(157) + .006 * wave(337);
+    const r = level * (.94 + hills * Math.min(1, level ** 2) + rocks * Math.exp(-6 * Math.abs(1 - level)));
+    const x = 220 * r * Math.cos(a);
+    const y = 145 * r * Math.sin(a);
+    return [360 + x + .32 * y + depth * 67, 250 + y - .36 * x - depth * 22];
+  }
+  function engrave(scale) {
+    plate.width = chart.width;
+    plate.height = chart.height;
+    const g = plate.getContext('2d');
+    g.scale(scale, scale);
+    g.strokeStyle = sea;
+    g.save();
+    g.translate(360, 250);
+    g.globalAlpha = .35;
+    for (let i = 0; i < 180; i++) {
+      g.rotate(tau / 180);
+      g.beginPath();
+      g.moveTo(232, 0);
+      g.lineTo(i % 15 ? 236 : 244, 0);
+      g.stroke();
     }
-    for (const point of points) {
-      if (!point.accent) continue;
-      plot.beginPath();
-      plot.arc(point.x + (point.endX - point.x) * ease, point.y + (point.endY - point.y) * ease, 2.5, 0, Math.PI * 2);
-      plot.fillStyle = '#b53917';
-      plot.fill();
+    g.globalAlpha = .19;
+    g.beginPath();
+    g.arc(0, 0, 229, 0, tau);
+    g.moveTo(-308, 0);
+    g.lineTo(308, 0);
+    g.moveTo(0, -250);
+    g.lineTo(0, 250);
+    g.stroke();
+    g.restore();
+    // Contours are etched once, independently of the animated traverse.
+    for (let j = 39; j > 0; j--) {
+      const level = j / 32;
+      g.beginPath();
+      for (let i = 0; i < samples; i++) g.lineTo(...coast(i, level));
+      g.closePath();
+      if (j === 32) {
+        g.globalAlpha = 1;
+        g.fillStyle = paper;
+        g.fill();
+      }
+      g.globalAlpha = j > 32 ? (40 - j) / 18 : .78;
+      g.lineWidth = j === 32 ? 2 : j > 32 ? .9 : j % 5 ? 1 : 1.9;
+      g.stroke();
     }
+  }
+
+  const survey = Array.from({ length: 64 }, (_, i) => coast(i * samples / 64));
+  let chartVisible = false, chartFrame, progress = motion.matches ? .28 : 0, previous;
+  function drawChart(t) {
+    ink.clearRect(0, 0, 720, 510);
+    ink.drawImage(plate, 0, 0, 720, 510);
+    // Subdivide each chord, letting the new survey marks settle on the coast.
+    const phase = 3 * (1 - Math.cos(t * tau)) / 2;
+    const step = 8 >> Math.min(2, Math.floor(phase));
+    const part = Math.min(1, (phase - Math.floor(phase)) * 1.4);
+    const blend = phase === 3 ? 1 : part * part * (3 - 2 * part);
+    const marks = [];
+    for (let i = 0; i < survey.length; i += step) {
+      const from = survey[i], to = survey[(i + step) % survey.length];
+      const mid = survey[i + step / 2];
+      marks.push(from, mid.map((v, k) => v * blend + (from[k] + to[k]) * (1 - blend) / 2));
+    }
+    ink.beginPath();
+    for (const point of marks) ink.lineTo(...point);
+    ink.closePath();
+    ink.strokeStyle = paper;
+    ink.lineWidth = 5;
+    ink.stroke();
+    ink.strokeStyle = vermilion;
+    ink.lineWidth = 2.2;
+    ink.stroke();
+    marks.forEach(([x, y], i) => {
+      ink.beginPath();
+      ink.arc(x, y, (2.6 + step * .38) * (i % 2 ? blend : 1), 0, tau);
+      ink.fillStyle = vermilion;
+      ink.fill();
+    });
   }
   function settle(now) {
     if (now - previous >= 1000 / 30) {
-      progress = (progress + Math.min(100, now - previous) / 12000) % 1;
+      progress = (progress + Math.min(100, now - previous) / 18000) % 1;
       previous = now;
-      drawDots(progress);
+      drawChart(progress);
     }
-    dotsFrame = requestAnimationFrame(settle);
+    chartFrame = requestAnimationFrame(settle);
   }
-  function syncDots() {
-    cancelAnimationFrame(dotsFrame);
-    drawDots(progress);
-    if (dotsVisible && !paused) {
+  function syncChart() {
+    cancelAnimationFrame(chartFrame);
+    drawChart(progress);
+    if (chartVisible && !paused) {
       previous = performance.now();
-      dotsFrame = requestAnimationFrame(settle);
+      chartFrame = requestAnimationFrame(settle);
     }
   }
   new ResizeObserver(() => {
-    const scale = Math.min(3, devicePixelRatio) * dots.clientWidth / 720;
-    dots.width = Math.round(720 * scale);
-    dots.height = Math.round(510 * scale);
-    plot.setTransform(scale, 0, 0, scale, 0, 0);
-    drawDots(progress);
-  }).observe(dots);
+    const scale = Math.min(3, devicePixelRatio) * chart.clientWidth / 720;
+    chart.width = Math.round(720 * scale);
+    chart.height = Math.round(510 * scale);
+    engrave(scale);
+    ink.setTransform(scale, 0, 0, scale, 0, 0);
+    drawChart(progress);
+  }).observe(chart);
   new IntersectionObserver(([entry]) => {
-    dotsVisible = entry.intersectionRatio >= .25;
-    syncDots();
-  }, { threshold: .25 }).observe(dots);
+    chartVisible = entry.intersectionRatio >= .25;
+    syncChart();
+  }, { threshold: .25 }).observe(chart);
 
   new ResizeObserver(() => {
     width = canvas.clientWidth;

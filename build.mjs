@@ -1,3 +1,6 @@
+import firstQuestion, { questionBody } from './first-question.mjs';
+import { essayBody, translateEssay } from './alike.mjs';
+import { formats, profileBody, profilePath, withQuestions } from './editorial.mjs';
 import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { AUTHOR, publicationsFor, lastroCharts } from './publications.mjs';
 import { esc } from './components.mjs';
@@ -10,7 +13,7 @@ const languages = ['en'];
 const analytics = `<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "6bc48b18f019499e8a721797caf76fe1"}'></script><!-- End Cloudflare Web Analytics -->`;
 const defaultShareImage = new URL('assets/covers/astra-speech.webp', siteUrl);
 const copy = (lang, en, pt) => lang === 'en' ? en : pt;
-const articles = Object.fromEntries(languages.map((lang) => [lang, publicationsFor(lang).sort((a, b) => b.date.localeCompare(a.date))]));
+const articles = Object.fromEntries(languages.map((lang) => [lang, publicationsFor(lang).map(withQuestions).sort((a, b) => b.date.localeCompare(a.date))]));
 
 const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto',
   'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -48,7 +51,7 @@ const chevron = '<svg class="i chev" viewBox="0 0 16 16" aria-hidden="true"><pat
 
 function layout({ author = 'Meridian', title, description, root, body, theme = 'light', header = theme, pageClass = '', scripts = '', lang, path = '', share, robots = 'index,follow', structuredData }) {
   const en = lang === 'en';
-  const assetRoot = en ? root : `${root}../`;
+  const assetRoot = root;
   const canonical = new URL(path, siteUrl);
   const image = share?.image ?? defaultShareImage;
   const ogType = share?.type ?? 'website';
@@ -66,7 +69,7 @@ function layout({ author = 'Meridian', title, description, root, body, theme = '
   <link rel="sitemap" type="application/xml" href="${esc(new URL('sitemap.xml', siteUrl))}">
   <meta property="og:type" content="${esc(ogType)}">
   <meta property="og:site_name" content="Meridian">
-  <meta property="og:locale" content="en_US">
+  <meta property="og:locale" content="${en ? 'en_US' : 'pt_BR'}">
   <meta property="og:url" content="${esc(canonical)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -95,7 +98,7 @@ function layout({ author = 'Meridian', title, description, root, body, theme = '
     <a class="wordmark" href="${root}" aria-label="${en ? 'Meridian home' : 'Meridian, página inicial'}">${mark}<span>MERIDIAN</span></a>
     <nav class="pills pills-end" aria-label="${en ? 'More links' : 'Mais links'}">
       <a class="pill pill-mobile" href="${root}research/">${en ? 'Research' : 'Pesquisas'}</a>
-      <a class="pill pill-mobile" href="${root}projects/">Projects</a>
+      <a class="pill pill-mobile" href="${root}projects/">${en ? 'Projects' : 'Projetos'}</a>
     </nav>
   </header>
   ${body}
@@ -106,45 +109,48 @@ function layout({ author = 'Meridian', title, description, root, body, theme = '
 }
 
 function footer(root, lang, home) {
+  const pt = lang === 'pt-BR';
   const group = (label, links) => `<section class="foot-group"><h2>${label}</h2><ul>${links.map(([href, text]) => `<li><a href="${esc(href)}">${esc(text)}</a></li>`).join('')}</ul></section>`;
   return `<footer class="site-footer">
     <div class="foot-grid">
       <div>
         <a class="wordmark" href="${root}">${mark}<span>MERIDIAN</span></a>
-        <p class="foot-purpose">Independent research on how AI changes the way we work and make decisions.</p>
+        <p class="foot-purpose">${pt ? 'Pesquisa independente sobre como a IA muda nossa maneira de trabalhar e tomar decisões.' : 'Independent research on how AI changes the way we work and make decisions.'}</p>
       </div>
-      ${group('Laboratory', [[`${root}#about`, 'About Meridian'], [`${root}research/`, 'Research archive'], [`${root}projects/`, 'Projects'], ['https://github.com/MeridianAI-Labs/meridian', 'GitHub ↗']])}
-      ${group('Latest research', articles[lang].slice(0, 3).map(p => [`${root}research/${p.slug}/`, p.title]))}
-      ${group('Projects', projects.map(p => [`${root}projects/${p.slug === 'skyfall' ? 'skyfall/' : '#' + p.slug}`, p.name]))}
+      ${group(pt ? 'Laboratório' : 'Laboratory', [[`${root}#about`, pt ? 'Sobre o Meridian' : 'About Meridian'], [`${root}${profilePath}`, pt ? 'Fundador' : 'Founder'], [`${root}research/`, pt ? 'Arquivo de pesquisas' : 'Research archive'], [`${root}essays/`, pt ? 'Ensaios' : 'Essays'], [`${root}projects/`, pt ? 'Projetos' : 'Projects'], ['https://github.com/MeridianAI-Labs/meridian', 'GitHub ↗']])}
+      ${group(pt ? 'Publicações recentes' : 'Latest publications', articles.en.slice(0, 3).map(p =>
+        pt && p.layout === 'essay' ? [`${root}${publicationPath(p, true)}`, translated(p).title] : [`${root}${publicationPath(p)}`, p.title]))}
+      ${group(pt ? 'Projetos' : 'Projects', projects.map(p => [`${root}projects/${p.slug === 'skyfall' ? 'skyfall/' : '#' + p.slug}`, p.name]))}
     </div>
     <div class="foot-bottom">
       <span>© ${new Date().getUTCFullYear()} Meridian</span>
-      <span>Text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code MIT</span>
+      <span>${pt ? 'Texto' : 'Text'} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · ${pt ? 'Código' : 'Code'} MIT</span>
       ${home ? '<button type="button" id="motion-toggle" hidden>Pause animations</button>' : ''}
-      <a href="#content">Back to top ↑</a>
+      <a href="#content">${pt ? 'Voltar ao topo' : 'Back to top'} ↑</a>
     </div>
   </footer>`;
 }
 
 const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>${p.updated ? `<span class="edited">${p.lang === 'en' ? 'Last edited' : 'Última edição'} <time datetime="${esc(p.updated)}">${englishDate(p.updated.slice(0, 10))}</time></span>` : ''}`;
 const statRow = (p) => `<dl class="stats">${p.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`;
-const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join(', ')}</p>`;
+const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="${a.name === AUTHOR.name ? `../../${profilePath}` : '#author'}">${esc(a.name)}</a>`).join(', ')}</p>`;
 
 // Página inicial: laboratório, pesquisa em destaque, projetos e sobre
 function homepage(lang) {
   const root = './';
-  const sorted = articles[lang];
+  const sorted = articles[lang].filter(p => p.layout !== 'essay');
+  const essays = articles[lang].filter(p => p.layout === 'essay');
   const featured = sorted[0];
   const t = (english, portuguese) => copy(lang, english, portuguese);
-  const description = t('Meridian is an independent AI research lab. We study what we can hand over to machines and where human judgment still matters.',
+  const description = t('Meridian is an independent research laboratory. We study artificial intelligence, the technologies taking shape around it, and what they reveal about us.',
       'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.');
   return layout({
-    title: t('Meridian — Independent AI research', 'Meridian — Pesquisa independente em IA'),
+    title: t('Meridian — Independent research laboratory', 'Meridian — Pesquisa independente em IA'),
     lang,
     description,
     root,
     pageClass: 'page-home',
-    scripts: '<script src="assets/coast.js?v=2" defer></script>',
+    scripts: '<script src="assets/coast.js?v=4" defer></script>',
     share: { image: new URL('assets/meridian-coast.webp', siteUrl), type: 'website' },
     structuredData: {
       '@context': 'https://schema.org',
@@ -168,7 +174,7 @@ function homepage(lang) {
     },
     body: `<main id="content" class="home">
       <header class="home-intro">
-        <h1 class="home-lead"><b>Meridian is an independent AI research lab.</b> As AI takes on more of our work, we study what we can hand over to machines and where human judgment still matters.</h1>
+        <h1 class="home-lead"><b>Meridian is an independent research laboratory.</b> We study artificial intelligence, the technologies taking shape around it, and what they reveal about us.</h1>
       </header>
       <div class="coast">
         <img src="assets/meridian-coast.webp" width="1942" height="809" alt="" fetchpriority="high">
@@ -181,14 +187,14 @@ function homepage(lang) {
           <p>We change one thing at a time, compare the results with a simpler approach and share enough of the experiment for someone else to run it again.</p>
           <a href="research/">Explore our research ${arrow}</a>
         </div>
-        <canvas width="720" height="510" aria-hidden="true"></canvas>
+        <canvas width="720" height="510" role="img" aria-label="One island surveyed at different scales. Finer measurements trace inlets missed by the first outline."></canvas>
       </section>
       <section class="lab-notes" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About Meridian</h2>
         <div>
-          <p>${esc(AUTHOR.name)} founded Meridian to investigate a question that comes up every time a new AI capability reaches our desks. How do we decide when to rely on it?</p>
+          <p><a href="${profilePath}">${esc(AUTHOR.name)}</a> founded Meridian to investigate a question that comes up every time a new AI capability reaches our desks. How do we decide when to rely on it?</p>
           <p>We build tools to put those decisions under a microscope. With Lastro, we check whether the sources an AI search engine cites actually support its answers. With Skyfall, we study how a voice assistant responds when someone changes their mind halfway through a task.</p>
-          <p>A meridian is a reference line on a map. We chose the name because we want each study to give people a point of comparison as the technology changes. What can a new system do that the last one couldn’t? Which problems have stayed with us?</p>
+          <p>A meridian is an imaginary line. Its usefulness comes from what it allows us to measure. We chose the name because we want each study to give people a point of comparison as the technology changes. What can a new system do that the last one couldn’t? Which problems have stayed with us?</p>
           <p class="lab-credit"><a href="projects/">Explore our projects ${arrow}</a></p>
         </div>
       </section>
@@ -208,6 +214,14 @@ function homepage(lang) {
           <article class="lab-entry">
             <p class="meta">${metaLine(p)}</p>
             <h3><a href="research/${p.slug}/">${esc(p.title)} ${arrow}</a></h3>
+          </article>`).join('')}
+      </section>
+      <section class="home-research" aria-labelledby="essays-title">
+        <div class="section-head"><h2 id="essays-title">Essays</h2><a class="btn btn-ghost" href="essays/">View all ${arrow}</a></div>
+        ${essays.slice(0,2).map(p => `
+          <article class="lab-entry">
+            <p class="meta">${metaLine(p)}</p>
+            <h3><a href="${publicationPath(p)}">${esc(p.title)} ${arrow}</a></h3>
           </article>`).join('')}
       </section>
     </main>`,
@@ -291,47 +305,63 @@ function skyfallPage(project) {
   });
 }
 
-function researchIndex(lang) {
+function publicationPath(p, pt = false) {
+  if (p.layout !== 'essay') return `research/${p.slug}/`;
+  return `${pt ? 'ensaios' : 'essays'}/${p.slug}/`;
+}
+
+function researchIndex(lang, essays = false) {
   const options = (values, descending = false) => {
     const unique = [...new Set(values)].sort((a, b) => a.localeCompare(b, 'en'));
     if (descending) unique.reverse();
     return unique.map(value => `<option>${esc(value)}</option>`).join('');
   };
   const root = '../';
-  const en = lang === 'en';
-  const assetRoot = en ? root : '../../';
-  const sorted = articles[lang];
-  const t = (english, portuguese) => copy(lang, english, portuguese);
-  const description = t('Search Meridian’s experiments, benchmarks and research notes by topic, author or year.',
-      'Pesquisas do Meridian sobre como sistemas de IA buscam informação, citam fontes e sustentam o que afirmam.');
+  const path = essays ? 'essays/' : 'research/';
+  const sorted = articles[lang].filter(p => (p.layout === 'essay') === essays);
+  const illustration = essays ? 'assets/quaestiones.webp' : 'assets/studies.webp';
+  const title = essays ? 'Essays — Meridian' : 'Research — Meridian';
+  const description = essays
+    ? 'Meridian’s collection of essays on artificial intelligence and its place in human life.'
+    : 'Search Meridian’s experiments, benchmarks and research notes by topic, author or year.';
   return layout({
-    title: t('Research — Meridian', 'Pesquisas — Meridian'),
-    lang, path: 'research/',
+    title,
+    lang, path,
     description,
     root,
-    pageClass: 'page-index',
-    scripts: '<script src="../assets/archive.js" defer></script>',
-    share: { image: new URL('assets/research-terrain.webp', siteUrl), type: 'website' },
+    pageClass: essays ? 'page-index page-essays' : 'page-index',
+    scripts: `<script src="${root}assets/archive.js" defer></script>`,
+    share: { image: new URL(illustration, siteUrl), type: 'website' },
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: t('Research — Meridian', 'Pesquisas — Meridian'),
-      url: String(new URL('research/', siteUrl)),
+      name: title,
+      url: String(new URL(path, siteUrl)),
       description,
       isPartOf: { '@type': 'WebSite', name: 'Meridian', url: String(siteUrl) },
     },
     body: `<main id="content">
-      <header class="index-intro">
-        <h1>Research</h1>
-        <label class="archive-search" hidden>
-          <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" name="q" aria-label="Search research" placeholder="Search by title, topic or author" autocomplete="off">
-        </label>
+      <nav class="collections" aria-label="Research collections">
+        <a href="${root}research/index.html"${essays?'':' aria-current="page"'}>Studies</a>
+        <a href="${root}essays/"${essays?' aria-current="page"':''}>Essays</a>
+      </nav>
+      <header class="collection-intro">
+        <div>
+          ${essays ? `<h1>Essays</h1>
+          <p>Meridian’s home for long-form essays on artificial intelligence. Our writers draw on research, philosophy and the arts to explore how technology shapes human life.</p>`
+          : `<h1>Research</h1>
+          <p>How often do an AI search engine’s sources support its answers? Our studies put questions like this to the test. Here you’ll find the experiments, the results and the limits of what we can conclude.</p>`}
+        </div>
+        <img src="${root}${illustration}" width="1400" height="700" alt="">
       </header>
-      <section class="archive" aria-label="Research archive">
+      <section class="archive" aria-label="${essays?'Essay':'Research'} archive">
         <div class="archive-toolbar" hidden>
+          <label class="archive-search" hidden>
+            <svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" name="q" aria-label="Search ${essays?'essays':'research'}" placeholder="Search by title, topic or author" autocomplete="off">
+          </label>
           <select name="topic" aria-label="Topic"><option value="">All topics</option>${options(sorted.flatMap(p => p.topics))}</select>
-          <select name="kind" aria-label="Publication type"><option value="">All types</option>${options(sorted.map(p => p.kind))}</select>
+          ${essays ? '' : `<select name="kind" aria-label="Publication type"><option value="">All types</option>${formats.filter(kind => kind !== 'Essay').map(kind => `<option value="${kind}">${kind}s</option>`).join('')}</select>`}
           <select name="year" aria-label="Year"><option value="">All years</option>${options(sorted.map(p => p.date.slice(0, 4)), true)}</select>
           <select name="sort" aria-label="Sort publications"><option value="">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select>
           <div class="segmented" role="group" aria-label="Display">
@@ -343,12 +373,15 @@ function researchIndex(lang) {
           <h2 id="result-count" tabindex="-1" aria-live="polite">${sorted.length} publications</h2>
           <button type="button" id="clear-search" hidden>Clear filters</button>
         </div>
-        <p class="empty" hidden>No matching publications. Try a shorter search or clear the filters.</p>
+        <div class="empty" hidden><h2>An open question.</h2>
+          <p>We haven't published anything on this subject yet.</p>
+          <button type="button">Clear filters</button>
+        </div>
         <div class="index-publications">
           ${sorted.map((p) => `<article class="index-publication" lang="${p.lang ?? 'en'}" data-topics="${esc(JSON.stringify(p.topics))}" data-kind="${esc(p.kind)}" data-date="${esc(p.date)}" data-title="${esc(p.title)}">
-            <a class="card" href="${p.slug}/" aria-labelledby="publication-${p.slug}">
-              <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></p>
-              <span class="card-cover"><img src="${assetRoot}assets/covers/${esc(p.cover)}" alt="" loading="lazy" width="1264" height="712"></span>
+            <a class="card" href="${root}${publicationPath(p)}" aria-labelledby="publication-${p.slug}">
+              <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${englishDate(p.date)}</time></p>
+              <span class="card-cover"><img src="${root}assets/covers/${esc(p.cover)}" alt="" loading="lazy" width="1264" height="712"></span>
               <div class="index-copy">
                 <h3 class="card-title" id="publication-${p.slug}">${esc(p.title)}</h3>
                 <p class="card-summary">${esc(p.summary)}</p>
@@ -374,8 +407,37 @@ const sectionsHtml = (p) => p.sections.map(({ id, title, html }) => `
   </section>`).join('');
 
 // Os artigos usam a mesma grade de leitura, com abertura de lançamento ou de nota.
+function translated(p) {
+  return p.slug === 'prima-quaestio' ? firstQuestion(true) : translateEssay(p);
+}
+
+function companion(p) {
+  const pt = p.lang === 'pt-BR';
+  const other = articles.en.find(item => item.slug === (p.slug === 'prima-quaestio' ? 'una-voce' : 'prima-quaestio'));
+  const title = pt ? translated(other).title : other.title;
+  return `<div class="companion">
+    <h2>${pt?'Ensaio relacionado':'Related essay'}</h2>
+    <a href="../${other.slug}/">
+      <img src="../../assets/covers/${other.cover}" alt="" loading="lazy">
+      <span>${esc(title)} <span aria-hidden="true">↗</span></span>
+    </a></div>`;
+}
+
 function paperPage(p) {
   const root = '../../';
+  if (p.layout === 'essay') return layout({
+    title: p.title + ' — Meridian', author: names(p), description: p.summary, root,
+    lang: p.lang, path: publicationPath(p, p.lang !== 'en'), pageClass: p.slug === 'prima-quaestio' ? 'page-first' : 'page-essay',
+    scripts: `<link rel="stylesheet" href="../../assets/essays.css">
+    <link rel="stylesheet" href="../../assets/${p.slug === 'prima-quaestio' ? 'first-question' : 'alike'}.css">
+    <link rel="alternate" hreflang="en" href="${new URL(publicationPath(p), siteUrl)}">
+    <link rel="alternate" hreflang="pt-BR" href="${new URL(publicationPath(p, true), siteUrl)}">
+    <script src="../../assets/alike.js"></script>`,
+    share: { image: new URL(`assets/covers/${p.cover}`, siteUrl), type: 'article' },
+    body: p.slug === 'prima-quaestio'
+      ? questionBody(p, companion(p), sectionsHtml(p), chevron)
+      : essayBody(p, companion(p)),
+  });
   const index = Object.fromEntries(p.sections.map((s, i) => [s.id, i]));
   const heroToc = (p.heroToc ?? p.sections.map((s) => s.id)).map((id) => p.sections[index[id]]);
   const en = p.lang === 'en';
@@ -408,15 +470,17 @@ function paperPage(p) {
       dateModified: day(p.updated ?? p.date),
       inLanguage: p.lang ?? 'en',
       image: String(new URL(`assets/covers/${p.cover}`, siteUrl)),
-      url: String(new URL(`research/${p.slug}/`, siteUrl)),
-      mainEntityOfPage: String(new URL(`research/${p.slug}/`, siteUrl)),
-      author: p.authors.map((a) => ({ '@type': 'Person', name: a.name, url: a.github })),
+      url: String(new URL(publicationPath(p), siteUrl)),
+      mainEntityOfPage: String(new URL(publicationPath(p), siteUrl)),
+      author: p.authors.map((a) => ({ '@type': a.type ?? 'Person', name: a.name, url: a.url ?? a.github })),
       publisher: { '@type': 'ResearchOrganization', name: 'Meridian', url: String(siteUrl) },
       keywords: p.topics.join(', '),
     },
-    scripts: charts ? `<script src="${assetRoot}assets/vendor/d3.min.js" defer></script>
+    scripts: (p.articleStyle ? `<style>${p.articleStyle}</style>` : '') +
+      (p.articleScript ? `<script src="${assetRoot}assets/${esc(p.articleScript)}" defer></script>` : '') +
+      (charts ? `<script src="${assetRoot}assets/vendor/d3.min.js" defer></script>
   <script src="${assetRoot}assets/vendor/plot.umd.min.js" defer></script>
-  <script src="${assetRoot}assets/charts.js" defer></script>` : '',
+  <script src="${assetRoot}assets/charts.js" defer></script>` : ''),
     body: `<main id="content">
       <article>
         ${note ? `<header class="note-header note-${esc(p.slug)}">
@@ -457,7 +521,7 @@ function paperPage(p) {
           </div>
           <aside class="r-aside">
             <dl class="r-meta">
-              <div><dt>${en ? 'Author' : 'Autoria'}</dt><dd>${p.authors.map((a) => `<a href="#author">${esc(a.name)}</a>`).join('<br>')}</dd></div>
+              <div><dt>${en ? 'Author' : 'Autoria'}</dt><dd>${p.authors.map((a) => `<a href="${a.name === AUTHOR.name ? `../../${profilePath}` : '#author'}">${esc(a.name)}</a>`).join('<br>')}</dd></div>
               <div><dt>Date</dt><dd><time datetime="${p.date}">${en ? englishDate(p.date) : shortDate(p.date)}</time></dd></div>
               ${p.updated ? `<div><dt>${en ? 'Last edited' : 'Última edição'}</dt><dd><time datetime="${esc(p.updated)}">${englishDateTime(p.updated)}</time></dd></div>` : ''}
               <div><dt>${en ? 'Status' : 'Estado'}</dt><dd lang="${p.lang ?? 'pt-BR'}">${esc(p.status)}</dd></div>
@@ -487,7 +551,7 @@ for (const p of Object.values(articles).flat()) {
   const ids = p.sections.map((s) => s.id);
   if (new Set(ids).size !== ids.length) throw new Error(`IDs de seção repetidos em ${p.slug}`);
   for (const id of p.heroToc ?? []) if (!ids.includes(id)) throw new Error(`heroToc aponta para seção inexistente em ${p.slug}: ${id}`);
-  if (!['paper', 'note'].includes(p.layout)) throw new Error(`layout desconhecido em ${p.slug}: ${p.layout}`);
+  if (!['paper', 'note', 'essay'].includes(p.layout)) throw new Error(`layout desconhecido em ${p.slug}: ${p.layout}`);
   if (!p.authors?.length || p.authors.some((a) => !a.name?.trim())) throw new Error(`publicação sem autoria: ${p.slug}`);
 }
 
@@ -501,6 +565,7 @@ await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 await cp(new URL('./assets/', import.meta.url), new URL('./assets/', output), { recursive: true });
 await cp(new URL(`./data/${benchmarkFile}`, import.meta.url), new URL(`assets/${benchmarkFile}`, output));
+await cp(new URL('./tools/spoke-alike.py', import.meta.url), new URL('assets/spoke-alike.py', output));
 async function writePage(path, html) {
   const directory = new URL(path, output);
   await mkdir(directory, { recursive: true });
@@ -529,9 +594,13 @@ function sitemapXml() {
   const urls = [
     { loc: String(siteUrl), lastmod: latest },
     { loc: String(new URL('research/', siteUrl)), lastmod: latest },
-    ...['projects/', 'projects/skyfall/'].map((path) => ({ loc: String(new URL(path, siteUrl)) })),
+    { loc: String(new URL('essays/', siteUrl)), lastmod: latest },
+    ...[profilePath, 'projects/', 'projects/skyfall/'].map((path) => ({ loc: String(new URL(path, siteUrl)) })),
+    ...articles.en.filter(p => p.layout === 'essay').map(p => ({
+      loc: String(new URL(publicationPath(p, true), siteUrl)), lastmod: day(p.updated ?? p.date),
+    })),
     ...articles.en.map((p) => ({
-      loc: String(new URL(`research/${p.slug}/`, siteUrl)),
+      loc: String(new URL(publicationPath(p), siteUrl)),
       lastmod: day(p.updated ?? p.date),
     })),
   ];
@@ -558,29 +627,44 @@ function notFoundPage() {
   <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body class="theme-light" data-header="light">
-  <main id="content" class="home">
-    <section class="home-intro">
-      <h1 class="home-lead"><b>This page is not on Meridian.</b> The address may have moved, or the link may be incomplete.</h1>
-      <p><a class="btn btn-dark" href="/">Back to Meridian</a></p>
+  <main id="content" class="uncharted">
+    <section>
+      <p class="folio">Meridian / 404</p>
+      <h1>Uncharted territory.</h1>
+      <p>We haven't mapped this page yet.</p>
+      <nav><a href="/">Back to Meridian</a><a href="/research/">Explore research ↗</a></nav>
     </section>
+    <img src="/assets/uncharted.webp" alt="A red sailboat ventures past the edge of a charted coastline.">
   </main>
   ${analytics}
 </body>
 </html>`;
 }
 
+await writePage(profilePath, layout({
+  title: `${AUTHOR.name} — Meridian`, root: '../../', lang: 'en', path: profilePath,
+  description: 'Matheus Santos Rodrigues, founder and lead researcher at Meridian. Research, contributions and open-source projects.',
+  body: profileBody(AUTHOR, articles.en, projects),
+}));
 await writePage('projects/', projectsIndex());
 await writePage('projects/skyfall/', skyfallPage(projects.find((p) => p.slug === 'skyfall')));
 await writePage('', homepage('en'));
 await redirect('pt-br/', 'index.html');
 await writePage('research/', researchIndex('en'));
+await writePage('essays/', researchIndex('en', true));
+await redirect('research/quaestiones/', 'essays/');
+const oldEssaySlugs = { 'una-voce': 'and-then-we-spoke-alike', 'prima-quaestio': 'the-first-question' };
 for (const p of articles.en) {
-  await writePage(`research/${p.slug}/`, paperPage(p));
+  await writePage(publicationPath(p), paperPage(p));
+  if (p.layout === 'essay') {
+    await writePage(publicationPath(p, true), paperPage(translated(p)));
+    if (oldEssaySlugs[p.slug]) await redirect(`research/${oldEssaySlugs[p.slug]}/`, publicationPath(p));
+  }
 }
 for (const oldRoot of ['pesquisas/', 'pt-br/pesquisas/']) {
   await redirect(oldRoot, 'research/');
   for (const p of articles.en) {
-    await redirect(`${oldRoot}${p.slug}/`, `research/${p.slug}/`);
+    await redirect(`${oldRoot}${oldEssaySlugs[p.slug] ?? p.slug}/`, publicationPath(p, true));
   }
 }
 await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl)}\n`);

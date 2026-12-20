@@ -23,13 +23,14 @@ O site publicado fica em [meridianpapers.com](https://meridianpapers.com/). Para
 
 | Endereço | O que mostra |
 |---|---|
-| `/` | Missão, animação do método de pesquisa, apresentação do laboratório e até cinco pesquisas recentes |
+| `/` | Missão, animação do método de pesquisa, apresentação do laboratório e até cinco pesquisas recentes e os ensaios |
 | `/projects/` | Projetos, repositórios e pesquisas relacionadas |
 | `/projects/skyfall/` | Skyfall, código, resultados por teste do benchmark offline e artigo |
-| `/research/` | Busca por título, resumo, tema e autor, filtros de tipo, tema e ano, ordenação e exibição em grade ou lista |
+| `/essays/` | Essays, coleção de ensaios com busca e filtros próprios |
+| `/research/` | Studies. Busca por título, resumo, tema e autor, filtros de tipo, tema e ano, ordenação e exibição em grade ou lista |
 | `/research/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
 
-O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. O idioma do navegador não altera a página.
+O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. As exceções são os ensaios *And Then We Spoke Alike* e *The First Question*. Para ambos, a entrada em `/essays/una-voce/` ou `/essays/prima-quaestio/` abre a tradução em `/ensaios/<slug>/` se o idioma preferencial do navegador for português. A escolha manual tem prioridade e fica salva no navegador quando possível. O link direto em português funciona sem JavaScript. As demais publicações continuam em inglês.
 
 O arquivo de pesquisa usa os metadados das publicações para montar os filtros. Com JavaScript ativo, mostra 12 resultados por página e mantém a busca no endereço. Sem JavaScript, todos os artigos continuam acessíveis.
 
@@ -93,3 +94,7 @@ Literata (texto), Hanken Grotesk (títulos, rótulos e tabelas) e JetBrains Mono
 ## Autoria
 
 Pesquisa, texto e projetos: Matheus Santos Rodrigues ([GitHub](https://github.com/MatheusRodriguesST)).
+
+## Direção editorial
+
+Consulte [The Meridian Principles](PRINCIPLES.md) para revisar textos, referências e interações antes de publicar.

@@ -1,0 +1,13 @@
+source,benchmark,opus_5,fable_5_1,opus_5_5,fable_5_2,gpt_6_3_astra
+https://www.anthropic.com/claude-opus-5-5,Terminal-Bench 4.0,52.3,55.8,66.4,,
+https://www.anthropic.com/claude-opus-5-5,CursorBench 4.0,46.6,51.8,57.8,,
+https://www.anthropic.com/claude-opus-5-5,Terminal-Bench-Science 0.1,29.0,52.6,58.7,,
+https://www.anthropic.com/claude-opus-5-5,Humanity’s Last Exam (tools),63.6,65.6,67.7,,
+https://www.anthropic.com/claude-fable-and-mythos-5-2,Terminal-Bench-Science 0.1,,52.6,58.7,74.6,
+https://www.anthropic.com/claude-fable-and-mythos-5-2,Chartography (no tools),,44.8,64.4,73.4,
+https://www.anthropic.com/claude-fable-and-mythos-5-2,FrontierSWE v2,,56.3,62.3,69.9,
+https://www.anthropic.com/claude-fable-and-mythos-5-2,Humanity’s Last Exam (tools),,65.6,67.7,74.2,
+https://www.anthropic.com/claude-fable-and-mythos-5-2,FrontierCode 2.0,,32.4,45.5,49.1,
+https://openai.com/index/introducing-gpt-6-3-astra/,Terminal-Bench-Science 0.1,,,63.3,74.6,78.9
+https://openai.com/index/introducing-gpt-6-3-astra/,Terminal-Bench 4.1,,,65.8,65.8,67.3
+https://openai.com/index/introducing-gpt-6-3-astra/,FrontierCode-AA 2.0,,,46.9,48.8,48.4

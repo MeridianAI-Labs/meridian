@@ -1,6 +1,15 @@
 // All articles are present in the static HTML. Enhance the archive only when JS runs.
 (() => {
   const root = document.querySelector('.page-index main');
+  const essays = document.body.classList.contains('page-essays');
+  const params = new URLSearchParams(location.search);
+  if (!essays && params.get('kind') === 'Essay') {
+    params.delete('kind');
+    const target = new URL('../essays/', location.href);
+    target.search = params;
+    location.replace(target);
+    return;
+  }
   const list = root.querySelector('.index-publications');
   const count = root.querySelector('#result-count');
   const clear = root.querySelector('#clear-search');
@@ -33,7 +42,7 @@
     list.classList.toggle('is-list', view === 'list');
     list.replaceChildren(...results.slice(start, start + pageSize).map(p => p.node));
     views.forEach(b => b.setAttribute('aria-pressed', String(view === b.dataset.view)));
-    count.textContent = total === 1 ? '1 publication' : total + ' publications';
+    count.textContent = total + (essays ? ' essay' : ' publication') + (total === 1 ? '' : 's');
     clear.hidden = !(q || topic || year || kind || sort);
     root.querySelector('.empty').hidden = total > 0;
     pages.hidden = last === 1;
@@ -55,7 +64,8 @@
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const field of fields) {
-      field.value = params.get(field.name) || '';
+      const value = params.get(field.name);
+      field.value = field.name === 'kind' && value === 'Benchmark and paper' ? 'Paper' : value || '';
       if (field.selectedIndex === -1) field.selectedIndex = 0;
     }
     view = params.get('view') === 'list' ? 'list' : 'grid';
@@ -71,6 +81,7 @@
     view = b.dataset.view;
     render('replaceState');
   }));
+  root.querySelector('.empty button').addEventListener('click', () => clear.click());
   clear.addEventListener('click', () => {
     fields.forEach(f => { f.value = ''; });
     page = 1;

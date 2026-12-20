@@ -172,7 +172,7 @@ ${plot('coverage', 'Sentences with at least one citation in round 2', 'Coverage 
     title: 'Lastro: Do the sources support the answer?',
     heroLines: ['Lastro: Do the sources', 'support the answer?'],
     authors: [author],
-    kind: 'Benchmark and paper',
+    kind: 'Paper',
     topics: ['Source attribution', 'AI search', 'Multilingual evaluation', 'Portuguese and Spanish'],
     links: base.links.map((link, i) => ({ ...link, label: ['Repository', 'Working draft', 'Annotation protocol'][i] })),
     summary: 'An open benchmark measuring whether citations in AI search support the claims they accompany in English, Spanish, and Portuguese.',

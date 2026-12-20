@@ -1,0 +1,93 @@
+html:has(.page-essay), .page-essay { --ivory:#fbf5e8; --ink:#17140f; background:var(--ivory); }
+.page-essay .site-header { position:relative; background:transparent; }
+.alike { padding:clamp(32px,4vw,70px) 0 72px; font:400 clamp(18px,1.53vw,21px)/1.72 var(--serif); }
+.alike header { text-align:center; }
+.alike small, .alike figcaption, .alike summary {
+  display:block; font:500 14px/1.5 var(--sans); color:#65594a;
+}
+.alike header small { font-size:12px; text-transform:uppercase; letter-spacing:.13em; }
+.alike h1, .alike h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.045em; text-wrap:balance; }
+.alike h1 { font-size:clamp(45px,6.65vw,108px); line-height:1.04; margin:18px auto 0; width:94%; }
+.galaxy { position:relative; width:min(100%,1100px); margin:1.1rem auto 2rem; mix-blend-mode:multiply; mask-image:linear-gradient(90deg,transparent,black 9% 91%,transparent),linear-gradient(transparent,black 16% 84%,transparent); mask-composite:intersect; }
+.alike section,.alike details { width:min(100% - 44px,32em); margin:auto; }
+.alike h2 { font-size:1.85em; letter-spacing:-.03em; margin:1.4em 0 .6em; line-height:1.16; break-after:avoid; }
+.alike p { margin-bottom:1.15em; text-wrap:pretty; orphans:3; widows:3; }
+.alike #echo p:first-child::first-letter { font:4em/.84 Georgia,serif; float:left; padding:.07em .08em 0 0; color:#ac401a; }
+.alike figure { margin:2em 0; border-block:1px solid #c9c0af; padding:1em 0; break-inside:avoid; }
+.alike figcaption { font:400 .94em/1.45 Georgia,serif; color:inherit; text-wrap:pretty; }
+.alike figcaption strong { font-weight:700; margin-right:.3em; }
+.alike figure small { font-size:13px; line-height:1.45; }
+.history svg { display:block; width:100%; margin:1em 0; font:14px var(--sans); }
+.alike table { width:100%; margin:1em 0; font: 16px/1.65 var(--sans); font-variant-numeric:tabular-nums; border-collapse:collapse; }
+.alike :is(th,td) { text-align:right; padding:3px 0; border-bottom:1px solid #e7decc; font-weight:400; }
+.alike th:first-child { text-align:left; }
+.alike tbody th { font:italic 1.1em Georgia,serif; }
+.alike tbody td:last-child { color:#9c3610; }
+.alike blockquote { font:italic 1.3em/1.45 Georgia,serif; margin:1.45em auto; text-align:center; text-wrap:balance; }
+.coda { padding:.5em 0 0; }
+.coda p { margin:0 0 1.4em; }
+.alike details { border-top:1px solid #bbae99; font-size:inherit; }
+.alike details p { font:400 .84em/1.65 var(--serif); }
+.alike details h3 { font:600 .78em/1.4 var(--sans); margin:1.4em 0 .4em; }
+.alike .essay-notes > h3:first-child { margin-top:0; }
+.alike summary { cursor:pointer; padding:20px 0; display:list-item; }
+.alike details a { text-decoration:underline; }
+@media (max-width:650px) {
+  .alike header small { font-size:10px; letter-spacing:.1em; }
+  .galaxy { margin:1.15rem auto 1.55rem; }
+  .alike table { font-size:14px; }
+  .history svg { font-size:18px; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .history .series {
+      animation:trace linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+    @keyframes trace { from { clip-path:inset(-6px 100% -6px -6px); } to { clip-path:inset(-6px); } }
+  }
+}
+
+.essay-language { display:inline-block; margin-top:10px; font:500 14px var(--sans); color:#843714; text-underline-offset:4px; text-decoration:underline; }
+/* Lift the scanned paper to white so only the ink multiplies onto the page. */
+.galaxy img { width:100%; height:auto; display:block; filter:contrast(1.12) brightness(1.22); }
+.galaxy svg { position:absolute; inset:0; margin:0; pointer-events:none; width:100%; height:100%; stroke:#c74c19; stroke-width:3; stroke-linecap:round; opacity:0; }
+@media (min-width:900px) {
+  .alike header { position:relative; }
+  .essay-language { position:absolute; right:var(--margin); top:0; margin:0; }
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .galaxy svg { opacity:1; }
+  .galaxy path { stroke-dasharray:14 100; stroke-dashoffset:14; animation:converge 4.5s ease-in-out both; }
+  .galaxy circle { opacity:0; transform-origin:1006px 396px; animation:echo 1s 3.85s ease-out; }
+  @keyframes converge {
+    0% { stroke-dashoffset:14; opacity:0; }
+    18%,78% { opacity:.95; }
+    100% { stroke-dashoffset:-100; opacity:0; }
+  }
+  @keyframes echo {
+    from { opacity:.9; transform:scale(1); }
+    to { opacity:0; transform:scale(2.9); }
+  }
+}
+
+.alike .multivac { margin:1.8em 0 0; padding:0; border:none; text-align:center; }
+.multivac svg { display:block; width:116px; margin:0 auto 14px; }
+.alike .multivac figcaption { font:small-caps 15px/1.5 Georgia,serif; letter-spacing:.08em; }
+.page-essay footer { overflow-anchor:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .alike details::details-content {
+    display:grid;
+    grid-template-rows:0fr;
+    transition:grid-template-rows .42s ease-in-out, content-visibility .42s allow-discrete;
+  }
+  .alike details[open]::details-content { grid-template-rows:1fr; }
+  .essay-notes { min-height:0; overflow:hidden; }
+}
+.alike .scenarios { width:100%; border-top:0; }
+.alike .scenarios summary { padding:14px 0 0; text-decoration:underline; text-underline-offset:4px; }
+.alike .scenarios .essay-notes p { margin-top:1em; }
+.alike .scenarios tbody th { font:inherit; }
+.alike .coda p:first-child { text-align:center; font-size:1.2em; margin:0 0 2.3em; }
+.alike .coda p:last-child { border-top:1px solid #bbae99; padding:18px 0; margin:0; font:400 .85em/1.55 var(--serif); }

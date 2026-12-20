@@ -1,0 +1,18 @@
+.companion { font:500 16px/1.35 var(--sans); text-align:left; }
+.companion h2 { margin:0 0 12px; font:700 16px/1.3 var(--sans); letter-spacing:-.015em; }
+.companion a { display:block; text-decoration:none; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
+.companion img { width:100%; aspect-ratio:2/1; object-fit:cover; display:block; }
+.companion a > span { display:flex; justify-content:space-between; padding:14px; gap:10px; }
+.companion a:hover { border-color:currentColor; }
+.first .companion { position:sticky; top:45vh; margin-top:26vh; }
+.alike .companion { width:min(100% - 44px, 32em); max-width:640px; margin:24px auto 0; }
+.alike .companion a { display:flex; align-items:center; background:transparent; }
+.alike .companion img { width:32%; align-self:stretch; }
+.alike .companion a > span { flex:1; }
+@media(max-width:1180px) {
+  .first .r-aside { grid-row:2; margin:40px 0 0; }
+  .first .companion { position:static; margin:0; }
+  .first .companion a { display:flex; align-items:center; }
+  .first .companion img { width:32%; align-self:stretch; }
+  .first .companion a > span { flex:1; }
+}
