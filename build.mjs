@@ -669,6 +669,8 @@ for (const oldRoot of ['pesquisas/', 'pt-br/pesquisas/']) {
 }
 await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl)}\n`);
 await writeFile(new URL('sitemap.xml', output), sitemapXml());
+const verificationFile = 'googleb3d91d093a2aeb39.html';
+await cp(new URL(verificationFile, import.meta.url), new URL(verificationFile, output));
 await writeFile(new URL('CNAME', output), 'meridianpapers.com\n');
 await writeFile(new URL('404.html', output), notFoundPage());
 console.log(`Meridian: ${articles.en.length} publications in English, ${projects.length} projects in dist/`);
