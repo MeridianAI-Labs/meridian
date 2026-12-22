@@ -61,6 +61,22 @@
     }
   }
 
+  // Move the cards to their new places. Typing in the search box stays immediate.
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let moving;
+  function rearrange() {
+    if (!document.startViewTransition || still.matches) return render('replaceState');
+    articles.forEach(({ node }, i) => { node.style.viewTransitionName = 'publication-' + i; });
+    document.documentElement.classList.add('is-sorting');
+    const transition = moving = document.startViewTransition(() => render('replaceState'));
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => {
+      if (moving !== transition) return;
+      articles.forEach(({ node }) => { node.style.viewTransitionName = ''; });
+      document.documentElement.classList.remove('is-sorting');
+    });
+  }
+
   function restore() {
     const params = new URLSearchParams(location.search);
     for (const field of fields) {
@@ -75,17 +91,18 @@
 
   for (const field of fields) field.addEventListener('input', () => {
     page = 1;
-    render('replaceState');
+    if (field.matches('select')) rearrange();
+    else render('replaceState');
   });
   views.forEach(b => b.addEventListener('click', () => {
     view = b.dataset.view;
-    render('replaceState');
+    rearrange();
   }));
   root.querySelector('.empty button').addEventListener('click', () => clear.click());
   clear.addEventListener('click', () => {
     fields.forEach(f => { f.value = ''; });
     page = 1;
-    render('replaceState');
+    rearrange();
     root.querySelector('input').focus();
   });
   pages.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
@@ -98,4 +115,6 @@
   restore();
   root.querySelector('.archive-search').hidden = false;
   root.querySelector('.archive-toolbar').hidden = false;
+  // A shared search goes straight to its results.
+  if (location.search && !location.hash && scrollY < 10) root.querySelector('.archive').scrollIntoView({ behavior: 'instant' });
 })();

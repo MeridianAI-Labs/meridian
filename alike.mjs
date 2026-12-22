@@ -123,7 +123,8 @@ export function essayBody(p, related) {
       <path pathLength="100" d="M1983 389 q-24 -161 -48 0 t-48 0 q-21 -137 -42 0 t-42 0 q-18 -110 -36 0 t-36 0 q-15 -89 -30 0 t-30 0 q-12 -64 -24 0 t-24 0 q-10 -44 -20 0 t-20 0 C1460 562 463 677 418 463 C372 245 1415 161 1432 359 C1444 477 914 554 909 432 Q904 391 1006 396"/>
       <circle cx="1006" cy="396" r="27"/>
     </svg></div></header>
-    ${p.sections.map(s => `<section id="${s.id}">${s.title ? `<h2>${s.title}</h2>` : ''}${s.html}</section>`).join('')}
+    <div class="alike-text"><div class="alike-rail"><nav class="r-toc" aria-label="${pt ? 'Neste ensaio' : 'In this essay'}"><ol>${p.sections.map(s => `<li><a href="#${s.id}"><span class="n"></span><span>${s.title ?? (pt ? 'Abertura' : 'Opening')}</span></a></li>`).join('')}</ol></nav></div>
+    ${p.sections.map(s => `<section id="${s.id}">${s.title ? `<h2>${s.title}</h2>` : ''}${s.html}</section>`).join('')}</div>
     <details><summary>${pt ? 'Autoria, fontes e método' : 'Authorship, sources &amp; method'}</summary>
       <div class="essay-notes">
         ${pt ? portugueseNotes(bands, totals.reduce((a,b)=>a+b)) : englishNotes()}

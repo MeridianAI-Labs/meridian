@@ -75,7 +75,6 @@ export default function robots(author) {
     coverAlt: 'A robot with an empty head stands before a tall red wall. On the other side, a small tangle of light sits in a glass case. A thin thread runs from the robot to the wall.',
     coverCaption: 'The Great Wall was built to keep bodies out. This one keeps a mind in.',
     articleStyle: read('./assets/robots/article.css'),
-    articleScript: 'robots/toc.js',
     links: [{ label: 'Download the data (CSV)', href: '../../assets/robots/facts.csv' }],
     stats: [
       { value: '603,307', label: 'Industrial robots installed in 2025' },

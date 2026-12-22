@@ -23,8 +23,14 @@ const section = legacySections.get(location.hash);
 if (section && $(section)) location.replace(section);
 
 // Cabeçalho: borda e marca compacta ao rolar
+const plate = $('.plate');
 const onScroll = () => {
   body.classList.toggle('is-scrolled', scrollY > 8);
+  if (plate) {
+    const over = plate.getBoundingClientRect().bottom > 42;
+    body.classList.toggle('over-plate', over);
+    body.dataset.header = over ? plate.dataset.header : 'light';
+  }
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

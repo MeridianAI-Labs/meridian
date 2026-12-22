@@ -53,7 +53,7 @@
     cancelAnimationFrame(frame);
     button.hidden = false;
     button.textContent = paused ? 'Play animations' : 'Pause animations';
-    syncChart();
+    drawChart();
     if (visible && !paused) {
       last = performance.now();
       frame = requestAnimationFrame(animate);
@@ -123,12 +123,19 @@
   }
 
   const survey = Array.from({ length: 64 }, (_, i) => coast(i * samples / 64));
-  let chartVisible = false, chartFrame, progress = motion.matches ? .28 : 0, previous;
-  function drawChart(t) {
+  const readout = document.querySelector('.survey-readout');
+  const outline = points => points.reduce((sum, [x, y], i) => {
+    const [a, b] = points.at(i - 1);
+    return sum + Math.hypot(x - a, y - b);
+  }, 0);
+  const firstOutline = outline(survey.filter((_, i) => i % 8 === 0));
+  // From 0, the first eight points, to 3, every point on the coast. The reader's scroll moves it.
+  const reading = { phase: 3 };
+  function drawChart() {
     ink.clearRect(0, 0, 720, 510);
     ink.drawImage(plate, 0, 0, 720, 510);
     // Subdivide each chord, letting the new survey marks settle on the coast.
-    const phase = 3 * (1 - Math.cos(t * tau)) / 2;
+    const phase = paused ? 3 : reading.phase;
     const step = 8 >> Math.min(2, Math.floor(phase));
     const part = Math.min(1, (phase - Math.floor(phase)) * 1.4);
     const blend = phase === 3 ? 1 : part * part * (3 - 2 * part);
@@ -153,22 +160,14 @@
       ink.fillStyle = vermilion;
       ink.fill();
     });
+    const points = blend > 0 ? marks.length : marks.length / 2;
+    readout.textContent = `${points} points · ${(outline(marks) / firstOutline).toFixed(2)}× the first outline`;
   }
-  function settle(now) {
-    if (now - previous >= 1000 / 30) {
-      progress = (progress + Math.min(100, now - previous) / 18000) % 1;
-      previous = now;
-      drawChart(progress);
-    }
-    chartFrame = requestAnimationFrame(settle);
-  }
-  function syncChart() {
-    cancelAnimationFrame(chartFrame);
-    drawChart(progress);
-    if (chartVisible && !paused) {
-      previous = performance.now();
-      chartFrame = requestAnimationFrame(settle);
-    }
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.fromTo(reading, { phase: 0 }, {
+      phase: 3, ease: 'none', onUpdate: drawChart,
+      scrollTrigger: { trigger: chart, start: 'top 72%', end: 'center 42%', scrub: .6 },
+    });
   }
   new ResizeObserver(() => {
     const scale = Math.min(3, devicePixelRatio) * chart.clientWidth / 720;
@@ -176,12 +175,8 @@
     chart.height = Math.round(510 * scale);
     engrave(scale);
     ink.setTransform(scale, 0, 0, scale, 0, 0);
-    drawChart(progress);
+    drawChart();
   }).observe(chart);
-  new IntersectionObserver(([entry]) => {
-    chartVisible = entry.intersectionRatio >= .25;
-    syncChart();
-  }, { threshold: .25 }).observe(chart);
 
   new ResizeObserver(() => {
     width = canvas.clientWidth;

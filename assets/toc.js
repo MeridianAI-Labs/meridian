@@ -2,9 +2,12 @@
 // A drop travels from dot to dot with the reader's progress and merges with each one.
 (() => {
   const nav = document.querySelector('.r-toc');
-  const sections = [...document.querySelectorAll('.post-section')];
-  if (!nav || sections.length < 2) return;
+  if (!nav) return;
+  const links = [...nav.querySelectorAll('a')];
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1)));
+  if (sections.length < 2 || sections.includes(null)) return;
   const items = [...nav.querySelectorAll('li')];
+  const marked = document.querySelector('.post-section'); // site.js marks the current section there
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
   const X = 10;       // centre of the column of dots
@@ -34,6 +37,7 @@
     const tops = sections.map((s) => s.getBoundingClientRect().top);
     let i = 0;
     while (i + 1 < tops.length && tops[i + 1] <= line) i += 1;
+    if (!marked) links.forEach((a, n) => a.setAttribute('aria-current', String(n === i)));
     if (still.matches || i === tops.length - 1) return ys[i];
     const t = Math.min(1, Math.max(0, (line - tops[i]) / (tops[i + 1] - tops[i])));
     return ys[i] + (ys[i + 1] - ys[i]) * t * t * (3 - 2 * t);
@@ -87,7 +91,7 @@
   };
   const wake = () => { frame ||= requestAnimationFrame(tick); };
   const onScroll = () => {
-    nav.classList.toggle('is-reading', scrollY > 90);
+    nav.classList.toggle('is-reading', scrollY > 90 && nav.getBoundingClientRect().top < innerHeight * .4);
     wake();
   };
   const reset = () => { measure(); at = null; wake(); };

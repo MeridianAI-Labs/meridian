@@ -91,3 +91,10 @@ html:has(.page-essay), .page-essay { --ivory:#fbf5e8; --ink:#17140f; background:
 .alike .scenarios tbody th { font:inherit; }
 .alike .coda p:first-child { text-align:center; font-size:1.2em; margin:0 0 2.3em; }
 .alike .coda p:last-child { border-top:1px solid #bbae99; padding:18px 0; margin:0; font:400 .85em/1.55 var(--serif); }
+
+/* Sumário em gotas (toc.js), na margem esquerda do texto. */
+.alike-text { position:relative; }
+.alike-rail { position:absolute; inset:0 auto 0 var(--margin); width:200px; pointer-events:none; }
+.alike-rail .r-toc { top:28vh; pointer-events:auto; }
+.alike-rail .r-toc.is-drops { pointer-events:none; }
+.alike-text section { position:relative; }
