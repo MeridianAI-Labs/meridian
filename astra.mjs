@@ -79,7 +79,6 @@ export default function astra(author, lang) {
     layout: 'note',
     authors: [{ ...author, role }], cover: 'astra-speech.webp', links: [],
     status,
-    headlineResult: 'Across 10,000 GRID sentences, annotated word durations raised word accuracy from 19.09% to 28.28%. On a subset of 1,000 silent clips, our motion-based estimates scored 15.87% against a 19.07% baseline.',
     kind: t('Research note', 'Nota de pesquisa'),
     topics: t(['Privacy', 'Speech', 'Video'], ['Privacidade', 'Fala', 'Vídeo']),
     summary: t('Annotated word timing helped a lookup table guess GRID words. Could a simple measure of facial motion recover the same advantage from silent video?',

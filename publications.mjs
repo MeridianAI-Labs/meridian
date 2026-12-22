@@ -2,6 +2,7 @@ import firstQuestion from './first-question.mjs';
 import alike from './alike.mjs';
 import opusForecast from './opus.mjs';
 import astra from './astra.mjs';
+import robots from './robots.mjs';
 import { readFileSync } from 'node:fs';
 import skyfall from './skyfall.mjs';
 import lastroEnglish from './lastro-en.mjs';
@@ -414,5 +415,7 @@ export function publicationsFor(locale) {
   const lastro = locale === 'en'
     ? lastroEnglish(lastroPortuguese, { data, charts: lastroCharts(locale), repo: REPO, refList, bibtex })
     : lastroPortuguese;
-  return [alike(), firstQuestion(), opusForecast(), astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
+  // Drafts only appear with MERIDIAN_DRAFTS=1, so a push cannot publish them by accident.
+  const drafts = process.env.MERIDIAN_DRAFTS ? [/* add drafts here */] : [];
+  return [...drafts, robots(AUTHOR), alike(), firstQuestion(), opusForecast(), astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
 }

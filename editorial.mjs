@@ -2,9 +2,53 @@ import { esc } from './components.mjs';
 
 export const formats = ['Paper', 'Research note', 'Forecast', 'Essay', 'Experiment'];
 
+// Resumo de cada estudo: aparece na abertura do artigo, no índice e na página inicial.
+// open: true marca resultados ainda sem conclusão.
+const briefs = {
+  'robots-2030': {
+    stage: 'Open forecast', open: true, sample: '20 companies',
+    question: 'How is the world’s robot industry preparing for AI, and where could it stand by 2030?',
+    finding: 'The bodies are ahead of the minds. Sales are climbing, yet the best score we found in unfamiliar homes is 56%. China now licenses the software and the US turns away new foreign-made machines.',
+    evidence: 'Company accounts, government rules and published robot tests, gathered in an open dataset. Every row names its source.',
+    limit: 'Many companies disclose no revenue or deliveries. Most entries were read once, and our view of 2030 is judgment.',
+  },
+  astra: {
+    stage: 'Completed', sample: '10,000 sentences',
+    question: 'Take away the sound and keep only the rhythm. How much of the sentence is left?',
+    finding: 'Told how long each word lasted, a frequency table guessed 28.28% of them, up from 19.09%. Left to estimate those lengths from silent video, it scored 15.87%, worse than ignoring the video altogether (19.07%).',
+    evidence: '10,000 sentences from ten speakers the table had never met, and 1,000 silent clips of one of them.',
+    limit: 'One crude motion detector and six-word commands. Neither GPT-6.3 Astra nor any lip-reading model took the test.',
+  },
+  lastro: {
+    stage: 'Exploratory', open: true, sample: '136 verifiable pairs',
+    question: 'A citation looks like proof. How often does the source agree, in English, Spanish and Portuguese?',
+    finding: 'About two times in three. In the larger round, 92 of the 136 citations we could verify fully supported their sentence. Whether the language matters is still an open question.',
+    evidence: 'One model, 28 sets of questions asked in parallel and 186 sentence–citation pairs, each reviewed once with AI assistance.',
+    limit: 'No independent human has checked the verdicts yet, and the order of the languages changed between rounds.',
+  },
+  skyfall: {
+    stage: 'Offline test', sample: '20 local checks',
+    question: 'What does $100 a month buy someone who only talks to a Mac now and then?',
+    finding: 'More than they may need. Skyfall passed 15 of 20 offline checks, and we put regular use at $4.88 a month in API fees with GPT-6 Luna.',
+    evidence: 'Twenty local checks, none of which called an AI provider, and list prices from December 18, 2026.',
+    limit: 'The author built Skyfall. The two apps never met in a head-to-head test, so its 75/100 says nothing about Skydive.',
+  },
+  'opus-forecast': {
+    stage: 'Open forecast', open: true, sample: '5 benchmarks',
+    question: 'The next Claude Opus should be better. Better at what?',
+    finding: 'At science more than at software. We expect +8.0 points on scientific computing and +1.8 on code changes submitted for review.',
+    evidence: 'Anthropic’s published scores on five benchmarks, and one past release to check the rule against.',
+    limit: 'Our midpoint rule has already lost once. On that past release it missed by 10.5 points on average, against 6.2 for assuming Opus would simply match Fable.',
+  },
+};
+
 const questions = {
+  'robots-2030': [
+    'How much of the boom comes from better AI? Cheaper parts and government orders could explain most of it. Nobody has published the sales figures that would let us tell them apart.',
+    'If independent tests in unfamiliar homes and factories reached 90% within two years, we would say the minds had caught up. If humanoid orders outside labs, schools and shows stalled, we would lean toward the slower ending.'
+  ],
   astra: [
-    'Would the timing advantage survive a change of speaker? Our video test used a single speaker, and the lookup table learned from cleaner boundaries than it saw at evaluation.',
+    'Would the motion result hold for other speakers? Our video test used a single speaker, and the lookup table learned from cleaner boundaries than it saw at evaluation.',
     'We would revisit the motion result if a rule trained on estimated boundaries beat the position baseline on speakers held out of training.'
   ],
   lastro: [
@@ -30,13 +74,14 @@ export function withQuestions(p) {
     id: 'open-questions', title: "What we still don't know",
     html: `<p>${esc(pair[0])}</p><h3>What would change our minds</h3><p>${esc(pair[1])}</p>`,
   });
-  return { ...p, sections };
+  return { ...p, sections, brief: briefs[p.slug] };
 }
 
 export const profilePath = 'people/matheus-santos-rodrigues/';
 const contributions = {
+  'robots-2030': 'Set the question and directed the research, dataset and forecasts, prepared with the help of several AI systems.',
   astra: 'Tested how much word timing reveals by comparing annotated speech with motion measured in silent video.',
-  lastro: 'Designed the benchmark, wrote the software and reviewed sentence–citation pairs across three languages.',
+  lastro: 'Designed the benchmark, wrote the software and ran the AI-assisted review of sentence–citation pairs.',
   skyfall: 'Built the macOS voice assistant and wrote the offline checks used in the comparison.',
 };
 

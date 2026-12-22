@@ -49,6 +49,13 @@ const arrow = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M3
 const external = '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 const chevron = '<svg class="i chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
 
+const navLinks = (root, en, path) => [
+  ['research/', en ? 'Research' : 'Pesquisas', /^research\//],
+  ['essays/', en ? 'Essays' : 'Ensaios', /^(essays|ensaios)\//],
+  ['projects/', en ? 'Projects' : 'Projetos', /^projects\//],
+  ['#about', en ? 'About' : 'Sobre', /^people\//],
+].map(([href, label, here]) => `<a class="pill" href="${root}${href}"${here.test(path) ? ' aria-current="true"' : ''}>${label}</a>`).join('');
+
 function layout({ author = 'Meridian', title, description, root, body, theme = 'light', header = theme, pageClass = '', scripts = '', lang, path = '', share, robots = 'index,follow', structuredData }) {
   const en = lang === 'en';
   const assetRoot = root;
@@ -90,16 +97,9 @@ function layout({ author = 'Meridian', title, description, root, body, theme = '
 <body class="theme-${theme} ${pageClass}" data-header="${header}">
   <a class="skip" href="#content">${en ? 'Skip to content' : 'Pular para o conteúdo'}</a>
   <header class="site-header">
-    <nav class="pills" aria-label="${en ? 'Sections' : 'Seções'}">
-      <a class="pill" href="${root}research/">${en ? 'Research' : 'Pesquisas'}</a>
-      <a class="pill" href="${root}projects/">${en ? 'Projects' : 'Projetos'}</a>
-      <a class="pill" href="${root}#about">${en ? 'About' : 'Sobre'}</a>
-    </nav>
+    <nav class="pills" aria-label="${en ? 'Sections' : 'Seções'}">${navLinks(root, en, path)}</nav>
     <a class="wordmark" href="${root}" aria-label="${en ? 'Meridian home' : 'Meridian, página inicial'}">${mark}<span>MERIDIAN</span></a>
-    <nav class="pills pills-end" aria-label="${en ? 'More links' : 'Mais links'}">
-      <a class="pill pill-mobile" href="${root}research/">${en ? 'Research' : 'Pesquisas'}</a>
-      <a class="pill pill-mobile" href="${root}projects/">${en ? 'Projects' : 'Projetos'}</a>
-    </nav>
+    <nav class="pills pills-end pills-mobile" aria-label="${en ? 'Sections' : 'Seções'}">${navLinks(root, en, path)}</nav>
   </header>
   ${body}
   ${footer(root, lang, pageClass === 'page-home')}
@@ -131,8 +131,24 @@ function footer(root, lang, home) {
   </footer>`;
 }
 
-const metaLine = (p) => `<span class="tag" aria-hidden="true">···</span><span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>${p.updated ? `<span class="edited">${p.lang === 'en' ? 'Last edited' : 'Última edição'} <time datetime="${esc(p.updated)}">${englishDate(p.updated.slice(0, 10))}</time></span>` : ''}`;
+const metaLine = (p) => `<span lang="${p.lang ?? 'pt-BR'}">${esc(p.kind)}</span><time datetime="${p.date}">${p.lang === 'en' ? englishDate(p.date) : shortDate(p.date)}</time>${p.updated && day(p.updated) !== p.date ? `<span class="edited">${p.lang === 'en' ? 'Last edited' : 'Última edição'} <time datetime="${esc(p.updated)}">${englishDate(p.updated.slice(0, 10))}</time></span>` : ''}`;
 const statRow = (p) => `<dl class="stats">${p.stats.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>`;
+const evidence = (p) => p.brief ? `<p class="evidence${p.brief.open ? ' is-open' : ''}"><b>${esc(p.brief.stage)}</b> <span>${esc(p.brief.sample)}</span></p>` : '';
+const glance = (p) => p.brief ? `<section class="glance" aria-labelledby="glance-title">
+              <div class="glance-head"><h2 id="glance-title">In brief</h2>${evidence(p)}</div>
+              <dl>${[['Finding', p.brief.finding], ['Evidence', p.brief.evidence], ['Limit', p.brief.limit]].map(([term, text]) => `<div><dt>${term}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>
+            </section>` : '';
+const moreResearch = (p) => `<section class="more-research" aria-labelledby="more-title">
+        <div class="section-head"><h2 id="more-title">More research</h2><a class="btn btn-ghost" href="../">View all ${arrow}</a></div>
+        <div class="more-grid">${articles.en.filter((o) => o.layout !== 'essay' && o.slug !== p.slug).slice(0, 3).map((o) => `
+          <a class="card" href="../${o.slug}/">
+            <span class="card-cover"><img src="../../assets/covers/${esc(o.cover)}" alt="" loading="lazy" width="1264" height="712"></span>
+            <p class="meta">${metaLine(o)}</p>
+            <h3 class="card-title">${esc(o.title)}</h3>
+            ${evidence(o)}
+          </a>`).join('')}
+        </div>
+      </section>`;
 const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="${a.name === AUTHOR.name ? `../../${profilePath}` : '#author'}">${esc(a.name)}</a>`).join(', ')}</p>`;
 
 // Página inicial: laboratório, pesquisa em destaque, projetos e sobre
@@ -180,11 +196,44 @@ function homepage(lang) {
         <img src="assets/meridian-coast.webp" width="1942" height="809" alt="" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
       </div>
+      <section class="home-research" aria-labelledby="research-title">
+        <div class="section-head"><h2 id="research-title">Latest research</h2><a class="btn btn-ghost" href="research/">View all ${arrow}</a></div>
+        <article class="research-row">
+          <a href="research/${featured.slug}/" tabindex="-1" aria-hidden="true"><img src="assets/covers/${esc(featured.cover)}" width="1672" height="941" loading="lazy" alt=""></a>
+          <div class="research-copy">
+            <p class="meta">${metaLine(featured)}</p>
+            <h3><a href="research/${featured.slug}/">${esc(featured.title)}</a></h3>
+            <p>${esc(featured.brief.finding)}</p>
+            ${evidence(featured)}
+            <div><a class="btn btn-dark" href="research/${featured.slug}/">Read the study ${arrow}</a></div>
+          </div>
+        </article>
+        ${sorted.slice(1, 5).map((p) => `
+          <article class="lab-entry">
+            <p class="meta">${metaLine(p)}</p>
+            <div>
+              <h3><a href="research/${p.slug}/">${esc(p.title)} ${arrow}</a></h3>
+              <p class="entry-finding">${esc(p.brief.finding)}</p>
+              ${evidence(p)}
+            </div>
+          </article>`).join('')}
+      </section>
+      <section class="home-research" aria-labelledby="essays-title">
+        <div class="section-head"><h2 id="essays-title">Essays</h2><a class="btn btn-ghost" href="essays/">View all ${arrow}</a></div>
+        ${essays.slice(0,2).map(p => `
+          <article class="lab-entry">
+            <p class="meta">${metaLine(p)}</p>
+            <div>
+              <h3><a href="${publicationPath(p)}">${esc(p.title)} ${arrow}</a></h3>
+              <p class="entry-finding">${esc(p.summary)}</p>
+            </div>
+          </article>`).join('')}
+      </section>
       <section class="lab-evidence" aria-labelledby="evidence-title">
         <div>
           <h2 id="evidence-title">How we work</h2>
           <p>At Meridian, we start with a claim about what AI can do. Then we build a test that could prove us wrong.</p>
-          <p>We change one thing at a time, compare the results with a simpler approach and share enough of the experiment for someone else to run it again.</p>
+          <p>We compare the results with a simpler approach, say what the test leaves open and share enough of the experiment for someone else to run it again.</p>
           <a href="research/">Explore our research ${arrow}</a>
         </div>
         <canvas width="720" height="510" role="img" aria-label="One island surveyed at different scales. Finer measurements trace inlets missed by the first outline."></canvas>
@@ -197,32 +246,6 @@ function homepage(lang) {
           <p>A meridian is an imaginary line. Its usefulness comes from what it allows us to measure. We chose the name because we want each study to give people a point of comparison as the technology changes. What can a new system do that the last one couldn’t? Which problems have stayed with us?</p>
           <p class="lab-credit"><a href="projects/">Explore our projects ${arrow}</a></p>
         </div>
-      </section>
-      <section class="home-research" aria-labelledby="research-title">
-        <div class="section-head"><h2 id="research-title">Latest research</h2><a class="btn btn-ghost" href="research/">View all ${arrow}</a></div>
-        <article class="research-row">
-          <a href="research/${featured.slug}/" tabindex="-1" aria-hidden="true"><img src="assets/covers/${esc(featured.cover)}" width="1672" height="941" loading="lazy" alt=""></a>
-          <div class="research-copy">
-            <p class="meta">${metaLine(featured)}</p>
-            <h3><a href="research/${featured.slug}/">${esc(featured.title)}</a></h3>
-            <p>${esc(featured.summary)}</p>
-            ${featured.headlineResult ? `<p class="research-summary">${esc(featured.headlineResult)}</p>` : ''}
-            <div><a class="btn btn-dark" href="research/${featured.slug}/">Read the study ${arrow}</a></div>
-          </div>
-        </article>
-        ${sorted.slice(1, 5).map((p) => `
-          <article class="lab-entry">
-            <p class="meta">${metaLine(p)}</p>
-            <h3><a href="research/${p.slug}/">${esc(p.title)} ${arrow}</a></h3>
-          </article>`).join('')}
-      </section>
-      <section class="home-research" aria-labelledby="essays-title">
-        <div class="section-head"><h2 id="essays-title">Essays</h2><a class="btn btn-ghost" href="essays/">View all ${arrow}</a></div>
-        ${essays.slice(0,2).map(p => `
-          <article class="lab-entry">
-            <p class="meta">${metaLine(p)}</p>
-            <h3><a href="${publicationPath(p)}">${esc(p.title)} ${arrow}</a></h3>
-          </article>`).join('')}
       </section>
     </main>`,
   });
@@ -384,7 +407,8 @@ function researchIndex(lang, essays = false) {
               <span class="card-cover"><img src="${root}assets/covers/${esc(p.cover)}" alt="" loading="lazy" width="1264" height="712"></span>
               <div class="index-copy">
                 <h3 class="card-title" id="publication-${p.slug}">${esc(p.title)}</h3>
-                <p class="card-summary">${esc(p.summary)}</p>
+                <p class="card-summary">${esc(p.brief?.finding ?? p.summary)}</p>
+                ${evidence(p)}
                 <p class="index-byline">By ${esc(names(p))}</p>
               </div>
             </a>
@@ -438,8 +462,6 @@ function paperPage(p) {
       ? questionBody(p, companion(p), sectionsHtml(p), chevron)
       : essayBody(p, companion(p)),
   });
-  const index = Object.fromEntries(p.sections.map((s, i) => [s.id, i]));
-  const heroToc = (p.heroToc ?? p.sections.map((s) => s.id)).map((id) => p.sections[index[id]]);
   const en = p.lang === 'en';
   const assetRoot = en ? root : `${root}../`;
   const note = p.layout === 'note';
@@ -453,10 +475,10 @@ function paperPage(p) {
     description: p.summary,
     root,
     theme: note ? 'dark' : 'light',
-    header: 'dark',
+    header: note ? 'dark' : 'light',
     lang: p.lang,
     path: `research/${p.slug}/`,
-    pageClass: note ? 'page-paper page-note' : 'page-launch page-paper',
+    pageClass: note ? 'page-paper page-note' : 'page-paper',
     share: {
       image: new URL(`assets/covers/${p.cover}`, siteUrl),
       type: 'article',
@@ -483,25 +505,25 @@ function paperPage(p) {
   <script src="${assetRoot}assets/charts.js" defer></script>` : ''),
     body: `<main id="content">
       <article>
-        ${note ? `<header class="note-header note-${esc(p.slug)}">
+        ${p.columnCover ? `<header class="column-header"><h1 class="note-title" id="article-title">${titleLines}</h1></header>` : note ? `<header class="note-header note-${esc(p.slug)}">
           <img class="note-cover" src="${assetRoot}assets/covers/${esc(p.cover)}" alt="" fetchpriority="high">
-          <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time>${p.updated ? ` · ${editedHtml(p, en)}` : ''}</p>
+          <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time>${p.updated && day(p.updated) !== p.date ? ` · ${editedHtml(p, en)}` : ''}</p>
           <h1 class="note-title" id="article-title">${titleLines}</h1>
-          ${p.headlineResult ? `<p class="note-result">${esc(p.headlineResult)}</p>` : ''}
+          ${p.brief ? `<p class="note-result">${esc(p.brief.question)}</p>` : ''}
           ${byline(p)}
           ${p.links[0] ? `<a class="btn btn-soft" href="${esc(p.links[0].href)}">${esc(p.links[0].label)} ${external}</a>` : ''}
-        </header>` : `<header class="hero" aria-labelledby="article-title">
-          <div class="horizon" aria-hidden="true"><img src="${assetRoot}assets/horizon.webp" alt="" width="2400" height="1300" fetchpriority="high"></div>
-          <div class="stage">
-            <p class="eyebrow">${en ? 'Research article' : 'Artigo de pesquisa'} · <time datetime="${p.date}">${en ? englishDate(p.date, 'long') : longDate(p.date)}</time>${p.updated ? ` · ${editedHtml(p, en)}` : ''}</p>
-            <h1 class="name" id="article-title">${titleLines}</h1>
-            <div class="hero-by">${byline(p)}<p class="hero-status">${esc(p.status)}</p></div>
-            <nav class="contents" aria-label="${en ? 'Article highlights' : 'Destaques desta publicação'}">
-              <ol class="toc">${heroToc.map(({ id, title }) => `
-                <li><a href="#${id}"><span class="num" aria-hidden="true">[${index[id] + 1}]</span><span class="dots" aria-hidden="true"></span><span class="label">${esc(title)}</span></a></li>`).join('')}
-              </ol>
-            </nav>
+        </header>` : `<header class="paper-open">
+          <div class="paper-title">
+            <p class="eyebrow">${esc(p.kind)} · <time datetime="${p.date}">${englishDate(p.date, 'long')}</time>${p.updated && day(p.updated) !== p.date ? ` · ${editedHtml(p, en)}` : ''}</p>
+            <h1 id="article-title">${esc(p.title)}</h1>
           </div>
+          <div class="paper-deck">
+            <p>${esc(p.brief.question)}</p>
+            ${byline(p)}
+            <p class="paper-status">${esc(p.status)}</p>
+          </div>
+          <img src="${assetRoot}assets/${esc(p.opening)}" width="2400" height="1300" alt="" fetchpriority="high">
+          ${p.paperTitle ? `<p class="paper-full">Full paper: <cite>${esc(p.paperTitle)}</cite></p>` : ''}
         </header>
         ${stats}`}
         <nav class="secbar" aria-label="${en ? 'Current section' : 'Seção atual'}">
@@ -515,8 +537,10 @@ function paperPage(p) {
             <ol>${p.sections.map(({ id, title }, i) => `<li><a href="#${id}"><span class="n">${pad(i)}</span><span>${esc(title)}</span></a></li>`).join('')}</ol>
           </nav>
           <div class="r-main post">
-            ${note ? stats : ''}
+            ${p.columnCover ? `<img class="column-cover" src="${assetRoot}assets/covers/${esc(p.cover)}" width="1920" height="1080" alt="${esc(p.coverAlt ?? '')}" fetchpriority="high">${p.coverCaption ? `<p class="column-cover-note">${esc(p.coverCaption)}</p>` : ''}` : `${glance(p)}
+            ${note ? stats : ''}`}
             <p class="lede">${esc(p.lede)}</p>
+            ${p.columnCover ? glance(p) : ''}
             ${sectionsHtml(p)}
           </div>
           <aside class="r-aside">
@@ -537,6 +561,7 @@ function paperPage(p) {
           </aside>
         </div>
       </article>
+      ${moreResearch(p)}
       ${charts ? `<script type="application/json" id="chart-data">${json}</script>` : ''}
     </main>`,
   });
@@ -550,8 +575,9 @@ for (const p of Object.values(articles).flat()) {
   slugs.add(key);
   const ids = p.sections.map((s) => s.id);
   if (new Set(ids).size !== ids.length) throw new Error(`IDs de seção repetidos em ${p.slug}`);
-  for (const id of p.heroToc ?? []) if (!ids.includes(id)) throw new Error(`heroToc aponta para seção inexistente em ${p.slug}: ${id}`);
   if (!['paper', 'note', 'essay'].includes(p.layout)) throw new Error(`layout desconhecido em ${p.slug}: ${p.layout}`);
+  if (p.layout !== 'essay' && !p.brief) throw new Error(`falta o resumo de ${p.slug} em editorial.mjs`);
+  if (p.layout === 'paper' && !p.opening) throw new Error(`falta a imagem de abertura de ${p.slug}`);
   if (!p.authors?.length || p.authors.some((a) => !a.name?.trim())) throw new Error(`publicação sem autoria: ${p.slug}`);
 }
 

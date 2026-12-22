@@ -22,11 +22,9 @@ if ($('.page-home') && ['#projects', '#projetos'].includes(location.hash)) locat
 const section = legacySections.get(location.hash);
 if (section && $(section)) location.replace(section);
 
-// Cabeçalho: borda e marca compacta ao rolar; na página de lançamento, escuro sobre o hero
-const hero = $('.hero');
+// Cabeçalho: borda e marca compacta ao rolar
 const onScroll = () => {
   body.classList.toggle('is-scrolled', scrollY > 8);
-  if (hero) body.dataset.header = hero.getBoundingClientRect().bottom > 60 ? 'dark' : 'light';
 };
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
@@ -34,17 +32,15 @@ onScroll();
 // Seção atual: sumário lateral e barra fixa com a seção em leitura
 const sections = $$('.post-section');
 if (sections.length) {
-  const rail = $('.rail');
   const head = $('.paper-stats') ?? $('.r-head');
   const secbar = $('.secbar');
-  const links = $$('.rail a, .r-toc a');
+  const links = $$('.r-toc a');
   const update = () => {
     const line = innerHeight * 0.3;
     let current = 0;
     sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) current = i; });
     const id = sections[current].id;
     links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${id}`)));
-    if (rail && hero) rail.classList.toggle('is-visible', hero.getBoundingClientRect().bottom < innerHeight * 0.4);
     if (secbar && head) {
       secbar.classList.toggle('is-visible', head.getBoundingClientRect().bottom < 0);
       $('.secbar-num', secbar).textContent = String(current + 1).padStart(2, '0');

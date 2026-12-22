@@ -1,0 +1,115 @@
+/* Embedded only in A Mind at the Border. */
+.page-note { --sun: #e4492b; --surface: #151513; --hair: #33322f; }
+.column-header { padding: clamp(56px, 8vw, 104px) var(--margin) 0; text-align: center; }
+.column-header .note-title { margin-inline: auto; max-width: 30ch; }
+.page-note .r-grid { padding-top: clamp(40px, 5vw, 68px); }
+.column-cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; margin-bottom: clamp(40px, 6vw, 88px); }
+.column-cover:has(+ .column-cover-note) { margin-bottom: 12px; }
+.column-cover-note { font: 400 13px/1.5 var(--sans, 'Hanken Grotesk', sans-serif) !important; color: #8f8d86 !important; text-align: left; margin: 0 0 clamp(40px, 6vw, 80px) !important; }
+.page-note .r-main .lede { margin-bottom: 52px; }
+.glance { padding: 0; background: none; }
+.glance-head { margin-bottom: 14px; }
+
+/* One surface per figure. The title lives in the caption. */
+.fig-frame { padding: 0; background: none; }
+.fig-card { background: var(--surface); border-radius: 4px; padding: clamp(20px, 4vw, 40px); }
+.fig h4 { margin: 0; font: 600 15px/1.4 var(--sans); }
+.fig-card a { text-decoration-color: var(--gray-600); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+
+/* 1. The border */
+.post .fig .doors { width: 100%; table-layout: fixed; border: 0; border-collapse: collapse; font: 400 15px/1.45 var(--sans); }
+.post .fig .doors :is(th, td) { padding: 24px 28px 26px 0; border: 0; border-top: 1px solid var(--hair); background: none; text-align: left; vertical-align: top; }
+.post .fig .doors thead :is(th, td) { padding: 0 28px 18px 0; border: 0; }
+.post .fig .doors :is(th, td):last-child { padding-right: 0; }
+.post .fig .doors tbody tr:last-child > * { padding-bottom: 0; }
+.doors thead td { width: 25%; }
+/* The site draws column rules and a header fill on every table. */
+.doors :is(thead, tr, th, td) { background: none !important; border-inline: 0 !important; }
+.post .fig .doors th { color: var(--fg); font-size: 16px; font-weight: 600; }
+.doors small { display: block; margin-top: 2px; font: 400 13px/1.4 var(--sans); color: var(--muted); }
+.doors b { display: block; font: 600 20px/1.25 var(--sans); letter-spacing: -.01em; }
+.doors p { margin: 6px 0 0; font-size: 14px; color: var(--gray-450); }
+.doors .part { display: none; }
+/* A path meets a border: it runs through, or stops dead. */
+.doors i { position: relative; display: block; height: 26px; margin-bottom: 14px; background: linear-gradient(var(--ivory), var(--ivory)) 0 50% / 100% 2px no-repeat; }
+.doors i::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid var(--gray-500); }
+.doors .is-open i::after { content: ""; position: absolute; right: 1px; top: 9px; width: 8px; height: 8px; border: solid var(--ivory); border-width: 2px 2px 0 0; rotate: 45deg; }
+.doors .is-shut i { background-size: 50% 2px; }
+.doors .is-shut i::before { width: 6px; margin-left: -3px; border: 0; background: var(--sun); }
+
+/* 2. Minds */
+.minds { width: 100%; height: auto; font-family: var(--sans); }
+.minds text { fill: var(--ivory); } .minds .note { fill: var(--gray-450); } .minds .hub { font-weight: 600; }
+.minds .thread { fill: none; stroke: #8d8a82; stroke-width: 1; }
+.minds .is-open { stroke-dasharray: 2 5; }
+.minds .sun { fill: var(--sun); } .minds .ring { fill: none; stroke: #8d8a82; }
+.minds-small { display: none; }
+
+/* 3. Revenue */
+.post .growth { list-style: none; margin: 0; padding: 0; font: 400 15px/1.3 var(--sans); }
+.post .growth li { display: grid; grid-template-columns: 138px minmax(0, 1fr) 62px 196px; align-items: center; gap: 0 18px; margin: 0; padding: 8px 0; }
+.growth .bar { position: relative; height: 10px; }
+.growth .bar::before { content: ""; position: absolute; left: 5.9%; top: -13px; bottom: -13px; border-left: 1px solid var(--gray-600); }
+.growth .bar i { position: absolute; top: 0; bottom: 0; background: var(--sun); border-radius: 0 3px 3px 0; }
+.growth b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.growth small { color: var(--muted); font-size: 13px; }
+.fig .data-view { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.ledger > div { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 6px 24px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.ledger > div:last-child { border: 0; padding-bottom: 0; }
+.ledger small { display: block; color: var(--muted); font: 400 13px/1.4 var(--sans); }
+.ledger dl { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 6px 20px; }
+.ledger dt { color: var(--muted); font-size: 13px; }
+
+/* 4. Outlook */
+.outlook { font: 400 15px/1.35 var(--sans); }
+.outlook-row { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; align-items: center; padding: 17px 0; }
+.outlook-row p { margin: 0; } .outlook-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+.track { position: relative; height: 30px; border-left: 1px solid var(--gray-600); }
+.track::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 1px solid var(--hair); }
+.track i { position: absolute; top: calc(50% - .5px); height: 2px; background: var(--sun); }
+.track u { position: absolute; z-index: 1; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1.5px solid var(--ivory); border-radius: 50%; background: var(--surface); }
+.track b { position: absolute; z-index: 1; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--sun); }
+.track b span { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); white-space: nowrap; font-weight: 600; }
+.outlook-ref { margin-top: 10px; padding-top: 28px; border-top: 1px solid var(--hair); }
+.outlook-ref .track b { background: var(--gray-450); }
+
+@media (max-width: 700px) {
+  .post .fig .doors, .doors tbody { display: block; min-width: 0; } .doors thead { display: none; }
+  .doors tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; padding: 20px 0 24px; border-top: 1px solid var(--hair); }
+  .doors tr:first-child { border: 0; padding-top: 0; } .doors tr:last-child { padding-bottom: 0; }
+  .post .fig .doors tbody :is(th, td) { padding: 0; border: 0; } .post .fig .doors tbody th { grid-column: 1 / -1; margin-bottom: 16px; font-size: 18px; }
+  .doors .part { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; } .doors b { font-size: 17px; }
+  .minds-large { display: none; } .minds-small { display: block; }
+  .post .growth li { grid-template-columns: 1fr auto; gap: 5px 12px; padding: 11px 0; }
+  .growth .bar { grid-row: 2; grid-column: 1 / -1; height: 8px; } .growth .bar::before { top: -2px; bottom: -2px; }
+  .growth small { grid-row: 3; grid-column: 1 / -1; }
+  .ledger > div, .ledger dl { grid-template-columns: 1fr; }
+  .ledger dl > div { display: grid; grid-template-columns: 72px 1fr; }
+  .outlook-row { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* Contents rail. Names at the top of the page, dots while reading (robots/toc.js). */
+.r-toc li, .r-toc li:last-child { border: 0; }
+.r-toc a { display: flex; align-items: center; min-height: 34px; padding: 0; color: var(--fg); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.r-toc .n { display: none; }
+.r-toc ol { counter-reset: part; }
+.r-toc li { counter-increment: part; }
+.r-toc a span:last-child::before { content: counter(part) "."; display: inline-block; width: 24px; font-variant-numeric: tabular-nums; }
+.r-toc a span:last-child, .r-toc a[aria-current="true"] span:last-child { font-weight: 400; }
+.r-toc.is-drops { pointer-events: none; }
+.r-toc.is-drops a { width: 100%; pointer-events: auto; }
+.r-toc.is-drops a span:last-child { transform-origin: 10px 50%; transition: transform .5s cubic-bezier(.3, .7, .2, 1), opacity .3s; }
+.toc-drops { position: absolute; left: 0; top: 0; width: 20px; overflow: visible; pointer-events: none; }
+.toc-drops circle { fill: var(--gray-600); }
+.toc-drops path { fill: var(--fg); }
+.toc-drops :is(circle, path) { opacity: 0; transition: opacity .3s; }
+.r-toc.is-reading a { width: 28px; }
+.r-toc.is-reading a span:last-child { transform: scale(.04, .3); opacity: 0; }
+.r-toc.is-reading .toc-drops :is(circle, path) { opacity: 1; transition-delay: .12s; }
+/* Pointing at the dots, or tabbing into them, brings the names back beside them. */
+.r-toc.is-reading:is(:hover, :has(:focus-visible)) a { width: 100%; color: var(--gray-450); }
+.r-toc.is-reading:is(:hover, :has(:focus-visible)) a:is(:hover, [aria-current="true"]) { color: var(--fg); }
+.r-toc.is-reading:is(:hover, :has(:focus-visible)) a span:last-child { transform: translateX(28px); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .r-toc.is-drops a span:last-child, .toc-drops :is(circle, path) { transition: none; }
+}

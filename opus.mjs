@@ -103,7 +103,6 @@ export default function opusForecast() {
     title, paperTitle: title, summary, kind: 'Forecast', status: 'Pre-release forecast',
     authors: [{ name: 'Meridian', type: 'Organization', url: 'https://meridianpapers.com/' }],
     topics: ['Evaluation', 'AI agents', 'Forecasting'], cover: 'opus-leap.webp', links: [{ label: 'Explore the five forecasts', href: '#estimates' }],
-    headlineResult: 'We expect a bigger gain on scientific computing than on code changes submitted for review.',
     stats: [
       { value: '58.7%', label: 'Opus 5.5 · Anthropic' },
       { value: '63.3%', label: 'Opus 5.5 · OpenAI' },

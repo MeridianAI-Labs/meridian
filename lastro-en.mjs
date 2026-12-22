@@ -9,7 +9,7 @@ export default function lastroEnglish(base, { data, charts, repo, refList, bibte
   const precision = (r) => [`${r.supported}/${r.verifiable}`, percent(r.supported, r.verifiable)];
   const plot = (id, title, caption, head, rows, numeric) =>
     chart({ id, title, caption, table: table({ head, rows, numeric }), lang: 'en' });
-  const explorer = `<div class="wide explorer" data-explorer>
+  const explorer = `<div class="explorer" data-explorer>
     <div class="explorer-bar">
       <div class="chips" role="group" aria-label="Question stratum">
         <button class="chip" type="button" data-stratum="" aria-pressed="true">All · 24</button>
@@ -67,7 +67,7 @@ ${panel(table({
 <p><strong>Locality.</strong> A question is global when the answer is independent of country, such as the duration of measles vaccine protection. A local question concerns a specific community, such as the revenue limit for Brazilian individual micro-entrepreneurs. Asking the same local question across languages creates congruent and incongruent cases for H2.</p>
 <p><strong>Language packs.</strong> Speakers can add a language by supplying a file of translations for all parallel IDs. The benchmark checks that coverage automatically.</p>
 <p>Round 2 contains 24 sets: eight global, eight on Brazil, and eight on Spain. The two local strata cover the same eight domains.</p>
-${explorer}`],
+<details class="wide question-set"><summary>Browse all 24 questions</summary>${explorer}</details>`],
     ['method', 'Method', `
 <p><strong>Collection.</strong> Each engine receives every question once, using default settings and a fresh session in a fixed collection window. The record includes the engine, disclosed model, timestamp, locale, complete answer, and cited URLs. A copy of each source is saved at collection time.</p>
 <p><strong>Unit of analysis.</strong> Answers are split into sentences, and each sentence is paired with each citation attached to it. Uncited sentences contribute to the uncited-sentence rate.</p>
@@ -166,11 +166,11 @@ ${plot('coverage', 'Sentences with at least one citation in round 2', 'Coverage 
 
   return {
     ...base,
-    heroToc: ['abstract', 'hypotheses', 'benchmark', 'results', 'author'],
+    cover: 'lastro.webp',
+    opening: 'horizon.webp',
     lang: 'en',
     status: 'Working draft, awaiting peer review',
     title: 'Lastro: Do the sources support the answer?',
-    heroLines: ['Lastro: Do the sources', 'support the answer?'],
     authors: [author],
     kind: 'Paper',
     topics: ['Source attribution', 'AI search', 'Multilingual evaluation', 'Portuguese and Spanish'],

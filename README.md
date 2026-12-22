@@ -36,12 +36,14 @@ O arquivo de pesquisa usa os metadados das publicações para montar os filtros.
 
 ## Publicar uma pesquisa
 
-Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertura de lançamento ou `layout: 'note'` para a nota com fundo preto e capa na abertura. O build exige `authors`, um `slug` válido e IDs de seção únicos. Campos principais:
+Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertura clara com gravura larga ou `layout: 'note'` para a nota com fundo preto e capa na abertura. O build exige `authors`, um `slug` válido e IDs de seção únicos. Campos principais:
 
-- `heroLines`, `paperTitle`, `status`, `kind`, `topics`, `links`, `cover` e `summary`.
+- `heroLines` (só em notas), `paperTitle`, `opening` (imagem larga de abertura, só em `paper`), `status`, `kind`, `topics`, `links`, `cover` e `summary`.
 - `stats`: até quatro números de destaque, mostrados logo abaixo da abertura.
-- `heroToc`: ids das seções que aparecem no índice da abertura.
+- O resumo de cada estudo fica em `briefs`, em `editorial.mjs`: pergunta, achado, evidência, limite, estágio e tamanho da amostra. Ele alimenta o quadro "In brief", os cartões do índice e a página inicial. O build falha se faltar.
 - `sections`: lista de `{ id, title, html }`. O sumário lateral e a barra de seção vêm daqui.
+
+Rascunhos ficam na lista `drafts`, em `publications.mjs`, e só entram no build com `MERIDIAN_DRAFTS=1 node build.mjs`. Para publicar, mova a entrada para a lista principal.
 
 Cadastre projetos em `projects.mjs`. Use `research` para associar o slug de um artigo. Preserve os endereços publicados ao atualizar um projeto.
 
