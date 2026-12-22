@@ -44,6 +44,7 @@ export const AUTHOR = {
   name: 'Matheus Santos Rodrigues',
   role: 'Engenheiro de software e pesquisador independente, Brasil',
   github: 'https://github.com/MatheusRodriguesST',
+  email: 'mrodrigues@meridianpapers.com',
 };
 
 const LANG = { en: 'Inglês', es: 'Espanhol', pt: 'Português', zh: 'Chinês simplificado' };

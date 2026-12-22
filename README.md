@@ -80,6 +80,7 @@ O movimento segue a ideia de medir e gravar: cada animação mostra como a figur
 - `assets/motion.js`: animações ligadas à rolagem, com GSAP e ScrollTrigger 3.15.1, copiados em `assets/vendor/`. O build só inclui esses arquivos na página inicial, em Projects e nos artigos com figuras animadas.
 - `assets/coast.js`: a costa e o levantamento da ilha, que ganha pontos conforme a rolagem. A medida exibida é calculada a partir do traçado.
 - `assets/plate.js`: as aberturas de Research (malaquita) e Essays (papel e tinta, como as capas dos ensaios), desenhadas por shader. O texto fica em `plates.mjs`. As imagens `assets/plate-*.webp` são o primeiro quadro de cada shader e aparecem sem WebGL; se mudar o shader, gere-as de novo.
+- `assets/cube.js`: o cubo preto no fim de About. No terceiro clique ele abre `curiosity/`, a página de contato (`curiosity.mjs`), que fica fora do menu, da busca e do sitemap.
 - `assets/globe.js`: o globo de About. Os três anéis em volta dele se abrem com a rolagem.
 - A rolagem com mouse é suavizada (`glide`, em `assets/motion.js`) só na home, em Research, Essays e About. Teclado, toque e movimento reduzido usam a rolagem do navegador.
 - `assets/toc.js`: o sumário lateral dos artigos. Durante a leitura os títulos viram pontos e uma gota passa de um ao outro.

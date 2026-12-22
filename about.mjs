@@ -68,5 +68,6 @@ export function aboutBody({ author, articles, arrow, external, root }) {
         <a class="btn btn-ghost" href="https://github.com/MeridianAI-Labs/meridian/issues">Open an issue ${external}</a>
       </div>
     </section>
+    <div class="about-cube"><button type="button" class="cube" data-to="${root}curiosity/" aria-label="A black cube" hidden><canvas></canvas></button></div>
   </main>`;
 }

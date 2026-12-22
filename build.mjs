@@ -5,6 +5,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { AUTHOR, publicationsFor, lastroCharts } from './publications.mjs';
 import { esc } from './components.mjs';
 import { aboutBody } from './about.mjs';
+import { curiosityBody } from './curiosity.mjs';
 import { plate } from './plates.mjs';
 import { projects } from './projects.mjs';
 import { benchmarkFile, baseline, goals, passes, pending } from './skyfall.mjs';
@@ -683,8 +684,14 @@ await writePage(profilePath, layout({
 await writePage('about/', layout({
   title: 'About — Meridian', root: '../', lang: 'en', path: 'about/', pageClass: 'page-about',
   description: 'Why Meridian has its name, how we test claims about AI, and how to read the evidence in our studies.',
-  scripts: `${motion('../')}\n  <script src="../assets/globe.js?v=1" defer></script>`,
+  scripts: `${motion('../')}\n  <script src="../assets/globe.js?v=1" defer></script>\n  <script src="../assets/cube.js?v=1" defer></script>`,
   body: aboutBody({ author: AUTHOR, articles: articles.en, arrow, external, root: '../' }),
+}));
+await writePage('curiosity/', layout({
+  title: 'A curiosity — Meridian', root: '../', lang: 'en', path: 'curiosity/', theme: 'dark', pageClass: 'page-curiosity',
+  description: 'It all starts with a curiosity.', robots: 'noindex,follow',
+  scripts: '<script src="../assets/cube.js?v=1" defer></script>',
+  body: curiosityBody,
 }));
 // Índice da busca do cabeçalho (assets/search.js). `start` marca o que aparece antes de digitar.
 await writeFile(new URL('assets/search.json', output), JSON.stringify([

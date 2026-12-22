@@ -92,7 +92,7 @@ export function profileBody(author, articles, projects) {
       <div><p class="folio">Meridian / People</p>
         <h1>${esc(author.name)}</h1>
         <p>Founder &amp; Lead Researcher</p>
-        <nav aria-label="Profiles"><a href="${esc(author.github)}">GitHub ↗</a> <a href="https://x.com/niodev_">X ↗</a></nav>
+        <nav aria-label="Profiles"><a href="${esc(author.github)}">GitHub ↗</a> <a href="https://x.com/niodev_">X ↗</a> <a href="mailto:${esc(author.email)}">${esc(author.email)}</a></nav>
       </div>
       <div><p>Matheus is a software engineer and independent researcher based in Brazil. He founded Meridian to study when people can rely on machines.</p>
         <p>His experiments often begin with a small change. Remove the timing marks from a silent recording. Ask the same question in another language. Interrupt a voice assistant halfway through a command. What can the system still do?</p>
