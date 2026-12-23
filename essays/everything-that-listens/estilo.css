@@ -3,7 +3,7 @@
 .page-listen .site-header{background:var(--sky);border-color:var(--sky)!important}.page-listen .pill{background:#d3e1ea;border-color:transparent}.page-listen .pill[aria-current]{background:#f5f7f5}
 .listen-open h1{font:600 clamp(46px,6.6vw,98px)/1 var(--sans);letter-spacing:-.06em;padding-inline:20px;text-wrap:balance}
 .listen-open .sub{max-width:31em;margin:.9em auto 0;padding-inline:20px;font:400 clamp(18px,1.6vw,23px)/1.4 var(--serif);text-wrap:balance}
-.listen-art{display:block;width:100%;height:auto;margin-top:clamp(8px,1.6vw,26px);-webkit-mask:linear-gradient(transparent,#000 5%);mask:linear-gradient(transparent,#000 5%)}
+.listen-art{display:block;width:100%;height:auto;margin-top:clamp(8px,1.6vw,26px);-webkit-mask:linear-gradient(transparent,#000 var(--veu,5%));mask:linear-gradient(transparent,#000 var(--veu,5%))}
 .listen-side{position:absolute;bottom:23.5vw;width:19vw;max-width:270px;text-align:left;font:500 14px/1.4 var(--sans)}
 .listen-toc{left:clamp(24px,5.5vw,84px)}.listen-meta{right:clamp(24px,5.5vw,84px)}
 .listen-side ol,.listen-side dl{list-style:none;margin:0;padding:0}.listen-side li+li,.listen-meta div+div{margin-top:9px}
@@ -80,3 +80,11 @@
 .selo svg{width:1.35em;height:1.35em;flex:none}
 @media(max-width:760px){.cena{height:calc(min(122vw,68svh) + 54px)}.palco{height:calc(100% - 54px)}.listen-end .selo{right:14px;bottom:0;height:54px;padding:0 8px}}
 .listen-fig .won-t{margin:26px 0 0;font-weight:500}.listen-fig .won-t+.won{margin-top:12px}
+
+/* chegada pelo cartão: a gravura já cobre a tela e depois vai para o lugar (cena.js) */
+.is-arriving .page-listen{background:var(--sky)}
+.is-arriving .listen-art{position:fixed;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:50% 50%;-webkit-mask:none;mask:none;z-index:60}
+.is-arriving :is(.site-header,.listen-open>:not(.listen-art),.listen-text,.listen-end,.site-footer){visibility:hidden}
+.pousando .listen-open{z-index:60}.pousando .listen-art{position:relative;z-index:2;will-change:transform}
+.pousando .listen-open>:not(.listen-art){position:relative;z-index:3}.pousando .listen-open>.listen-side{position:absolute}
+@media(max-width:1100px){.pousando .listen-open>.listen-side{position:static}}

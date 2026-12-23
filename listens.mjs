@@ -15,7 +15,7 @@ export default function listens(author, pt = false) {
     summary: pt
       ? 'Ataques cibernéticos existem desde o começo da internet. O que muda quando colocamos inteligência artificial em todas as coisas?'
       : 'Cyberattacks are nearly as old as the internet. What changes when we put artificial intelligence in everything?',
-    sections: [], version,
+    sections: [], version, wide: 'assets/everything-that-listens/abertura.webp',
     body: html.match(/<main[\s\S]*<\/main>/)[0].replace(/src="(?!https?:|\.\.\/)([^"]+)"/g, 'src="../../assets/everything-that-listens/$1"'),
   };
 }

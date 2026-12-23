@@ -214,7 +214,7 @@ for t in (PT,EN):
 <body class="theme-light page-listen" data-header="light">{casca('cabecalho.html',t)}
 <main id="content"><article>
 <header class="listen-open"><h1>{t['title']}</h1><p class="sub">{t['sub']}</p><p class="listen-lang">{t['outro']}</p>
-<img class="listen-art" src="abertura.webp" width="3200" height="1350" alt="{t['alt']}">
+<img class="listen-art" decoding="sync" src="abertura.webp" width="3200" height="1350" alt="{t['alt']}">
 <nav class="listen-side listen-toc" aria-label="{t['toc_l']}"><ol>{toc}</ol></nav><div class="listen-side listen-meta"><dl>{meta}</dl></div></header>
 <div class="listen-text"><div class="listen-rail"><nav class="r-toc" aria-label="{'Progresso da leitura' if t['lang']!='en' else 'Reading progress'}"><ol>{rail}</ol></nav></div>
 <div class="listen-body">{t['corpo']}

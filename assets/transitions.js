@@ -13,6 +13,14 @@
     el.style.viewTransitionName = value;
     transition.finished.catch(() => {}).then(() => { el.style.viewTransitionName = ''; });
   };
+  // Quando a gravura já cobre a tela (opening.js), a troca de página precisa ser seca.
+  const covered = (transition) => {
+    if (!document.documentElement.matches('.is-opening, .is-arriving')) return false;
+    transition?.ready.catch(() => {});
+    transition?.finished.catch(() => {});
+    transition?.skipTransition();
+    return true;
+  };
   const follow = (transition, url) => {
     if (!transition || !url || still.matches) return;
     const target = path(url);
@@ -30,9 +38,10 @@
     const cover = [...covers, opening].find((el) => el && inView(el));
     if (cover) name(transition, cover, 'cover');
   };
-  addEventListener('pageswap', (e) => follow(e.viewTransition, e.activation?.entry?.url));
+  addEventListener('pageswap', (e) => covered(e.viewTransition) || follow(e.viewTransition, e.activation?.entry?.url));
   addEventListener('pagereveal', (e) => {
     window.pageChange = e.viewTransition?.finished.catch(() => {});
+    if (covered(e.viewTransition)) return;
     follow(e.viewTransition, window.navigation?.activation?.from?.url);
   });
 })();

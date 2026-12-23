@@ -5,6 +5,36 @@
     const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: limiar });
     o.observe(el);
   };
+  // Quem chega pelo cartão encontra a gravura cobrindo a tela. Ela recua até o lugar e o texto aparece.
+  const raiz = document.documentElement;
+  if (raiz.classList.contains('is-arriving')) {
+    try { sessionStorage.removeItem('meridian.opening'); } catch { /* opcional */ }
+    const arte = document.querySelector('.listen-art');
+    const pousar = () => {
+      if (!raiz.classList.contains('is-arriving')) return;
+      raiz.classList.remove('is-arriving');
+      if (!window.gsap) return;
+      raiz.classList.add('pousando');
+      const r = arte.getBoundingClientRect();
+      const escala = Math.max(innerWidth / r.width, innerHeight / r.height);
+      const textos = document.querySelectorAll('.listen-open h1, .listen-open .sub, .listen-open .listen-lang');
+      const lados = document.querySelectorAll('.listen-side');
+      const topo = document.querySelectorAll('.site-header > *');
+      gsap.timeline({
+        defaults: { ease: 'power3.out' },
+        onComplete: () => {
+          raiz.classList.remove('pousando');
+          gsap.set([arte, ...topo, ...textos, ...lados], { clearProps: 'all' });
+        },
+      })
+        .fromTo(arte, { x: innerWidth / 2 - r.left - r.width / 2, y: innerHeight / 2 - r.top - r.height / 2, scale: escala, '--veu': '0%' },
+          { x: 0, y: 0, scale: 1, '--veu': '5%', duration: 1.25, ease: 'power3.inOut' }, .12)
+        .from(textos, { autoAlpha: 0, y: 34, duration: .8, stagger: .12 }, .85)
+        .from([...topo, ...lados], { autoAlpha: 0, duration: .6 }, 1.1);
+    };
+    arte.decode().then(pousar, pousar);
+  }
+
   // O Firefox ignora textLength em textPath: a frase é esticada até o fim do arco pelo espaço entre letras.
   const frase = document.querySelector('.mundo textPath');
   if (frase) document.fonts.load('150px "Pinyon Script"').then(() => {

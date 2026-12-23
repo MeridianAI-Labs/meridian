@@ -92,7 +92,7 @@ $$('[data-cite]').forEach((box) => {
 
 // Use a short entrance when navigation has no native transition, including history restores.
 addEventListener('onpagereveal' in window ? 'pagereveal' : 'pageshow', (event) => {
-  if (event.viewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (event.viewTransition || document.documentElement.classList.contains('is-arriving') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.querySelector('main')?.animate(
     [{ opacity: .65, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }],
     { duration: 230, easing: 'ease-out' }

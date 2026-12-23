@@ -103,7 +103,7 @@ function layout({ author = 'Meridian', title, description, root, body, theme = '
   <link rel="stylesheet" href="${assetRoot}assets/site.css">
   <script>${transitions}</script>
   <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
-  <script src="${assetRoot}assets/site.js?v=6" defer></script>
+  <script src="${assetRoot}assets/site.js?v=7" defer></script>
   <script src="${assetRoot}assets/search.js?v=1" defer></script>
   ${scripts}
 </head>
@@ -165,11 +165,36 @@ const moreResearch = (p) => `<section class="more-research" aria-labelledby="mor
 const byline = (p) => `<p class="byline">${p.lang === 'en' ? 'By' : 'Por'} ${p.authors.map((a) => `<a href="${a.name === AUTHOR.name ? `../../${profilePath}` : '#author'}">${esc(a.name)}</a>`).join(', ')}</p>`;
 
 // Página inicial: laboratório, pesquisa em destaque, projetos e sobre
+// Marca os cartões cuja gravura cobre a tela ao abrir (opening.js).
+const opening = (p, root) => p.wide ? `data-opening="${root}${p.wide}" data-slug="${p.slug}"` : '';
+
 function homepage(lang) {
   const root = './';
   const sorted = articles[lang].filter(p => p.layout !== 'essay');
   const essays = articles[lang].filter(p => p.layout === 'essay');
   const featured = sorted[0];
+  // O ensaio com gravura larga abre a seção; se for o mais novo do site, a seção vem antes das pesquisas.
+  const [lead, ...others] = essays;
+  const essayFirst = Boolean(lead.wide) && lead.date >= featured.date;
+  const essaySection = `<section class="home-research" aria-labelledby="essays-title">
+        <div class="section-head"><h2 id="essays-title">${lead.wide ? 'Latest essay' : 'Essays'}</h2><a class="btn btn-ghost" href="essays/">View all ${arrow}</a></div>
+        ${lead.wide ? `<article class="essay-feature" ${opening(lead, root)}>
+          <a href="${publicationPath(lead)}" tabindex="-1" aria-hidden="true"><img src="${lead.wide}" width="3200" height="1350" alt=""></a>
+          <div class="essay-feature-copy">
+            <p class="meta">${metaLine(lead)}</p>
+            <h3><a href="${publicationPath(lead)}">${esc(lead.title)}</a></h3>
+            <div><p>${esc(lead.summary)}</p><a class="btn btn-dark" href="${publicationPath(lead)}">Read the essay ${arrow}</a></div>
+          </div>
+        </article>` : ''}
+        ${(lead.wide ? others.slice(0, 1) : essays.slice(0, 2)).map(p => `
+          <article class="lab-entry">
+            <p class="meta">${metaLine(p)}</p>
+            <div>
+              <h3><a href="${publicationPath(p)}">${esc(p.title)} ${arrow}</a></h3>
+              <p class="entry-finding">${esc(p.summary)}</p>
+            </div>
+          </article>`).join('')}
+      </section>`;
   const t = (english, portuguese) => copy(lang, english, portuguese);
   const description = t('Meridian is an independent research laboratory. We study artificial intelligence, the technologies taking shape around it, and what they reveal about us.',
       'Meridian é um laboratório independente de pesquisa em IA. Métodos, dados e resultados abertos, a começar por O que o ritmo revela.');
@@ -180,7 +205,8 @@ function homepage(lang) {
     root,
     pageClass: 'page-home',
     scripts: `${motion(root)}
-  <script src="assets/coast.js?v=5" defer></script>`,
+  <script src="assets/coast.js?v=5" defer></script>
+  <script src="assets/opening.js?v=1" defer></script>`,
     share: { image: new URL('assets/meridian-coast.webp', siteUrl), type: 'website' },
     structuredData: {
       '@context': 'https://schema.org',
@@ -210,6 +236,7 @@ function homepage(lang) {
         <img src="assets/meridian-coast.webp" width="1942" height="809" alt="" fetchpriority="high">
         <canvas aria-hidden="true"></canvas>
       </div>
+      ${essayFirst ? essaySection : ''}
       <section class="home-research" aria-labelledby="research-title">
         <div class="section-head"><h2 id="research-title">Latest research</h2><a class="btn btn-ghost" href="research/">View all ${arrow}</a></div>
         <article class="research-row">
@@ -232,17 +259,7 @@ function homepage(lang) {
             </div>
           </article>`).join('')}
       </section>
-      <section class="home-research" aria-labelledby="essays-title">
-        <div class="section-head"><h2 id="essays-title">Essays</h2><a class="btn btn-ghost" href="essays/">View all ${arrow}</a></div>
-        ${essays.slice(0,2).map(p => `
-          <article class="lab-entry">
-            <p class="meta">${metaLine(p)}</p>
-            <div>
-              <h3><a href="${publicationPath(p)}">${esc(p.title)} ${arrow}</a></h3>
-              <p class="entry-finding">${esc(p.summary)}</p>
-            </div>
-          </article>`).join('')}
-      </section>
+      ${essayFirst ? '' : essaySection}
       <section class="lab-evidence" aria-labelledby="evidence-title">
         <div>
           <h2 id="evidence-title">How we work</h2>
@@ -371,7 +388,8 @@ function researchIndex(lang, essays = false) {
     header: essays ? 'light' : 'dark',
     scripts: `${motion(root)}
   <script src="${root}assets/plate.js?v=1" defer></script>
-  <script src="${root}assets/archive.js?v=3" defer></script>`,
+  <script src="${root}assets/archive.js?v=3" defer></script>${essays ? `
+  <script src="${root}assets/opening.js?v=1" defer></script>` : ''}`,
     share: { image: new URL(illustration, siteUrl), type: 'website' },
     structuredData: {
       '@context': 'https://schema.org',
@@ -408,7 +426,7 @@ function researchIndex(lang, essays = false) {
           <button type="button">Clear filters</button>
         </div>
         <div class="index-publications">
-          ${sorted.map((p) => `<article class="index-publication" lang="${p.lang ?? 'en'}" data-topics="${esc(JSON.stringify(p.topics))}" data-kind="${esc(p.kind)}" data-date="${esc(p.date)}" data-title="${esc(p.title)}">
+          ${sorted.map((p) => `<article class="index-publication" lang="${p.lang ?? 'en'}" data-topics="${esc(JSON.stringify(p.topics))}" data-kind="${esc(p.kind)}" data-date="${esc(p.date)}" data-title="${esc(p.title)}" ${opening(p, root)}>
             <a class="card" href="${root}${publicationPath(p)}" aria-labelledby="publication-${p.slug}">
               <p class="meta"><span>${esc(p.kind)}</span><time datetime="${p.date}">${englishDate(p.date)}</time></p>
               <span class="card-cover"><img src="${root}assets/covers/${esc(p.cover)}" alt="" loading="lazy" width="1264" height="712"></span>
@@ -464,7 +482,15 @@ function listensPage(p) {
     <link rel="stylesheet" href="${files}estilo.css?v=${p.version}">
     <link rel="alternate" hreflang="en" href="${new URL(publicationPath(p), siteUrl)}">
     <link rel="alternate" hreflang="pt-BR" href="${new URL(publicationPath(p, true), siteUrl)}">
+    <link rel="preload" as="image" href="${files}abertura.webp" fetchpriority="high">
     <script src="../../assets/alike.js"></script>
+    <script>(() => { try {
+      const o = JSON.parse(sessionStorage.getItem('meridian.opening'));
+      if (o?.slug !== '${p.slug}' || Date.now() - o.em > 15000 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const c = document.documentElement.classList;
+      c.add('is-arriving');
+      setTimeout(() => c.remove('is-arriving'), 5000);
+    } catch { /* sem animação, a página abre normalmente */ } })();</script>
     <script src="../../assets/toc.js?v=1" defer></script>
     <script src="../../assets/vendor/gsap.min.js" defer></script>
     <script src="${files}cena.js?v=${p.version}" defer></script>`,
