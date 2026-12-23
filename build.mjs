@@ -722,6 +722,18 @@ for (const oldRoot of ['pesquisas/', 'pt-br/pesquisas/']) {
     await redirect(`${oldRoot}${oldEssaySlugs[p.slug] ?? p.slug}/`, publicationPath(p, true));
   }
 }
+// Prévia do próximo ensaio em /draft/: só abre pelo endereço, com noindex, fora do menu, da busca e do sitemap.
+const draft = new URL('./drafts/everything-that-listens/', import.meta.url);
+const draftOutput = new URL('draft/', output);
+await mkdir(draftOutput, { recursive: true });
+for (const file of ['estilo.css', 'cena.js', 'abertura.webp', 'final.webp', 'folha-final.webp', 'templo.webp', 'templo-linha.webp']) {
+  await cp(new URL(file, draft), new URL(file, draftOutput));
+}
+for (const file of ['index.html', 'en.html']) {
+  const html = await readFile(new URL(file, draft), 'utf8');
+  if (!html.includes('name="robots" content="noindex"')) throw new Error(`Draft without noindex: ${file}`);
+  await writeFile(new URL(file, draftOutput), html.replaceAll('../../dist/', '../').replaceAll('../../', '../'));
+}
 await writeFile(new URL('robots.txt', output), `User-agent: *\nAllow: /\n\nSitemap: ${new URL('sitemap.xml', siteUrl)}\n`);
 await writeFile(new URL('sitemap.xml', output), sitemapXml());
 const verificationFile = 'googleb3d91d093a2aeb39.html';

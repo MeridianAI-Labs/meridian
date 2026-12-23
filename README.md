@@ -50,6 +50,8 @@ Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertur
 
 Rascunhos ficam na lista `drafts`, em `publications.mjs`, e só entram no build com `MERIDIAN_DRAFTS=1 node build.mjs`. Para publicar, mova a entrada para a lista principal.
 
+O ensaio em `drafts/everything-that-listens/` sai em `/draft/` (português) e `/draft/en.html` (inglês), com `noindex` e sem link em nenhuma página. Edite `gerar.py` e rode `python3 gerar.py` antes do build.
+
 Cadastre projetos em `projects.mjs`. Use `research` para associar o slug de um artigo. Preserve os endereços publicados ao atualizar um projeto.
 
 ## Dados e gráficos
