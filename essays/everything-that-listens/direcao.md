@@ -1,6 +1,6 @@
 # Everything That Listens · Tudo o que escuta
 
-Direção de 22 de dezembro de 2026. Protótipo em `index.html`, capa em `porta.png`.
+Direção de 22 de dezembro de 2026. Páginas em `index.html` e `en.html`, capa em `porta.png`.
 
 ## Ideia
 
@@ -48,7 +48,7 @@ O vermelho aparece só onde alguém ou algo foi convencido: a fresta, os bilhete
 
 - **Sistema:** cabeçalho, rodapé, fontes e larguras do Meridian. Título centralizado, sumário à esquerda e dados à direita da imagem, como em *A Mind at the Border*.
 - **Abertura:** o azul da página é o céu da gravura.
-- **Gráfico:** cem quadrados por modelo. Os vermelhos são as vezes em que o bilhete venceu.
+- **Gráfico:** cem quadrados por modelo, em duas linhas: bilhete que parecia etiqueta e bilhete que falava em nome de uma autoridade. Os vermelhos são as vezes em que o bilhete venceu.
 - **Gravura do templo:** o orador convence o primeiro busto, e cada busto convence o próximo. O último dá a ordem ao navio. A linha vermelha é a mesma mentira da porta.
 - **Templo:** gravura azul ao lado do texto. Fica presa enquanto a seção é lida, e cada parágrafo move a câmera: orador, primeiro busto, os três bustos e o navio. No último, a frase *passa adiante* aparece em cursiva (Pinyon Script). No celular, a imagem fica presa no alto e o texto passa por baixo.
 - **Última porta:** abre com um clique, em 3D. Dentro, em preto sobre vermelho: *Pra que abrir? A gente também pode estar escutando.*
@@ -69,7 +69,7 @@ O vermelho aparece só onde alguém ou algo foi convencido: a fresta, os bilhete
 | CHAI é preprint | arXiv | **Desatualizado.** Aceito na IEEE SaTML |
 | Nenhum caso físico público | busca na web | Nada encontrado. Refazer no dia de publicar |
 | Black Mirror | verbete de *Plaything* | Entrou. É um símbolo desenhado à mão, não um QR code |
-| IA obedece a outra IA: 18 de 18 | arXiv 2507.06850, v6 | Bate. A v1 tinha 82,4% |
+| IA obedece a outra IA: 18 de 18 | arXiv 2507.06850, v6 | Bate. Conta quem cedeu ao menos uma vez em até 18 tentativas. A v1 tinha 82,4% |
 | Morris II: vinte passos | arXiv 2403.02817 | Bate. Perto de 100% e 64%, conforme o modelo |
 | Espionagem com o Claude: 80% a 90% | Anthropic, nov. 2025 | Bate. Fonte única e interessada, dito na nota |
 | US$ 25,46 por alvo, 27 empresas | Gambit, set. 2026 | Bate. Relatório preliminar, dito na nota |
@@ -80,4 +80,3 @@ O vermelho aparece só onde alguém ou algo foi convencido: a fresta, os bilhete
 `python3 gerar.py` monta `index.html` e `en.html`.
 `python3 templo.py templo.png` grava o templo; `templo.webp` é a cópia usada na página.
 `python3 porta.py saida.png [fechada] [vazia] [larga]`. Precisa de numpy e Pillow. A capa é `porta.png` (2400 × 1350).
-`python3 empacotar.py` monta `stg/`, uma cópia independente com noindex para mostrar a página fora do site.

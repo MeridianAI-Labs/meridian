@@ -31,7 +31,7 @@ O site publicado fica em [meridianpapers.com](https://meridianpapers.com/). Para
 | `/research/` | Studies. Busca por título, resumo, tema e autor, filtros de tipo, tema e ano, ordenação e exibição em grade ou lista |
 | `/research/<slug>/` | O artigo: abertura de lançamento ou de nota, números de destaque, sumário, texto, metadados, citação e referências |
 
-O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. As exceções são os ensaios *And Then We Spoke Alike* e *The First Question*. Para ambos, a entrada em `/essays/una-voce/` ou `/essays/prima-quaestio/` abre a tradução em `/ensaios/<slug>/` se o idioma preferencial do navegador for português. A escolha manual tem prioridade e fica salva no navegador quando possível. O link direto em português funciona sem JavaScript. As demais publicações continuam em inglês.
+O build gera redirecionamentos de `/pt-br/`, `/pesquisas/` e `/pt-br/pesquisas/` para as páginas correspondentes em inglês. As exceções são os ensaios. Neles, a entrada em `/essays/<slug>/` abre a tradução em `/ensaios/<slug>/` se o idioma preferencial do navegador for português. A escolha manual tem prioridade e fica salva no navegador quando possível. O link direto em português funciona sem JavaScript. As demais publicações continuam em inglês.
 
 O arquivo de pesquisa usa os metadados das publicações para montar os filtros. Com JavaScript ativo, mostra 12 resultados por página e mantém a busca no endereço. Sem JavaScript, todos os artigos continuam acessíveis.
 
@@ -50,7 +50,7 @@ Adicione uma entrada em `publications.mjs`. Use `layout: 'paper'` para a abertur
 
 Rascunhos ficam na lista `drafts`, em `publications.mjs`, e só entram no build com `MERIDIAN_DRAFTS=1 node build.mjs`. Para publicar, mova a entrada para a lista principal.
 
-O ensaio em `drafts/everything-that-listens/` sai em `/draft/` (português) e `/draft/en.html` (inglês), com `noindex` e sem link em nenhuma página. Edite `gerar.py` e rode `python3 gerar.py` antes do build.
+O ensaio *Everything That Listens* fica em `essays/everything-that-listens/`. Edite `gerar.py`, rode `python3 gerar.py` nessa pasta e depois o build, que usa `listens.mjs` para montar as versões em `/essays/` e `/ensaios/`.
 
 Cadastre projetos em `projects.mjs`. Use `research` para associar o slug de um artigo. Preserve os endereços publicados ao atualizar um projeto.
 

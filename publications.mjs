@@ -1,4 +1,5 @@
 import firstQuestion from './first-question.mjs';
+import listens from './listens.mjs';
 import alike from './alike.mjs';
 import opusForecast from './opus.mjs';
 import astra from './astra.mjs';
@@ -418,5 +419,5 @@ export function publicationsFor(locale) {
     : lastroPortuguese;
   // Drafts only appear with MERIDIAN_DRAFTS=1, so a push cannot publish them by accident.
   const drafts = process.env.MERIDIAN_DRAFTS ? [/* add drafts here */] : [];
-  return [...drafts, robots(AUTHOR), alike(), firstQuestion(), opusForecast(), astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
+  return [...drafts, listens(AUTHOR), robots(AUTHOR), alike(), firstQuestion(), opusForecast(), astra(AUTHOR, locale), lastro, skyfall(AUTHOR, locale)];
 }

@@ -15,8 +15,8 @@ const pages = {
     title: 'Essays', plate: 'paper', button: 'btn-dark', header: 'light', link: 'See all essays',
     lede: 'This is our little corner, where we give ourselves complete freedom to think about the future.',
     text: [
-      'A test can show what a machine gets right. Here we can ask what that changes. [And Then We Spoke Alike](una-voce) follows a handful of words through fifteen years of medical abstracts, with Ovid for company, and asks who is echoing whom. [The First Question](prima-quaestio) returns to a story by Isaac Asimov and wonders what a machine should do after it says “I don’t know”.',
-      'We link to what we read and explain any arithmetic of our own. You can read both essays in English or in Portuguese.',
+      'A test can show what a machine gets right. Here we can ask what that changes. [And Then We Spoke Alike](una-voce) follows a handful of words through fifteen years of medical abstracts, with Ovid for company, and asks who is echoing whom. [The First Question](prima-quaestio) returns to a story by Isaac Asimov and wonders what a machine should do after it says “I don’t know”. [Everything That Listens](everything-that-listens) follows a whispered lie from a door to a Greek temple, and asks what happens when the things around us can be persuaded.',
+      'We link to what we read and explain any arithmetic of our own. You can read every essay in English or in Portuguese.',
     ],
   },
 };

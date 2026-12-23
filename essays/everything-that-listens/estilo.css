@@ -79,3 +79,4 @@
 .listen-end .selo{position:absolute;right:clamp(14px,2.4vw,36px);bottom:clamp(14px,2vw,28px);z-index:4;max-width:none;margin:0;padding:8px 14px 8px 10px;display:flex;align-items:center;gap:9px;background:var(--sky);font:500 clamp(13px,1.1vw,15px)/1.3 var(--sans);letter-spacing:0;color:var(--navy);pointer-events:none}
 .selo svg{width:1.35em;height:1.35em;flex:none}
 @media(max-width:760px){.cena{height:calc(min(122vw,68svh) + 54px)}.palco{height:calc(100% - 54px)}.listen-end .selo{right:14px;bottom:0;height:54px;padding:0 8px}}
+.listen-fig .won-t{margin:26px 0 0;font-weight:500}.listen-fig .won-t+.won{margin-top:12px}
