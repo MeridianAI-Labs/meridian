@@ -5,6 +5,13 @@
     const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: limiar });
     o.observe(el);
   };
+  // O Firefox ignora textLength em textPath: a frase é esticada até o fim do arco pelo espaço entre letras.
+  const frase = document.querySelector('.mundo textPath');
+  if (frase) document.fonts.load('150px "Pinyon Script"').then(() => {
+    const falta = 2820 - frase.getComputedTextLength();
+    if (falta > 20) frase.style.letterSpacing = `${falta / frase.textContent.trim().length}px`;
+  });
+
   // Templo: a gravura fica ao lado do texto, e cada parágrafo move a câmera e a linha.
   const lado = document.querySelector('.lado');
   if (lado && window.gsap && !calmo) {
