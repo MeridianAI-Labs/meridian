@@ -40,11 +40,11 @@ com os dados de chartData, que o build grava na página.
 const data = JSON.parse(readFileSync(new URL('./data/lastro.json', import.meta.url), 'utf8'));
 const references = JSON.parse(readFileSync(new URL('./data/references.json', import.meta.url), 'utf8'));
 
-const REPO = 'https://github.com/methrodrigues/Lastro';
+const REPO = 'https://github.com/matheussantosr/Lastro';
 export const AUTHOR = {
   name: 'Matheus Santos Rodrigues',
   role: 'Engenheiro de software e pesquisador independente, Brasil',
-  github: 'https://github.com/methrodrigues',
+  github: 'https://github.com/matheussantosr',
   email: 'mrodrigues@meridianpapers.com',
 };
 
