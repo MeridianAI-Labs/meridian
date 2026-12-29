@@ -119,7 +119,7 @@ Literata (texto), Hanken Grotesk (títulos, rótulos e tabelas) e JetBrains Mono
 
 ## Autoria
 
-Pesquisa, texto e projetos: Matheus Santos Rodrigues ([GitHub](https://github.com/MatheusRodriguesST)).
+Pesquisa, texto e projetos: Matheus Santos Rodrigues ([GitHub](https://github.com/methrodrigues)).
 
 ## Direção editorial
 

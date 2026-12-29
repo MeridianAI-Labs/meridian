@@ -7,12 +7,12 @@ export const projects = [
     research: 'skyfall',
   },
   {
-    slug: 'lastro', name: 'Lastro', category: 'AI evaluation', language: 'Python', repository: 'https://github.com/MatheusRodriguesST/Lastro',
+    slug: 'lastro', name: 'Lastro', category: 'AI evaluation', language: 'Python', repository: 'https://github.com/methrodrigues/Lastro',
     description: 'A benchmark for checking whether sources support AI search answers in English, Spanish and Portuguese.',
     research: 'lastro',
   },
   {
-    slug: 'bedrock', name: 'Bedrock', category: 'Storage systems', language: 'Rust', repository: 'https://github.com/MatheusRodriguesST/Bedrock',
+    slug: 'bedrock', name: 'Bedrock', category: 'Storage systems', language: 'Rust', repository: 'https://github.com/methrodrigues/Bedrock',
     description: 'A concurrent key-value storage engine designed to preserve writes across crashes.',
   },
 ];
