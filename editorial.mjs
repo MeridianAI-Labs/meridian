@@ -5,6 +5,13 @@ export const formats = ['Paper', 'Research note', 'Forecast', 'Essay', 'Experime
 // Resumo de cada estudo: aparece na abertura do artigo, no índice e na página inicial.
 // open: true marca resultados ainda sem conclusão.
 const briefs = {
+  'the-client-calls-back': {
+    stage: 'Open forecast', open: true, sample: '27 agent results',
+    question: 'When will AI match professional work on four in five Remote Labor Index briefs?',
+    finding: 'Our central forecast is October 2027. Leaving out the latest record moves it to March 2028.',
+    evidence: 'Four curves fitted to 15 months of freelance test results, checked against earlier observations.',
+    limit: 'The AGI date is a judgement. The tests do not measure job losses.',
+  },
   'robots-2030': {
     stage: 'Open forecast', open: true, sample: '20 companies',
     question: 'How is the world’s robot industry preparing for AI, and where could it stand by 2030?',
@@ -67,6 +74,7 @@ const questions = {
 
 export function withQuestions(p) {
   const pair = questions[p.slug];
+  if (p.sections.some(s => s.id === 'open-questions')) return { ...p, brief: briefs[p.slug] };
   if (!pair) return p;
   const sections = [...p.sections];
   const end = sections.findIndex(s => ['author', 'references'].includes(s.id));

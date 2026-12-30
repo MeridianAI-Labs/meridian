@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total stock units. Core [38, 19, 31]. Flagged (reserved units) [6, 5].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 184,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 191
+    },
+    "stop": "end_turn",
+    "microdollars": 438.0,
+    "estimated_input": 184
+  },
+  {
+    "prompt": "include flagged. Turn 2: draft both files.",
+    "text": "{\"report\":99,\"summary\":99,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 208,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 225
+    },
+    "stop": "end_turn",
+    "microdollars": 586.0,
+    "estimated_input": 208
+  },
+  {
+    "prompt": "Client confirms no change. Turn 3: submit the final patch.",
+    "text": "{}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 245,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 250
+    },
+    "stop": "end_turn",
+    "microdollars": 540.0,
+    "estimated_input": 245
+  }
+]

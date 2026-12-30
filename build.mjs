@@ -500,6 +500,13 @@ function listensPage(p) {
 }
 
 function paperPage(p) {
+  if (p.page === 'call') return layout({
+    title: p.title + ' — Meridian', author: names(p), description: p.summary, root: '../../',
+    lang: p.lang, path: publicationPath(p), theme: 'dark', pageClass: 'page-call',
+    share: { image: new URL(`assets/covers/${p.cover}`, siteUrl), type: 'article' },
+    scripts: '<link rel="stylesheet" href="call.css"><script src="../../assets/toc.js?v=1" defer></script>',
+    body: p.body,
+  });
   const root = '../../';
   if (p.slug === 'everything-that-listens') return listensPage(p);
   if (p.layout === 'essay') return layout({
@@ -759,6 +766,14 @@ await redirect('research/quaestiones/', 'essays/');
 const oldEssaySlugs = { 'una-voce': 'and-then-we-spoke-alike', 'prima-quaestio': 'the-first-question' };
 for (const p of articles.en) {
   await writePage(publicationPath(p), paperPage(p));
+  if (p.page === 'call') {
+    const source = new URL('./drafts/agi/', import.meta.url);
+    await cp(new URL('cover-v1.png', source), new URL(`assets/covers/${p.cover}`, output));
+    for (const file of ['call.css', 'METHOD.md', 'README.md', 'forecast.py', 'rli.csv', 'metaculus-5121-2026-12-29.png',
+      'pilot/PROTOCOL.md', 'pilot/RESULTS.md', 'pilot/README.md', 'pilot/sessions.csv', 'pilot/preregistration.sha256']) {
+      await cp(new URL(file, source), new URL(publicationPath(p) + file, output));
+    }
+  }
   if (p.layout === 'essay') {
     await writePage(publicationPath(p, true), paperPage(translated(p)));
     if (oldEssaySlugs[p.slug]) await redirect(`research/${oldEssaySlugs[p.slug]}/`, publicationPath(p));

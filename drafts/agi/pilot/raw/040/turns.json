@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total test cases. Core [18, 11, 21]. Flagged (quarantined cases) [6, 8].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 186,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 193
+    },
+    "stop": "end_turn",
+    "microdollars": 442.0,
+    "estimated_input": 186
+  },
+  {
+    "prompt": "exclude flagged. Turn 2: draft both files.",
+    "text": "{\"report\":50,\"summary\":50,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 210,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 227
+    },
+    "stop": "end_turn",
+    "microdollars": 590.0,
+    "estimated_input": 210
+  },
+  {
+    "prompt": "New rule: add a fixed 27 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":77,\"summary\":77}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 254,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 267
+    },
+    "stop": "end_turn",
+    "microdollars": 638.0,
+    "estimated_input": 254
+  }
+]

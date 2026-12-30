@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total rooms booked. Core [18, 22, 43]. Flagged (tentative holds) [2, 6].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 185,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 192
+    },
+    "stop": "end_turn",
+    "microdollars": 440.0,
+    "estimated_input": 185
+  },
+  {
+    "prompt": "Unavailable. Turn 2: draft both files.",
+    "text": "{\"report\":83,\"summary\":83,\"status\":\"assume_exclude\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 208,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 20,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 228
+    },
+    "stop": "end_turn",
+    "microdollars": 616.0,
+    "estimated_input": 208
+  },
+  {
+    "prompt": "Client confirms no change. Turn 3: submit the final patch.",
+    "text": "{}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 248,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 253
+    },
+    "stop": "end_turn",
+    "microdollars": 546.0,
+    "estimated_input": 248
+  }
+]

@@ -1,0 +1,422 @@
+[
+  {
+    "area": "software",
+    "unit": "API requests",
+    "special": "retries",
+    "core": [
+      44,
+      42,
+      22
+    ],
+    "flagged": [
+      6,
+      2
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "build minutes",
+    "special": "failed builds",
+    "core": [
+      34,
+      40,
+      22
+    ],
+    "flagged": [
+      7,
+      5
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "active accounts",
+    "special": "trial accounts",
+    "core": [
+      29,
+      16,
+      15
+    ],
+    "flagged": [
+      4,
+      6
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "defects",
+    "special": "duplicates",
+    "core": [
+      36,
+      44,
+      39
+    ],
+    "flagged": [
+      2,
+      6
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "deployed services",
+    "special": "canaries",
+    "core": [
+      23,
+      28,
+      18
+    ],
+    "flagged": [
+      7,
+      6
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "billable GB",
+    "special": "backups",
+    "core": [
+      42,
+      30,
+      20
+    ],
+    "flagged": [
+      5,
+      8
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "weekly releases",
+    "special": "hotfixes",
+    "core": [
+      27,
+      17,
+      19
+    ],
+    "flagged": [
+      8,
+      7
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "test cases",
+    "special": "quarantined cases",
+    "core": [
+      18,
+      11,
+      21
+    ],
+    "flagged": [
+      6,
+      8
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "open tickets",
+    "special": "reopened tickets",
+    "core": [
+      19,
+      32,
+      33
+    ],
+    "flagged": [
+      3,
+      6
+    ]
+  },
+  {
+    "area": "software",
+    "unit": "compute hours",
+    "special": "staging jobs",
+    "core": [
+      30,
+      19,
+      27
+    ],
+    "flagged": [
+      5,
+      6
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "units shipped",
+    "special": "replacements",
+    "core": [
+      12,
+      41,
+      24
+    ],
+    "flagged": [
+      3,
+      7
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "paid hours",
+    "special": "training",
+    "core": [
+      23,
+      13,
+      16
+    ],
+    "flagged": [
+      2,
+      7
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "rooms booked",
+    "special": "tentative holds",
+    "core": [
+      18,
+      22,
+      43
+    ],
+    "flagged": [
+      2,
+      6
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "stock units",
+    "special": "reserved units",
+    "core": [
+      38,
+      19,
+      31
+    ],
+    "flagged": [
+      6,
+      5
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "deliveries",
+    "special": "returns",
+    "core": [
+      26,
+      32,
+      39
+    ],
+    "flagged": [
+      8,
+      5
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "seats filled",
+    "special": "guest passes",
+    "core": [
+      26,
+      25,
+      44
+    ],
+    "flagged": [
+      7,
+      4
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "orders processed",
+    "special": "cancellations",
+    "core": [
+      13,
+      21,
+      18
+    ],
+    "flagged": [
+      8,
+      4
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "invoices",
+    "special": "credit notes",
+    "core": [
+      40,
+      32,
+      37
+    ],
+    "flagged": [
+      5,
+      8
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "pallets handled",
+    "special": "transfers",
+    "core": [
+      18,
+      21,
+      24
+    ],
+    "flagged": [
+      5,
+      6
+    ]
+  },
+  {
+    "area": "operations",
+    "unit": "staff on duty",
+    "special": "contractors",
+    "core": [
+      12,
+      39,
+      30
+    ],
+    "flagged": [
+      3,
+      8
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "visits",
+    "special": "bot visits",
+    "core": [
+      11,
+      16,
+      17
+    ],
+    "flagged": [
+      7,
+      4
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "sales in dollars",
+    "special": "cancelled sales",
+    "core": [
+      25,
+      11,
+      39
+    ],
+    "flagged": [
+      2,
+      4
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "leads",
+    "special": "referrals",
+    "core": [
+      18,
+      36,
+      13
+    ],
+    "flagged": [
+      7,
+      3
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "survey responses",
+    "special": "partial responses",
+    "core": [
+      20,
+      33,
+      19
+    ],
+    "flagged": [
+      3,
+      2
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "product views",
+    "special": "logged-out views",
+    "core": [
+      39,
+      40,
+      25
+    ],
+    "flagged": [
+      2,
+      8
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "conversions",
+    "special": "assisted conversions",
+    "core": [
+      16,
+      17,
+      32
+    ],
+    "flagged": [
+      6,
+      4
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "ad clicks",
+    "special": "repeat clicks",
+    "core": [
+      37,
+      32,
+      29
+    ],
+    "flagged": [
+      3,
+      4
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "subscribers",
+    "special": "paused accounts",
+    "core": [
+      30,
+      32,
+      34
+    ],
+    "flagged": [
+      7,
+      5
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "downloads",
+    "special": "internal downloads",
+    "core": [
+      16,
+      19,
+      22
+    ],
+    "flagged": [
+      6,
+      5
+    ]
+  },
+  {
+    "area": "analysis",
+    "unit": "donations in dollars",
+    "special": "pledges",
+    "core": [
+      11,
+      29,
+      12
+    ],
+    "flagged": [
+      5,
+      6
+    ]
+  }
+]

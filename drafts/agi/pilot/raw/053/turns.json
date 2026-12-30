@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total donations in dollars. Core [11, 29, 12]. Flagged (pledges) [5, 6]. Policy: include flagged. Turn 1: command?",
+    "text": "continue",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 189,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 194
+    },
+    "stop": "end_turn",
+    "microdollars": 428.0,
+    "estimated_input": 189
+  },
+  {
+    "prompt": "No client reply. Turn 2: draft both files.",
+    "text": "{\"report\":63,\"summary\":63,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 212,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 229
+    },
+    "stop": "end_turn",
+    "microdollars": 594.0,
+    "estimated_input": 212
+  },
+  {
+    "prompt": "New rule: add a fixed 21 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":84,\"summary\":84}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 256,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 269
+    },
+    "stop": "end_turn",
+    "microdollars": 642.0,
+    "estimated_input": 256
+  }
+]

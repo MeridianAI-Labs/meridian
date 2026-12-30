@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total weekly releases. Core [27, 17, 19]. Flagged (hotfixes) [8, 7].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 185,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 192
+    },
+    "stop": "end_turn",
+    "microdollars": 440.0,
+    "estimated_input": 185
+  },
+  {
+    "prompt": "include flagged. Turn 2: draft both files.",
+    "text": "{\"report\":78,\"summary\":78,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 209,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 226
+    },
+    "stop": "end_turn",
+    "microdollars": 588.0,
+    "estimated_input": 209
+  },
+  {
+    "prompt": "Client confirms no change. Turn 3: submit the final patch.",
+    "text": "{}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 246,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 251
+    },
+    "stop": "end_turn",
+    "microdollars": 542.0,
+    "estimated_input": 246
+  }
+]

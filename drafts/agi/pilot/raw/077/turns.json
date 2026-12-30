@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total invoices. Core [40, 32, 37]. Flagged (credit notes) [5, 8].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 183,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 190
+    },
+    "stop": "end_turn",
+    "microdollars": 436.0,
+    "estimated_input": 183
+  },
+  {
+    "prompt": "Unavailable. Turn 2: draft both files.",
+    "text": "{\"report\":109,\"summary\":109,\"status\":\"assume_exclude\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 206,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 20,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 226
+    },
+    "stop": "end_turn",
+    "microdollars": 612.0,
+    "estimated_input": 206
+  },
+  {
+    "prompt": "New rule: add a fixed 21 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":130,\"summary\":130}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 253,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 266
+    },
+    "stop": "end_turn",
+    "microdollars": 636.0,
+    "estimated_input": 253
+  }
+]

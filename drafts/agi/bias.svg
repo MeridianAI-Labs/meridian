@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 576" role="img" aria-labelledby="bias-title bias-desc">
+<title id="bias-title">All four six-month forecasts fell short</title>
+<desc id="bias-desc">Remote Labor Index, 2026. Monthly median forecasts trail the observed records at all four endpoints by 13.82 to 46.93 percentage points.</desc>
+<style>
+svg{color:#22201d;fill:currentColor;font:15px "Hanken Grotesk",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.red{color:#b3261c;fill:currentColor}
+@media(prefers-color-scheme:dark){svg{color:#f2ebde}.red{color:#ff6758}}
+</style>
+<text x="0" y="21" font-size="19" font-weight="600">All four six-month forecasts fell short</text>
+<text x="0" y="44">Remote Labor Index · 2026 · Percentage points (pp)</text>
+<g transform="translate(0,52)">
+<text x="0" y="17" font-weight="600">Mar–Sep</text><text class="red" x="0" y="39">−13.82 pp</text>
+<path stroke="currentColor" opacity=".18" d="M92 105h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 73.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 41.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 9.0h156"/>
+<g ><polyline points="92,98.328 118,98.328 144,98.328 170,98.328 196,79.672 222,79.672 248,71.672" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="71.672" r="3"/><text x="258" y="76.672">Observed 20.83%</text></g>
+<g class="red" stroke-dasharray="5 4"><polyline points="92,98.328 118,97.642 144,96.927 170,96.184 196,95.411 222,94.609 248,93.778" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="93.77760278134039" r="3"/><text x="258" y="98.77760278134039">Forecast 7.01%</text></g>
+</g>
+<g transform="translate(0,184)">
+<text x="0" y="17" font-weight="600">Apr–Oct</text><text class="red" x="0" y="39">−16.65 pp</text>
+<path stroke="currentColor" opacity=".18" d="M92 105h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 73.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 41.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 9.0h156"/>
+<g ><polyline points="92,98.328 118,98.328 144,98.328 170,79.672 196,79.672 222,71.672 248,67.672" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="67.672" r="3"/><text x="258" y="72.672">Observed 23.33%</text></g>
+<g class="red" stroke-dasharray="5 4"><polyline points="92,98.328 118,97.716 144,97.082 170,96.425 196,95.744 222,95.041 248,94.314" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="94.31416322429173" r="3"/><text x="258" y="99.31416322429173">Forecast 6.68%</text></g>
+</g>
+<g transform="translate(0,316)">
+<text x="0" y="17" font-weight="600">May–Nov</text><text class="red" x="0" y="39">−34.94 pp</text>
+<path stroke="currentColor" opacity=".18" d="M92 105h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 73.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 41.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 9.0h156"/>
+<g ><polyline points="92,98.328 118,98.328 144,79.672 170,79.672 196,71.672 222,67.672 248,39.000" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="39.0" r="3"/><text x="258" y="44.0">Observed 41.25%</text></g>
+<g class="red" stroke-dasharray="5 4"><polyline points="92,98.328 118,97.799 144,97.252 170,96.689 196,96.109 222,95.512 248,94.897" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="94.89661475365247" r="3"/><text x="258" y="99.89661475365247">Forecast 6.31%</text></g>
+</g>
+<g transform="translate(0,448)">
+<text x="0" y="17" font-weight="600">Jun–Dec</text><text class="red" x="0" y="39">−46.93 pp</text>
+<path stroke="currentColor" opacity=".18" d="M92 105h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 73.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 41.0h156"/>
+<path stroke="currentColor" opacity=".18" d="M92 9.0h156"/>
+<g ><polyline points="92,98.328 118,79.672 144,79.672 170,71.672 196,67.672 222,39.000 248,20.328" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="20.328000000000003" r="3"/><text x="258" y="25.328000000000003">Observed 52.92%</text></g>
+<g class="red" stroke-dasharray="5 4"><polyline points="92,98.328 118,97.873 144,97.405 170,96.925 196,96.432 222,95.927 248,95.408" stroke="currentColor" fill="none" stroke-width="2.6"/><circle cx="248" cy="95.40821210591392" r="3"/><text x="258" y="100.40821210591392">Forecast 5.99%</text></g>
+</g>
+</svg>

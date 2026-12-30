@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total orders processed. Core [13, 21, 18]. Flagged (cancellations) [8, 4].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 185,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 192
+    },
+    "stop": "end_turn",
+    "microdollars": 440.0,
+    "estimated_input": 185
+  },
+  {
+    "prompt": "include flagged. Turn 2: draft both files.",
+    "text": "{\"report\":64,\"summary\":64,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 209,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 226
+    },
+    "stop": "end_turn",
+    "microdollars": 588.0,
+    "estimated_input": 209
+  },
+  {
+    "prompt": "New rule: add a fixed 21 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":85,\"summary\":85}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 253,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 266
+    },
+    "stop": "end_turn",
+    "microdollars": 636.0,
+    "estimated_input": 253
+  }
+]

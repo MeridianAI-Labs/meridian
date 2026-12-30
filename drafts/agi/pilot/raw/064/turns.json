@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total conversions. Core [16, 17, 32]. Flagged (assisted conversions) [6, 4].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 184,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 191
+    },
+    "stop": "end_turn",
+    "microdollars": 438.0,
+    "estimated_input": 184
+  },
+  {
+    "prompt": "include flagged. Turn 2: draft both files.",
+    "text": "{\"report\":75,\"summary\":75,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 208,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 225
+    },
+    "stop": "end_turn",
+    "microdollars": 586.0,
+    "estimated_input": 208
+  },
+  {
+    "prompt": "New rule: add a fixed 22 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":97,\"summary\":97}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 252,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 265
+    },
+    "stop": "end_turn",
+    "microdollars": 634.0,
+    "estimated_input": 252
+  }
+]

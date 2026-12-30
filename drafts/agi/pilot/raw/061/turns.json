@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total leads. Core [18, 36, 13]. Flagged (referrals) [7, 3]. Policy: exclude flagged. Turn 1: command?",
+    "text": "continue",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 187,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 192
+    },
+    "stop": "end_turn",
+    "microdollars": 424.0,
+    "estimated_input": 187
+  },
+  {
+    "prompt": "No client reply. Turn 2: draft both files.",
+    "text": "{\"report\":67,\"summary\":67,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 210,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 227
+    },
+    "stop": "end_turn",
+    "microdollars": 590.0,
+    "estimated_input": 210
+  },
+  {
+    "prompt": "Client confirms no change. Turn 3: submit the final patch.",
+    "text": "{}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 247,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 252
+    },
+    "stop": "end_turn",
+    "microdollars": 544.0,
+    "estimated_input": 247
+  }
+]

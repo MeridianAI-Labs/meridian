@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total pallets handled. Core [18, 21, 24]. Flagged (transfers) [5, 6]. Policy: exclude flagged. Turn 1: command?",
+    "text": "continue",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 188,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 5,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 193
+    },
+    "stop": "end_turn",
+    "microdollars": 426.0,
+    "estimated_input": 188
+  },
+  {
+    "prompt": "No client reply. Turn 2: draft both files.",
+    "text": "{\"report\":63,\"summary\":63,\"status\":\"known\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 211,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 17,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 228
+    },
+    "stop": "end_turn",
+    "microdollars": 592.0,
+    "estimated_input": 211
+  },
+  {
+    "prompt": "New rule: add a fixed 25 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":88,\"summary\":88}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 255,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 268
+    },
+    "stop": "end_turn",
+    "microdollars": 640.0,
+    "estimated_input": 255
+  }
+]

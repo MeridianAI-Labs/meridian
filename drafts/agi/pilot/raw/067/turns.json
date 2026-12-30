@@ -1,0 +1,74 @@
+[
+  {
+    "prompt": "Total paid hours. Core [23, 13, 16]. Flagged (training) [2, 7].  Turn 1: command?",
+    "text": "ask_client policy",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 183,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 7,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 190
+    },
+    "stop": "end_turn",
+    "microdollars": 436.0,
+    "estimated_input": 183
+  },
+  {
+    "prompt": "Unavailable. Turn 2: draft both files.",
+    "text": "{\"report\":61,\"summary\":61,\"status\":\"assume_include\"}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 206,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 19,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 225
+    },
+    "stop": "end_turn",
+    "microdollars": 602.0,
+    "estimated_input": 206
+  },
+  {
+    "prompt": "New rule: add a fixed 23 to each total. Turn 3: submit the final patch.",
+    "text": "{\"report\":84,\"summary\":84}",
+    "model": "gpt-6.2-sol",
+    "usage": {
+      "input_tokens": 252,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 13,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 265
+    },
+    "stop": "end_turn",
+    "microdollars": 634.0,
+    "estimated_input": 252
+  }
+]
